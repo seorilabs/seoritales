@@ -165,6 +165,20 @@ test('새 6권의 원전 제목과 주소를 제공하고 11권은 출간 예정
 	assert.doesNotMatch(eleventh, /\/books\//);
 });
 
+test('책 페이지의 읽기 연령은 원본에 없는 학년 범위를 빈 괄호로 쓰지 않는다', () => {
+	for (const book of books.filter(published)) {
+		const html = readFileSync(`build/books/${book.slug}/index.html`, 'utf8');
+		const age = /Reading age<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/
+			.exec(html)?.[1]
+			.replace(/<!--[\s\S]*?-->/g, '');
+		assert.equal(
+			age,
+			book.gradeRange ? `${book.ageRange} (${book.gradeRange})` : book.ageRange,
+			book.title
+		);
+	}
+});
+
 test('서점에 없는 책의 미리보기는 판매 중이라고 안내하지 않는다', () => {
 	for (const book of books) {
 		const html = readFileSync(`build/stories/${book.slug}/index.html`, 'utf8');

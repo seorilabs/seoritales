@@ -89,7 +89,7 @@
 		<dt>Original tale</dt>
 		<dd>{tale.koreanTitle}</dd>
 		<dt>Reading age</dt>
-		<dd>{tale.ageRange} ({tale.gradeRange})</dd>
+		<dd>{tale.gradeRange ? `${tale.ageRange} (${tale.gradeRange})` : tale.ageRange}</dd>
 		<dt>Paperback pages</dt>
 		<dd>{tale.interiorPages}, full colour</dd>
 		<dt>Publisher</dt>
