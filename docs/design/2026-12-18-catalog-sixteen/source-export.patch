@@ -1,0 +1,15 @@
+diff --git a/pipeline/export_web.py b/pipeline/export_web.py
+index c6010b7..1a080ca 100644
+--- a/pipeline/export_web.py
++++ b/pipeline/export_web.py
+@@ -34,0 +35,5 @@ KOREAN_TITLES = {
++    "12-kings-donkey-ears": "임금님 귀는 당나귀 귀",
++    "13-master-serpent": "구렁덩덩 신선비",
++    "14-tigers-on-a-string": "호랑이 잡은 기름 강아지",
++    "15-old-man-and-the-goblins": "혹부리 영감",
++    "16-lazy-man-and-the-ox": "소가 된 게으름뱅이",
+@@ -47 +52,3 @@ def slugify(text):
+-    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", text.lower())).strip("-")
++    # "The King's Donkey Ears" -> the-kings-donkey-ears, not the-king-s-...
++    text = re.sub(r"['\u2019]", "", text.lower())
++    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", text)).strip("-")

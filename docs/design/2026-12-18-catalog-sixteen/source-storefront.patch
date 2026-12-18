@@ -1,0 +1,303 @@
+diff --git a/books/02-rabbit-dragon-king/book.json b/books/02-rabbit-dragon-king/book.json
+index 4f9aab6..13dc933 100644
+--- a/books/02-rabbit-dragon-king/book.json
++++ b/books/02-rabbit-dragon-king/book.json
+@@ -63 +63 @@
+-          "status": "submitted_processing",
++          "status": "public_paid_listing",
+@@ -69,2 +69,2 @@
+-          "approved": false,
+-          "public": false,
++          "approved": true,
++          "public": true,
+@@ -75,2 +75,2 @@
+-          "verified_at": "2026-11-17T10:26:01.790518Z",
+-          "remaining_gate": "Google EPUB processing, content-reader QA, review/publication and US/KR purchase availability",
++          "verified_at": "2026-12-18T09:04:40Z",
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified.",
+@@ -78 +78,2 @@
+-          "price_usd": 3.99
++          "price_usd": 3.99,
++          "volume_id": "Ct4uEgAAQBAJ"
+diff --git a/books/03-heungbu-nolbu/book.json b/books/03-heungbu-nolbu/book.json
+index 23d64a9..8f05469 100644
+--- a/books/03-heungbu-nolbu/book.json
++++ b/books/03-heungbu-nolbu/book.json
+@@ -64 +64 @@
+-          "status": "submitted_processing",
++          "status": "public_paid_listing",
+@@ -70,2 +70,2 @@
+-          "approved": false,
+-          "public": false,
++          "approved": true,
++          "public": true,
+@@ -76,2 +76,2 @@
+-          "verified_at": "2026-11-17T10:34:38.344035Z",
+-          "remaining_gate": "Google EPUB processing, content-reader QA, review/publication and US/KR purchase availability",
++          "verified_at": "2026-12-18T09:04:40Z",
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified.",
+@@ -79 +79,2 @@
+-          "price_usd": 3.99
++          "price_usd": 3.99,
++          "volume_id": "YOAuEgAAQBAJ"
+diff --git a/books/04-fairy-woodcutter/book.json b/books/04-fairy-woodcutter/book.json
+index a4a80fc..85bff57 100644
+--- a/books/04-fairy-woodcutter/book.json
++++ b/books/04-fairy-woodcutter/book.json
+@@ -64 +64 @@
+-          "status": "submitted_processing",
++          "status": "public_paid_listing",
+@@ -70,2 +70,2 @@
+-          "approved": false,
+-          "public": false,
++          "approved": true,
++          "public": true,
+@@ -76,2 +76,2 @@
+-          "verified_at": "2026-11-17T10:39:02.427722Z",
+-          "remaining_gate": "Google EPUB processing, content-reader QA, review/publication and US/KR purchase availability",
++          "verified_at": "2026-12-18T09:04:40Z",
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified.",
+@@ -79 +79,2 @@
+-          "price_usd": 3.99
++          "price_usd": 3.99,
++          "volume_id": "tOAuEgAAQBAJ"
+diff --git a/books/05-kongjwi-patjwi/book.json b/books/05-kongjwi-patjwi/book.json
+index 539e0e0..21d1c87 100644
+--- a/books/05-kongjwi-patjwi/book.json
++++ b/books/05-kongjwi-patjwi/book.json
+@@ -65 +65 @@
+-          "status": "submitted_processing",
++          "status": "public_paid_listing",
+@@ -71,2 +71,2 @@
+-          "approved": false,
+-          "public": false,
++          "approved": true,
++          "public": true,
+@@ -77,2 +77,2 @@
+-          "verified_at": "2026-11-17T10:44:06.311939Z",
+-          "remaining_gate": "Google EPUB processing, content-reader QA, review/publication and US/KR purchase availability",
++          "verified_at": "2026-12-18T09:04:40Z",
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified.",
+@@ -80 +80,2 @@
+-          "price_usd": 3.99
++          "price_usd": 3.99,
++          "volume_id": "P-EuEgAAQBAJ"
+diff --git a/books/06-golden-axe/book.json b/books/06-golden-axe/book.json
+index c3107b8..ec9dad8 100644
+--- a/books/06-golden-axe/book.json
++++ b/books/06-golden-axe/book.json
+@@ -64 +64 @@
+-          "status": "submitted_processing",
++          "status": "public_paid_listing",
+@@ -70,2 +70,2 @@
+-          "approved": false,
+-          "public": false,
++          "approved": true,
++          "public": true,
+@@ -76,2 +76,2 @@
+-          "verified_at": "2026-11-17T10:48:35.795313Z",
+-          "remaining_gate": "Google EPUB processing, content-reader QA, review/publication and US/KR purchase availability",
++          "verified_at": "2026-12-18T09:04:40Z",
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified.",
+@@ -79 +79,2 @@
+-          "price_usd": 3.99
++          "price_usd": 3.99,
++          "volume_id": "X-EuEgAAQBAJ"
+diff --git a/books/07-tiger-and-persimmon/book.json b/books/07-tiger-and-persimmon/book.json
+index 443429b..fc0c0dd 100644
+--- a/books/07-tiger-and-persimmon/book.json
++++ b/books/07-tiger-and-persimmon/book.json
+@@ -64 +64 @@
+-          "status": "submitted_processing",
++          "status": "public_paid_listing",
+@@ -70,2 +70,2 @@
+-          "approved": false,
+-          "public": false,
++          "approved": true,
++          "public": true,
+@@ -76,2 +76,2 @@
+-          "verified_at": "2026-11-17T10:52:45.250607Z",
+-          "remaining_gate": "Google EPUB processing, content-reader QA, review/publication and US/KR purchase availability",
++          "verified_at": "2026-12-18T09:04:40Z",
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified.",
+@@ -79 +79,2 @@
+-          "price_usd": 3.99
++          "price_usd": 3.99,
++          "volume_id": "e-EuEgAAQBAJ"
+diff --git a/books/08-goblins-and-hazelnut/book.json b/books/08-goblins-and-hazelnut/book.json
+index fdcfeec..b8947df 100644
+--- a/books/08-goblins-and-hazelnut/book.json
++++ b/books/08-goblins-and-hazelnut/book.json
+@@ -64 +64 @@
+-          "status": "submitted_processing",
++          "status": "public_paid_listing",
+@@ -70,2 +70,2 @@
+-          "approved": false,
+-          "public": false,
++          "approved": true,
++          "public": true,
+@@ -76,2 +76,2 @@
+-          "verified_at": "2026-11-17T10:53:39.130688Z",
+-          "remaining_gate": "Google EPUB processing, content-reader QA, review/publication and US/KR purchase availability",
++          "verified_at": "2026-12-18T09:04:40Z",
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified.",
+@@ -79 +79,2 @@
+-          "price_usd": 3.99
++          "price_usd": 3.99,
++          "volume_id": "neEuEgAAQBAJ"
+diff --git a/books/09-granny-and-tiger/book.json b/books/09-granny-and-tiger/book.json
+index 281e6b0..ab9895e 100644
+--- a/books/09-granny-and-tiger/book.json
++++ b/books/09-granny-and-tiger/book.json
+@@ -65 +65 @@
+-          "status": "submitted_processing",
++          "status": "public_paid_listing",
+@@ -71,2 +71,2 @@
+-          "approved": false,
+-          "public": false,
++          "approved": true,
++          "public": true,
+@@ -77,2 +77,2 @@
+-          "verified_at": "2026-11-17T10:54:36.863037Z",
+-          "remaining_gate": "Google EPUB processing, content-reader QA, review/publication and US/KR purchase availability",
++          "verified_at": "2026-12-18T09:04:40Z",
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified.",
+@@ -80 +80,2 @@
+-          "price_usd": 3.99
++          "price_usd": 3.99,
++          "volume_id": "r-EuEgAAQBAJ"
+diff --git a/books/10-red-blue-fan/book.json b/books/10-red-blue-fan/book.json
+index 9ea272a..52b4790 100644
+--- a/books/10-red-blue-fan/book.json
++++ b/books/10-red-blue-fan/book.json
+@@ -72 +72 @@
+-          "status": "submitted_processing",
++          "status": "public_paid_listing",
+@@ -78,2 +78,2 @@
+-          "approved": false,
+-          "public": false,
++          "approved": true,
++          "public": true,
+@@ -84,2 +84,2 @@
+-          "verified_at": "2026-11-17T10:55:37.393229Z",
+-          "remaining_gate": "Google EPUB processing, content-reader QA, review/publication and US/KR purchase availability",
++          "verified_at": "2026-12-18T09:04:40Z",
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified.",
+@@ -87 +87,2 @@
+-          "price_usd": 3.99
++          "price_usd": 3.99,
++          "volume_id": "ueEuEgAAQBAJ"
+diff --git a/books/12-kings-donkey-ears/book.json b/books/12-kings-donkey-ears/book.json
+index 6d6974f..bb91639 100644
+--- a/books/12-kings-donkey-ears/book.json
++++ b/books/12-kings-donkey-ears/book.json
+@@ -212 +212,32 @@
+-      "candidate_submission_complete": true
++      "candidate_submission_complete": true,
++      "wide_stores": {
++        "google_play_books": {
++          "status": "public_paid_listing",
++          "url": "https://play.google.com/store/books/details?id=xvIuEgAAQBAJ",
++          "approved": true,
++          "public": true,
++          "verified_at": "2026-12-18T09:04:40Z",
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified.",
++          "price_usd": 3.99,
++          "volume_id": "xvIuEgAAQBAJ",
++          "store_id": "GGKEY:N755GCS6ZB0"
++        },
++        "apple_books": {
++          "status": "public_paid_listing",
++          "url": "https://books.apple.com/us/book/the-kings-donkey-ears/id6835970769",
++          "approved": true,
++          "public": true,
++          "verified_at": "2026-12-18T09:04:40Z",
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified.",
++          "price_usd": 3.99,
++          "store_id": "6835970769"
++        }
++      },
++      "editions": {
++        "ebook": {
++          "status": "live"
++        },
++        "paperback": {
++          "status": "live"
++        }
++      }
+diff --git a/books/13-master-serpent/book.json b/books/13-master-serpent/book.json
+index 6fb2883..4a7010c 100644
+--- a/books/13-master-serpent/book.json
++++ b/books/13-master-serpent/book.json
+@@ -49 +49 @@
+-          "status": "waiting_for_review",
++          "status": "public_paid_listing",
+@@ -51,2 +51,6 @@
+-          "approved": false,
+-          "public": false
++          "approved": true,
++          "public": true,
++          "url": "https://books.apple.com/us/book/master-serpent/id6838622422",
++          "verified_at": "2026-12-18T09:04:40Z",
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified.",
++          "price_usd": 3.99
+@@ -60 +64 @@
+-          "url": "https://play.google.com/store/books/details?id=OHEyEgAAQBAJ&gl=KR&hl=ko",
++          "url": "https://play.google.com/store/books/details?id=OHEyEgAAQBAJ",
+@@ -62 +66,2 @@
+-          "verified_at": "2026-11-24T07:46:07.753568+00:00"
++          "verified_at": "2026-12-18T09:04:40Z",
++          "volume_id": "OHEyEgAAQBAJ"
+diff --git a/books/14-tigers-on-a-string/book.json b/books/14-tigers-on-a-string/book.json
+index a08275a..588a93a 100644
+--- a/books/14-tigers-on-a-string/book.json
++++ b/books/14-tigers-on-a-string/book.json
+@@ -49 +49 @@
+-          "status": "waiting_for_review",
++          "status": "public_paid_listing",
+@@ -51,2 +51,6 @@
+-          "approved": false,
+-          "public": false
++          "approved": true,
++          "public": true,
++          "url": "https://books.apple.com/us/book/the-tigers-on-a-string/id6838623597",
++          "verified_at": "2026-12-18T09:04:40Z",
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified.",
++          "price_usd": 3.99
+@@ -60 +64 @@
+-          "url": "https://play.google.com/store/books/details?id=nHEyEgAAQBAJ&gl=KR&hl=ko",
++          "url": "https://play.google.com/store/books/details?id=nHEyEgAAQBAJ",
+@@ -62 +66,2 @@
+-          "verified_at": "2026-11-24T07:46:07.753568+00:00"
++          "verified_at": "2026-12-18T09:04:40Z",
++          "volume_id": "nHEyEgAAQBAJ"
+diff --git a/books/15-old-man-and-the-goblins/book.json b/books/15-old-man-and-the-goblins/book.json
+index 8bb4caa..e36bbfa 100644
+--- a/books/15-old-man-and-the-goblins/book.json
++++ b/books/15-old-man-and-the-goblins/book.json
+@@ -56 +56 @@
+-          "status": "published_by_partner",
++          "status": "public_paid_listing",
+@@ -59 +59,6 @@
+-          "public": false
++          "public": true,
++          "url": "https://play.google.com/store/books/details?id=SztBEgAAQBAJ",
++          "verified_at": "2026-12-18T09:04:40Z",
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified.",
++          "price_usd": 3.99,
++          "volume_id": "SztBEgAAQBAJ"
+diff --git a/books/16-lazy-man-and-the-ox/book.json b/books/16-lazy-man-and-the-ox/book.json
+index cee4124..57fa5d1 100644
+--- a/books/16-lazy-man-and-the-ox/book.json
++++ b/books/16-lazy-man-and-the-ox/book.json
+@@ -56 +56 @@
+-          "status": "published_by_partner",
++          "status": "public_paid_listing",
+@@ -59 +59,6 @@
+-          "public": false
++          "public": true,
++          "url": "https://play.google.com/store/books/details?id=TTtBEgAAQBAJ",
++          "verified_at": "2026-12-18T09:04:40Z",
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified.",
++          "price_usd": 3.99,
++          "volume_id": "TTtBEgAAQBAJ"
