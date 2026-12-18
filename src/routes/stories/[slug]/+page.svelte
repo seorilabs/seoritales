@@ -30,7 +30,7 @@
 	const description = $derived(
 		metaDescription(
 			preview
-				? `${tale.title} (${tale.koreanTitle}) — a classic Korean folktale for ages ${tale.ageRange}, preview the opening scene and find the complete illustrated edition.`
+				? `${tale.title} (${tale.koreanTitle}) — a classic Korean folktale for ages ${tale.ageRange}, preview the opening scene ${isPublished(tale) ? 'and find the complete illustrated edition' : 'of the illustrated edition coming soon'}.`
 				: `Read ${tale.title} (${tale.koreanTitle}) in full, free. A classic Korean folktale retold for ages ${tale.ageRange} — about ${readAloudMinutes(tale)} minutes to read aloud.`
 		)
 	);
@@ -91,12 +91,16 @@
 {#if preview}
 	<div class="panel prose">
 		<h2>The rest of this story</h2>
-		<p>
-			This is the opening scene of {tale.title}. The complete story is available in the illustrated
-			edition.
-		</p>
 		{#if isPublished(tale)}
+			<p>
+				This is the opening scene of {tale.title}. The complete story is available in the
+				illustrated edition.
+			</p>
 			<p><a class="buy" href={bookPath(tale)}>Choose a store</a></p>
+		{:else}
+			<p>
+				This is the opening scene of {tale.title}. The complete illustrated edition is coming soon.
+			</p>
 		{/if}
 		<p class="meta">
 			Full colour, ages {tale.ageRange}.

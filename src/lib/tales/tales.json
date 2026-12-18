@@ -116,6 +116,11 @@
           "store": "apple_books",
           "label": "Apple Books",
           "url": "https://books.apple.com/us/book/the-rabbit-and-the-dragon-king/id6835827216"
+        },
+        {
+          "store": "google_play_books",
+          "label": "Google Play Books",
+          "url": "https://play.google.com/store/books/details?id=Ct4uEgAAQBAJ"
         }
       ],
       "priceEbookUsd": 3.99,
@@ -189,6 +194,11 @@
           "store": "apple_books",
           "label": "Apple Books",
           "url": "https://books.apple.com/us/book/heungbu-and-nolbu/id6835833444"
+        },
+        {
+          "store": "google_play_books",
+          "label": "Google Play Books",
+          "url": "https://play.google.com/store/books/details?id=YOAuEgAAQBAJ"
         }
       ],
       "priceEbookUsd": 3.99,
@@ -262,6 +272,11 @@
           "store": "apple_books",
           "label": "Apple Books",
           "url": "https://books.apple.com/us/book/the-fairy-and-the-woodcutter/id6835834776"
+        },
+        {
+          "store": "google_play_books",
+          "label": "Google Play Books",
+          "url": "https://play.google.com/store/books/details?id=tOAuEgAAQBAJ"
         }
       ],
       "priceEbookUsd": 3.99,
@@ -335,6 +350,11 @@
           "store": "apple_books",
           "label": "Apple Books",
           "url": "https://books.apple.com/us/book/kongjwi-and-the-flower-shoe/id6835833434"
+        },
+        {
+          "store": "google_play_books",
+          "label": "Google Play Books",
+          "url": "https://play.google.com/store/books/details?id=P-EuEgAAQBAJ"
         }
       ],
       "priceEbookUsd": 3.99,
@@ -406,6 +426,11 @@
           "store": "apple_books",
           "label": "Apple Books",
           "url": "https://books.apple.com/us/book/the-golden-axe/id6835837398"
+        },
+        {
+          "store": "google_play_books",
+          "label": "Google Play Books",
+          "url": "https://play.google.com/store/books/details?id=X-EuEgAAQBAJ"
         }
       ],
       "priceEbookUsd": 3.99,
@@ -477,6 +502,11 @@
           "store": "apple_books",
           "label": "Apple Books",
           "url": "https://books.apple.com/us/book/the-tiger-and-the-dried-persimmon/id6835837336"
+        },
+        {
+          "store": "google_play_books",
+          "label": "Google Play Books",
+          "url": "https://play.google.com/store/books/details?id=e-EuEgAAQBAJ"
         }
       ],
       "priceEbookUsd": 3.99,
@@ -548,6 +578,11 @@
           "store": "apple_books",
           "label": "Apple Books",
           "url": "https://books.apple.com/us/book/the-goblins-and-the-hazelnut/id6835837339"
+        },
+        {
+          "store": "google_play_books",
+          "label": "Google Play Books",
+          "url": "https://play.google.com/store/books/details?id=neEuEgAAQBAJ"
         }
       ],
       "priceEbookUsd": 3.99,
@@ -619,6 +654,11 @@
           "store": "apple_books",
           "label": "Apple Books",
           "url": "https://books.apple.com/us/book/granny-and-the-tiger/id6835837953"
+        },
+        {
+          "store": "google_play_books",
+          "label": "Google Play Books",
+          "url": "https://play.google.com/store/books/details?id=r-EuEgAAQBAJ"
         }
       ],
       "priceEbookUsd": 3.99,
@@ -690,6 +730,11 @@
           "store": "apple_books",
           "label": "Apple Books",
           "url": "https://books.apple.com/us/book/the-red-fan-and-the-blue-fan/id6835839262"
+        },
+        {
+          "store": "google_play_books",
+          "label": "Google Play Books",
+          "url": "https://play.google.com/store/books/details?id=ueEuEgAAQBAJ"
         }
       ],
       "priceEbookUsd": 3.99,
@@ -722,6 +767,441 @@
             "One hot day, a woodcutter named Min found two fans beside the path: one red, one blue."
           ],
           "alt": "Min, a woodcutter in a sage-green jacket and tan trousers, discovers a round red fan and a round blue fan on a sunny mountain path.",
+          "spread": "spread-01"
+        }
+      ],
+      "previewSpreads": [
+        "spread-01"
+      ]
+    },
+    {
+      "slug": "the-cowherd-and-the-weaver",
+      "sourceDir": "11-cowherd-weaver",
+      "number": 11,
+      "title": "The Cowherd and the Weaver",
+      "subtitle": "A Korean Folktale of Love and Reunion",
+      "koreanTitle": "견우와 직녀",
+      "ageRange": "4-8",
+      "gradeRange": "Preschool - Grade 3",
+      "language": "en",
+      "copyrightYear": "2026",
+      "interiorPages": 24,
+      "status": "production",
+      "statusEbook": null,
+      "statusPaperback": null,
+      "liveDate": null,
+      "asinEbook": null,
+      "asinPaperback": null,
+      "isbn13Paperback": null,
+      "kdpSelect": {
+        "enrolled": false,
+        "termEnds": null
+      },
+      "webPublication": {
+        "mode": "preview"
+      },
+      "readAloudMinutes": 2,
+      "storeLinks": [],
+      "priceEbookUsd": 3.99,
+      "descriptionHtml": null,
+      "backBlurb": null,
+      "keywords": [
+        "bedtime read aloud ages 4-8",
+        "preschool family storytime",
+        "waiting patiently missing someone",
+        "kindness helping others teamwork",
+        "asian heritage classroom reading",
+        "milky way stars magpie bridge",
+        "seventh lunar month festival"
+      ],
+      "categories": [
+        "Children's eBooks > Fairy Tales, Folk Tales & Myths",
+        "Children's eBooks > Geography & Cultures > Multicultural Stories",
+        "Children's eBooks > Social Skills > Friendship"
+      ],
+      "glossaryHeading": null,
+      "glossary": [],
+      "cultureNote": {
+        "heading": null,
+        "body": []
+      },
+      "story": [
+        {
+          "id": "p01",
+          "text": [
+            "High in the sky, Gyeonu the cowherd led his ox to fresh grass."
+          ],
+          "alt": "Gyeonu, an adult cowherd in a teal jacket and ochre trousers, leads a healthy tan ox to fresh grass in a meadow above the clouds.",
+          "spread": "spread-01"
+        }
+      ],
+      "previewSpreads": [
+        "spread-01"
+      ]
+    },
+    {
+      "slug": "the-kings-donkey-ears",
+      "sourceDir": "12-kings-donkey-ears",
+      "number": 12,
+      "title": "The King's Donkey Ears",
+      "subtitle": "A Korean Folktale of a Whispering Secret",
+      "koreanTitle": "임금님 귀는 당나귀 귀",
+      "ageRange": "4-8",
+      "gradeRange": "Preschool - Grade 3",
+      "language": "en",
+      "copyrightYear": "2026",
+      "interiorPages": 24,
+      "status": "correction_submitted",
+      "statusEbook": "live",
+      "statusPaperback": "live",
+      "liveDate": null,
+      "asinEbook": "B0HS1KY26V",
+      "asinPaperback": "B0HS1SQMKM",
+      "isbn13Paperback": "9798143602434",
+      "kdpSelect": {
+        "enrolled": false,
+        "termEnds": null
+      },
+      "webPublication": {
+        "mode": "preview"
+      },
+      "readAloudMinutes": 2,
+      "storeLinks": [
+        {
+          "store": "apple_books",
+          "label": "Apple Books",
+          "url": "https://books.apple.com/us/book/the-kings-donkey-ears/id6835970769"
+        },
+        {
+          "store": "google_play_books",
+          "label": "Google Play Books",
+          "url": "https://play.google.com/store/books/details?id=xvIuEgAAQBAJ"
+        }
+      ],
+      "priceEbookUsd": 3.99,
+      "descriptionHtml": null,
+      "backBlurb": null,
+      "keywords": [
+        "bedtime read aloud ages 4-8",
+        "preschool family storytime",
+        "funny hats windy day adventure",
+        "bamboo forest talking trees",
+        "asian heritage classroom reading",
+        "traditional legends picture books",
+        "surprises imagination curiosity"
+      ],
+      "categories": [
+        "Kindle Books > Children's eBooks > Fairy Tales, Folk Tales & Myths > Asian",
+        "Kindle Books > Children's eBooks > Fairy Tales, Folk Tales & Myths > Multicultural",
+        "Kindle Books > Children's eBooks > Fairy Tales, Folk Tales & Myths > Stories"
+      ],
+      "glossaryHeading": null,
+      "glossary": [],
+      "cultureNote": {
+        "heading": null,
+        "body": []
+      },
+      "story": [
+        {
+          "id": "p01",
+          "text": [
+            "Long ago in Silla, a new king woke to a surprise. His ears had grown as long as a donkey's!"
+          ],
+          "alt": "The king in a plum robe looks into a bronze mirror, surprised by two long gray-brown donkey ears; his black cap rests nearby.",
+          "spread": "spread-01"
+        }
+      ],
+      "previewSpreads": [
+        "spread-01"
+      ]
+    },
+    {
+      "slug": "master-serpent",
+      "sourceDir": "13-master-serpent",
+      "number": 13,
+      "title": "Master Serpent",
+      "subtitle": "A Korean Folktale of a Hidden Skin and a Song",
+      "koreanTitle": "구렁덩덩 신선비",
+      "ageRange": "4-8",
+      "gradeRange": null,
+      "language": "en",
+      "copyrightYear": "2026",
+      "interiorPages": 24,
+      "status": "wide_storefront_partial",
+      "statusEbook": null,
+      "statusPaperback": null,
+      "liveDate": null,
+      "asinEbook": null,
+      "asinPaperback": null,
+      "isbn13Paperback": "9798145521870",
+      "kdpSelect": {
+        "enrolled": false,
+        "termEnds": null
+      },
+      "webPublication": {
+        "mode": "preview"
+      },
+      "readAloudMinutes": 2,
+      "storeLinks": [
+        {
+          "store": "apple_books",
+          "label": "Apple Books",
+          "url": "https://books.apple.com/us/book/master-serpent/id6838622422"
+        },
+        {
+          "store": "google_play_books",
+          "label": "Google Play Books",
+          "url": "https://play.google.com/store/books/details?id=OHEyEgAAQBAJ"
+        }
+      ],
+      "priceEbookUsd": 3.99,
+      "descriptionHtml": null,
+      "backBlurb": null,
+      "keywords": [
+        "bedtime read aloud ages 4 8",
+        "magpie mountain adventure",
+        "snake transformation picture book",
+        "marriage friendship reunion",
+        "east asian legends for children",
+        "preschool family storytime",
+        "kindness courage multicultural classroom"
+      ],
+      "categories": [
+        "Asian",
+        "Multicultural",
+        "Stories"
+      ],
+      "glossaryHeading": null,
+      "glossary": [],
+      "cultureNote": {
+        "heading": null,
+        "body": []
+      },
+      "story": [
+        {
+          "id": "p01",
+          "text": [
+            "Long ago in Korea, a woman lived with her snake son in a little house by a plum tree."
+          ],
+          "alt": "An older woman and her olive-green snake son sit outside a thatched house beside a flowering plum tree.",
+          "spread": "spread-01"
+        }
+      ],
+      "previewSpreads": [
+        "spread-01"
+      ]
+    },
+    {
+      "slug": "the-tigers-on-a-string",
+      "sourceDir": "14-tigers-on-a-string",
+      "number": 14,
+      "title": "The Tigers on a String",
+      "subtitle": "A Korean Folktale of a Slippery Puppy",
+      "koreanTitle": "호랑이 잡은 기름 강아지",
+      "ageRange": "4-8",
+      "gradeRange": null,
+      "language": "en",
+      "copyrightYear": "2026",
+      "interiorPages": 24,
+      "status": "wide_storefront_partial",
+      "statusEbook": null,
+      "statusPaperback": null,
+      "liveDate": null,
+      "asinEbook": null,
+      "asinPaperback": null,
+      "isbn13Paperback": "9798145523348",
+      "kdpSelect": {
+        "enrolled": false,
+        "termEnds": null
+      },
+      "webPublication": {
+        "mode": "preview"
+      },
+      "readAloudMinutes": 2,
+      "storeLinks": [
+        {
+          "store": "apple_books",
+          "label": "Apple Books",
+          "url": "https://books.apple.com/us/book/the-tigers-on-a-string/id6838623597"
+        },
+        {
+          "store": "google_play_books",
+          "label": "Google Play Books",
+          "url": "https://play.google.com/store/books/details?id=nHEyEgAAQBAJ"
+        }
+      ],
+      "priceEbookUsd": 3.99,
+      "descriptionHtml": null,
+      "backBlurb": null,
+      "keywords": [
+        "bedtime read aloud ages 4 8",
+        "funny animal chase picture book",
+        "sesame oil village adventure",
+        "striped cats for kids",
+        "east asian legends classroom",
+        "preschool storytime humor",
+        "slapstick counting three animals"
+      ],
+      "categories": [
+        "Asian",
+        "Multicultural",
+        "Humorous Stories"
+      ],
+      "glossaryHeading": null,
+      "glossary": [],
+      "cultureNote": {
+        "heading": null,
+        "body": []
+      },
+      "story": [
+        {
+          "id": "p01",
+          "text": [
+            "Long ago in Korea, a little puppy lived in a village below a steep hill. Every morning, he ran to greet the oil seller."
+          ],
+          "alt": "A cream puppy with caramel ears runs toward a seller with oil jars on a village road below a wooded hill.",
+          "spread": "spread-01"
+        }
+      ],
+      "previewSpreads": [
+        "spread-01"
+      ]
+    },
+    {
+      "slug": "the-old-man-and-the-goblins",
+      "sourceDir": "15-old-man-and-the-goblins",
+      "number": 15,
+      "title": "The Old Man and the Goblins",
+      "subtitle": "A Korean Folktale of a Bag of Songs",
+      "koreanTitle": "혹부리 영감",
+      "ageRange": "4-8",
+      "gradeRange": null,
+      "language": "en",
+      "copyrightYear": "2026",
+      "interiorPages": 24,
+      "status": "publication_submitted",
+      "statusEbook": null,
+      "statusPaperback": null,
+      "liveDate": null,
+      "asinEbook": null,
+      "asinPaperback": null,
+      "isbn13Paperback": "9798153876344",
+      "kdpSelect": {
+        "enrolled": false,
+        "termEnds": null
+      },
+      "webPublication": {
+        "mode": "preview"
+      },
+      "readAloudMinutes": 2,
+      "storeLinks": [
+        {
+          "store": "google_play_books",
+          "label": "Google Play Books",
+          "url": "https://play.google.com/store/books/details?id=SztBEgAAQBAJ"
+        }
+      ],
+      "priceEbookUsd": 3.99,
+      "descriptionHtml": null,
+      "backBlurb": null,
+      "keywords": [
+        "rainy day sing along",
+        "bedtime read aloud ages 4 8",
+        "preschool rhythm rhymes",
+        "funny magical trade",
+        "mountain woodcutter adventure",
+        "sharing music with friends",
+        "kindergarten call and response"
+      ],
+      "categories": [
+        "Asian",
+        "Multicultural",
+        "Humorous Stories"
+      ],
+      "glossaryHeading": null,
+      "glossary": [],
+      "cultureNote": {
+        "heading": null,
+        "body": []
+      },
+      "story": [
+        {
+          "id": "p01",
+          "text": [
+            "Long ago in Korea, an old woodcutter had a lump on his cheek and a song for every job."
+          ],
+          "alt": "A white-bearded woodcutter in a blue-green jacket carries sticks above a village of thatched roofs.",
+          "spread": "spread-01"
+        }
+      ],
+      "previewSpreads": [
+        "spread-01"
+      ]
+    },
+    {
+      "slug": "the-lazy-man-who-became-an-ox",
+      "sourceDir": "16-lazy-man-and-the-ox",
+      "number": 16,
+      "title": "The Lazy Man Who Became an Ox",
+      "subtitle": "A Korean Folktale of a Magic Mask",
+      "koreanTitle": "소가 된 게으름뱅이",
+      "ageRange": "4-8",
+      "gradeRange": null,
+      "language": "en",
+      "copyrightYear": "2026",
+      "interiorPages": 24,
+      "status": "publication_submitted",
+      "statusEbook": null,
+      "statusPaperback": null,
+      "liveDate": null,
+      "asinEbook": null,
+      "asinPaperback": null,
+      "isbn13Paperback": "9798153876337",
+      "kdpSelect": {
+        "enrolled": false,
+        "termEnds": null
+      },
+      "webPublication": {
+        "mode": "preview"
+      },
+      "readAloudMinutes": 2,
+      "storeLinks": [
+        {
+          "store": "google_play_books",
+          "label": "Google Play Books",
+          "url": "https://play.google.com/store/books/details?id=TTtBEgAAQBAJ"
+        }
+      ],
+      "priceEbookUsd": 3.99,
+      "descriptionHtml": null,
+      "backBlurb": null,
+      "keywords": [
+        "funny farm animals",
+        "bedtime read aloud ages 4 8",
+        "preschool chores cooperation",
+        "radish harvest storytime",
+        "learning responsibility at home",
+        "silly sounds kindergarten",
+        "helping family teamwork"
+      ],
+      "categories": [
+        "Asian",
+        "Multicultural",
+        "Humorous Stories"
+      ],
+      "glossaryHeading": null,
+      "glossary": [],
+      "cultureNote": {
+        "heading": null,
+        "body": []
+      },
+      "story": [
+        {
+          "id": "p01",
+          "text": [
+            "Long ago in Korea, a man named Jun had a favorite word. “Later.”"
+          ],
+          "alt": "Jun, wearing a yellow jacket and red headband, rests under a pine tree.",
           "spread": "spread-01"
         }
       ],
