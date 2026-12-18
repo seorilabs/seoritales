@@ -1,0 +1,565 @@
+{
+	"checkedAt": "2026-12-18T09:04:40Z",
+	"scope": "Public storefront title, exact product ID and paid offer only; not checkout, completed purchase, territory coverage, or settlement.",
+	"sources": {
+		"appleBooks": "iTunes Lookup API (country=us) and the returned books.apple.com product page",
+		"googlePlayBooks": "play.google.com product page JSON-LD Offer, gl=US and gl=KR"
+	},
+	"listings": [
+		{
+			"number": 1,
+			"title": "The Sun and the Moon",
+			"appleBooksUS": {
+				"storeId": "6834414435",
+				"public": true,
+				"title": "The Sun and the Moon",
+				"url": "https://books.apple.com/us/book/the-sun-and-the-moon/id6834414435",
+				"pageHttp": 200,
+				"currency": "USD",
+				"visiblePrice": 3.99
+			},
+			"googlePlayBooks": {
+				"volumeId": "l6UsEgAAQBAJ",
+				"url": "https://play.google.com/store/books/details?id=l6UsEgAAQBAJ",
+				"storefronts": [
+					{
+						"country": "US",
+						"http": 200,
+						"public": true,
+						"title": "The Sun and the Moon: A Korean Folktale of a Sister and Her Brother",
+						"currency": "USD",
+						"visiblePrice": 3.99,
+						"availability": "https://schema.org/InStock"
+					},
+					{
+						"country": "KR",
+						"http": 200,
+						"public": true,
+						"title": "The Sun and the Moon: A Korean Folktale of a Sister and Her Brother",
+						"currency": "KRW",
+						"visiblePrice": 4900.0,
+						"availability": "https://schema.org/InStock"
+					}
+				]
+			}
+		},
+		{
+			"number": 2,
+			"title": "The Rabbit and the Dragon King",
+			"appleBooksUS": {
+				"storeId": "6835827216",
+				"public": true,
+				"title": "The Rabbit and the Dragon King",
+				"url": "https://books.apple.com/us/book/the-rabbit-and-the-dragon-king/id6835827216",
+				"pageHttp": 200,
+				"currency": "USD",
+				"visiblePrice": 3.99
+			},
+			"googlePlayBooks": {
+				"volumeId": "Ct4uEgAAQBAJ",
+				"url": "https://play.google.com/store/books/details?id=Ct4uEgAAQBAJ",
+				"storefronts": [
+					{
+						"country": "US",
+						"http": 200,
+						"public": true,
+						"title": "The Rabbit and the Dragon King: A Korean Folktale of a Clever Rabbit and the Palace Under the Sea",
+						"currency": "USD",
+						"visiblePrice": 3.99,
+						"availability": "https://schema.org/InStock"
+					},
+					{
+						"country": "KR",
+						"http": 200,
+						"public": true,
+						"title": "The Rabbit and the Dragon King: A Korean Folktale of a Clever Rabbit and the Palace Under the Sea",
+						"currency": "KRW",
+						"visiblePrice": 4900.0,
+						"availability": "https://schema.org/InStock"
+					}
+				]
+			}
+		},
+		{
+			"number": 3,
+			"title": "Heungbu and Nolbu",
+			"appleBooksUS": {
+				"storeId": "6835833444",
+				"public": true,
+				"title": "Heungbu and Nolbu",
+				"url": "https://books.apple.com/us/book/heungbu-and-nolbu/id6835833444",
+				"pageHttp": 200,
+				"currency": "USD",
+				"visiblePrice": 3.99
+			},
+			"googlePlayBooks": {
+				"volumeId": "YOAuEgAAQBAJ",
+				"url": "https://play.google.com/store/books/details?id=YOAuEgAAQBAJ",
+				"storefronts": [
+					{
+						"country": "US",
+						"http": 200,
+						"public": true,
+						"title": "Heungbu and Nolbu: A Korean Folktale of Two Brothers, a Grateful Swallow, and the Magic Gourds",
+						"currency": "USD",
+						"visiblePrice": 3.99,
+						"availability": "https://schema.org/InStock"
+					},
+					{
+						"country": "KR",
+						"http": 200,
+						"public": true,
+						"title": "Heungbu and Nolbu: A Korean Folktale of Two Brothers, a Grateful Swallow, and the Magic Gourds",
+						"currency": "KRW",
+						"visiblePrice": 4900.0,
+						"availability": "https://schema.org/InStock"
+					}
+				]
+			}
+		},
+		{
+			"number": 4,
+			"title": "The Fairy and the Woodcutter",
+			"appleBooksUS": {
+				"storeId": "6835834776",
+				"public": true,
+				"title": "The Fairy and the Woodcutter",
+				"url": "https://books.apple.com/us/book/the-fairy-and-the-woodcutter/id6835834776",
+				"pageHttp": 200,
+				"currency": "USD",
+				"visiblePrice": 3.99
+			},
+			"googlePlayBooks": {
+				"volumeId": "tOAuEgAAQBAJ",
+				"url": "https://play.google.com/store/books/details?id=tOAuEgAAQBAJ",
+				"storefronts": [
+					{
+						"country": "US",
+						"http": 200,
+						"public": true,
+						"title": "The Fairy and the Woodcutter: A Korean Folktale of a Winged Robe, a Grateful Deer, and the Well of the Sky",
+						"currency": "USD",
+						"visiblePrice": 3.99,
+						"availability": "https://schema.org/InStock"
+					},
+					{
+						"country": "KR",
+						"http": 200,
+						"public": true,
+						"title": "The Fairy and the Woodcutter: A Korean Folktale of a Winged Robe, a Grateful Deer, and the Well of the Sky",
+						"currency": "KRW",
+						"visiblePrice": 4900.0,
+						"availability": "https://schema.org/InStock"
+					}
+				]
+			}
+		},
+		{
+			"number": 5,
+			"title": "Kongjwi and the Flower Shoe",
+			"appleBooksUS": {
+				"storeId": "6835833434",
+				"public": true,
+				"title": "Kongjwi and the Flower Shoe",
+				"url": "https://books.apple.com/us/book/kongjwi-and-the-flower-shoe/id6835833434",
+				"pageHttp": 200,
+				"currency": "USD",
+				"visiblePrice": 3.99
+			},
+			"googlePlayBooks": {
+				"volumeId": "P-EuEgAAQBAJ",
+				"url": "https://play.google.com/store/books/details?id=P-EuEgAAQBAJ",
+				"storefronts": [
+					{
+						"country": "US",
+						"http": 200,
+						"public": true,
+						"title": "Kongjwi and the Flower Shoe: A Korean Folktale of a Black Ox, a Kind Toad, and One Lost Flower Shoe",
+						"currency": "USD",
+						"visiblePrice": 3.99,
+						"availability": "https://schema.org/InStock"
+					},
+					{
+						"country": "KR",
+						"http": 200,
+						"public": true,
+						"title": "Kongjwi and the Flower Shoe: A Korean Folktale of a Black Ox, a Kind Toad, and One Lost Flower Shoe",
+						"currency": "KRW",
+						"visiblePrice": 4900.0,
+						"availability": "https://schema.org/InStock"
+					}
+				]
+			}
+		},
+		{
+			"number": 6,
+			"title": "The Golden Axe",
+			"appleBooksUS": {
+				"storeId": "6835837398",
+				"public": true,
+				"title": "The Golden Axe",
+				"url": "https://books.apple.com/us/book/the-golden-axe/id6835837398",
+				"pageHttp": 200,
+				"currency": "USD",
+				"visiblePrice": 3.99
+			},
+			"googlePlayBooks": {
+				"volumeId": "X-EuEgAAQBAJ",
+				"url": "https://play.google.com/store/books/details?id=X-EuEgAAQBAJ",
+				"storefronts": [
+					{
+						"country": "US",
+						"http": 200,
+						"public": true,
+						"title": "The Golden Axe: A Korean Folktale of an Honest Woodcutter and the Spirit of the Pond",
+						"currency": "USD",
+						"visiblePrice": 3.99,
+						"availability": "https://schema.org/InStock"
+					},
+					{
+						"country": "KR",
+						"http": 200,
+						"public": true,
+						"title": "The Golden Axe: A Korean Folktale of an Honest Woodcutter and the Spirit of the Pond",
+						"currency": "KRW",
+						"visiblePrice": 4900.0,
+						"availability": "https://schema.org/InStock"
+					}
+				]
+			}
+		},
+		{
+			"number": 7,
+			"title": "The Tiger and the Dried Persimmon",
+			"appleBooksUS": {
+				"storeId": "6835837336",
+				"public": true,
+				"title": "The Tiger and the Dried Persimmon",
+				"url": "https://books.apple.com/us/book/the-tiger-and-the-dried-persimmon/id6835837336",
+				"pageHttp": 200,
+				"currency": "USD",
+				"visiblePrice": 3.99
+			},
+			"googlePlayBooks": {
+				"volumeId": "e-EuEgAAQBAJ",
+				"url": "https://play.google.com/store/books/details?id=e-EuEgAAQBAJ",
+				"storefronts": [
+					{
+						"country": "US",
+						"http": 200,
+						"public": true,
+						"title": "The Tiger and the Dried Persimmon: A Korean Folktale of a Tiger, a Thief, and a Very Scary Sweet",
+						"currency": "USD",
+						"visiblePrice": 3.99,
+						"availability": "https://schema.org/InStock"
+					},
+					{
+						"country": "KR",
+						"http": 200,
+						"public": true,
+						"title": "The Tiger and the Dried Persimmon: A Korean Folktale of a Tiger, a Thief, and a Very Scary Sweet",
+						"currency": "KRW",
+						"visiblePrice": 4900.0,
+						"availability": "https://schema.org/InStock"
+					}
+				]
+			}
+		},
+		{
+			"number": 8,
+			"title": "The Goblins and the Hazelnut",
+			"appleBooksUS": {
+				"storeId": "6835837339",
+				"public": true,
+				"title": "The Goblins and the Hazelnut",
+				"url": "https://books.apple.com/us/book/the-goblins-and-the-hazelnut/id6835837339",
+				"pageHttp": 200,
+				"currency": "USD",
+				"visiblePrice": 3.99
+			},
+			"googlePlayBooks": {
+				"volumeId": "neEuEgAAQBAJ",
+				"url": "https://play.google.com/store/books/details?id=neEuEgAAQBAJ",
+				"storefronts": [
+					{
+						"country": "US",
+						"http": 200,
+						"public": true,
+						"title": "The Goblins and the Hazelnut: A Korean Folktale of Tokkaebi, Gold, and a Magic Club",
+						"currency": "USD",
+						"visiblePrice": 3.99,
+						"availability": "https://schema.org/InStock"
+					},
+					{
+						"country": "KR",
+						"http": 200,
+						"public": true,
+						"title": "The Goblins and the Hazelnut: A Korean Folktale of Tokkaebi, Gold, and a Magic Club",
+						"currency": "KRW",
+						"visiblePrice": 4900.0,
+						"availability": "https://schema.org/InStock"
+					}
+				]
+			}
+		},
+		{
+			"number": 9,
+			"title": "Granny and the Tiger",
+			"appleBooksUS": {
+				"storeId": "6835837953",
+				"public": true,
+				"title": "Granny and the Tiger",
+				"url": "https://books.apple.com/us/book/granny-and-the-tiger/id6835837953",
+				"pageHttp": 200,
+				"currency": "USD",
+				"visiblePrice": 3.99
+			},
+			"googlePlayBooks": {
+				"volumeId": "r-EuEgAAQBAJ",
+				"url": "https://play.google.com/store/books/details?id=r-EuEgAAQBAJ",
+				"storefronts": [
+					{
+						"country": "US",
+						"http": 200,
+						"public": true,
+						"title": "Granny and the Tiger: A Korean Folktale of Red-Bean Porridge and Seven Little Helpers",
+						"currency": "USD",
+						"visiblePrice": 3.99,
+						"availability": "https://schema.org/InStock"
+					},
+					{
+						"country": "KR",
+						"http": 200,
+						"public": true,
+						"title": "Granny and the Tiger: A Korean Folktale of Red-Bean Porridge and Seven Little Helpers",
+						"currency": "KRW",
+						"visiblePrice": 4900.0,
+						"availability": "https://schema.org/InStock"
+					}
+				]
+			}
+		},
+		{
+			"number": 10,
+			"title": "The Red Fan and the Blue Fan",
+			"appleBooksUS": {
+				"storeId": "6835839262",
+				"public": true,
+				"title": "The Red Fan and the Blue Fan",
+				"url": "https://books.apple.com/us/book/the-red-fan-and-the-blue-fan/id6835839262",
+				"pageHttp": 200,
+				"currency": "USD",
+				"visiblePrice": 3.99
+			},
+			"googlePlayBooks": {
+				"volumeId": "ueEuEgAAQBAJ",
+				"url": "https://play.google.com/store/books/details?id=ueEuEgAAQBAJ",
+				"storefronts": [
+					{
+						"country": "US",
+						"http": 200,
+						"public": true,
+						"title": "The Red Fan and the Blue Fan: A Korean Folktale of Magic and Making Amends",
+						"currency": "USD",
+						"visiblePrice": 3.99,
+						"availability": "https://schema.org/InStock"
+					},
+					{
+						"country": "KR",
+						"http": 200,
+						"public": true,
+						"title": "The Red Fan and the Blue Fan: A Korean Folktale of Magic and Making Amends",
+						"currency": "KRW",
+						"visiblePrice": 4900.0,
+						"availability": "https://schema.org/InStock"
+					}
+				]
+			}
+		},
+		{
+			"number": 11,
+			"title": "The Cowherd and the Weaver",
+			"appleBooksUS": null,
+			"googlePlayBooks": null
+		},
+		{
+			"number": 12,
+			"title": "The King's Donkey Ears",
+			"appleBooksUS": {
+				"storeId": "6835970769",
+				"public": true,
+				"title": "The King's Donkey Ears",
+				"url": "https://books.apple.com/us/book/the-kings-donkey-ears/id6835970769",
+				"pageHttp": 200,
+				"currency": "USD",
+				"visiblePrice": 3.99
+			},
+			"googlePlayBooks": {
+				"volumeId": "xvIuEgAAQBAJ",
+				"url": "https://play.google.com/store/books/details?id=xvIuEgAAQBAJ",
+				"storefronts": [
+					{
+						"country": "US",
+						"http": 200,
+						"public": true,
+						"title": "The King's Donkey Ears: A Korean Folktale of a Whispering Secret",
+						"currency": "USD",
+						"visiblePrice": 3.99,
+						"availability": "https://schema.org/InStock"
+					},
+					{
+						"country": "KR",
+						"http": 200,
+						"public": true,
+						"title": "The King's Donkey Ears: A Korean Folktale of a Whispering Secret",
+						"currency": "KRW",
+						"visiblePrice": 4900.0,
+						"availability": "https://schema.org/InStock"
+					}
+				]
+			}
+		},
+		{
+			"number": 13,
+			"title": "Master Serpent",
+			"appleBooksUS": {
+				"storeId": "6838622422",
+				"public": true,
+				"title": "Master Serpent",
+				"url": "https://books.apple.com/us/book/master-serpent/id6838622422",
+				"pageHttp": 200,
+				"currency": "USD",
+				"visiblePrice": 3.99
+			},
+			"googlePlayBooks": {
+				"volumeId": "OHEyEgAAQBAJ",
+				"url": "https://play.google.com/store/books/details?id=OHEyEgAAQBAJ",
+				"storefronts": [
+					{
+						"country": "US",
+						"http": 200,
+						"public": true,
+						"title": "Master Serpent: A Korean Folktale of a Hidden Skin and a Song",
+						"currency": "USD",
+						"visiblePrice": 3.99,
+						"availability": "https://schema.org/InStock"
+					},
+					{
+						"country": "KR",
+						"http": 200,
+						"public": true,
+						"title": "Master Serpent: A Korean Folktale of a Hidden Skin and a Song",
+						"currency": "KRW",
+						"visiblePrice": 4900.0,
+						"availability": "https://schema.org/InStock"
+					}
+				]
+			}
+		},
+		{
+			"number": 14,
+			"title": "The Tigers on a String",
+			"appleBooksUS": {
+				"storeId": "6838623597",
+				"public": true,
+				"title": "The Tigers on a String",
+				"url": "https://books.apple.com/us/book/the-tigers-on-a-string/id6838623597",
+				"pageHttp": 200,
+				"currency": "USD",
+				"visiblePrice": 3.99
+			},
+			"googlePlayBooks": {
+				"volumeId": "nHEyEgAAQBAJ",
+				"url": "https://play.google.com/store/books/details?id=nHEyEgAAQBAJ",
+				"storefronts": [
+					{
+						"country": "US",
+						"http": 200,
+						"public": true,
+						"title": "The Tigers on a String: A Korean Folktale of a Slippery Puppy",
+						"currency": "USD",
+						"visiblePrice": 3.99,
+						"availability": "https://schema.org/InStock"
+					},
+					{
+						"country": "KR",
+						"http": 200,
+						"public": true,
+						"title": "The Tigers on a String: A Korean Folktale of a Slippery Puppy",
+						"currency": "KRW",
+						"visiblePrice": 4900.0,
+						"availability": "https://schema.org/InStock"
+					}
+				]
+			}
+		},
+		{
+			"number": 15,
+			"title": "The Old Man and the Goblins",
+			"appleBooksUS": {
+				"storeId": "6849010172",
+				"public": false,
+				"http": 200,
+				"resultCount": 0
+			},
+			"googlePlayBooks": {
+				"volumeId": "SztBEgAAQBAJ",
+				"url": "https://play.google.com/store/books/details?id=SztBEgAAQBAJ",
+				"storefronts": [
+					{
+						"country": "US",
+						"http": 200,
+						"public": true,
+						"title": "The Old Man and the Goblins: A Korean Folktale of a Bag of Songs",
+						"currency": "USD",
+						"visiblePrice": 3.99,
+						"availability": "https://schema.org/InStock"
+					},
+					{
+						"country": "KR",
+						"http": 200,
+						"public": true,
+						"title": "The Old Man and the Goblins: A Korean Folktale of a Bag of Songs",
+						"currency": "KRW",
+						"visiblePrice": 4900.0,
+						"availability": "https://schema.org/InStock"
+					}
+				]
+			}
+		},
+		{
+			"number": 16,
+			"title": "The Lazy Man Who Became an Ox",
+			"appleBooksUS": {
+				"storeId": "6849010412",
+				"public": false,
+				"http": 200,
+				"resultCount": 0
+			},
+			"googlePlayBooks": {
+				"volumeId": "TTtBEgAAQBAJ",
+				"url": "https://play.google.com/store/books/details?id=TTtBEgAAQBAJ",
+				"storefronts": [
+					{
+						"country": "US",
+						"http": 200,
+						"public": true,
+						"title": "The Lazy Man Who Became an Ox: A Korean Folktale of a Magic Mask",
+						"currency": "USD",
+						"visiblePrice": 3.99,
+						"availability": "https://schema.org/InStock"
+					},
+					{
+						"country": "KR",
+						"http": 200,
+						"public": true,
+						"title": "The Lazy Man Who Became an Ox: A Korean Folktale of a Magic Mask",
+						"currency": "KRW",
+						"visiblePrice": 4900.0,
+						"availability": "https://schema.org/InStock"
+					}
+				]
+			}
+		}
+	]
+}

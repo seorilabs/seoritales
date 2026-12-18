@@ -20,7 +20,8 @@ export type Tale = {
 	/** 원전 한글 제목. */
 	koreanTitle: string;
 	ageRange: string;
-	gradeRange: string;
+	/** KDP 메타데이터에 학년 범위가 없으면 null. */
+	gradeRange: string | null;
 	language: string;
 	copyrightYear: string;
 	interiorPages: number;

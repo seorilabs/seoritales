@@ -78,5 +78,49 @@ export const teachingNotes: Record<string, TeachingNote> = {
 		related: ['the-golden-axe', 'heungbu-and-nolbu', 'the-goblins-and-the-hazelnut'],
 		pick: 'Min finds two mysterious fans beside the path. A playful story for children who enjoy magic and mischief.',
 		theme: 'Greed, consequences, and making amends'
+	},
+	'the-cowherd-and-the-weaver': {
+		searchName: 'The Cowherd and the Weaver: Gyeonu and Jiknyeo',
+		related: ['the-fairy-and-the-woodcutter', 'master-serpent', 'the-sun-and-the-moon'],
+		pick: 'A cowherd and a weaver work side by side high in the sky. A gentle, starry story for quiet evenings and talk about love and work.',
+		theme: 'Love, responsibility, and the story behind the Chilseok stars'
+	},
+	'the-kings-donkey-ears': {
+		searchName: 'The King Has Donkey Ears',
+		related: ['the-red-fan-and-the-blue-fan', 'the-golden-axe', 'the-goblins-and-the-hazelnut'],
+		pick: 'A king wakes up with a very surprising secret under his hat. A funny, whispery tale for children who know how hard it is to keep a secret.',
+		theme: 'Secrets, promises, and how words travel'
+	},
+	'master-serpent': {
+		searchName: 'Master Serpent: Gureongdeongdeong Sinseonbi',
+		related: [
+			'the-cowherd-and-the-weaver',
+			'the-fairy-and-the-woodcutter',
+			'kongjwi-and-the-flower-shoe'
+		],
+		pick: 'A girl who sings as she hangs the washing finds an unusual friend next door. A tender, musical tale for children ready for a little magic.',
+		theme: 'Loyalty, courage, and the power of a shared song'
+	},
+	'the-tigers-on-a-string': {
+		searchName: 'The Tigers on a String: Horangi Jabeun Gireum Gangaji',
+		related: [
+			'the-tiger-and-the-dried-persimmon',
+			'granny-and-the-tiger',
+			'the-rabbit-and-the-dragon-king'
+		],
+		pick: 'A cheerful puppy knocks over a jar of sesame oil in the village. A slapstick chase for children who love counting, slipping, and sliding.',
+		theme: 'One small puppy, three big tigers, and a lot of slipping'
+	},
+	'the-old-man-and-the-goblins': {
+		searchName: 'The Old Man and the Goblins: Hokburi Yeonggam',
+		related: ['the-goblins-and-the-hazelnut', 'heungbu-and-nolbu', 'the-lazy-man-who-became-an-ox'],
+		pick: 'An old woodcutter with a song for every job shelters from a storm in an empty hut. A sing-along tale for rainy days and children who like to join in.',
+		theme: 'Singing, sharing, and the trouble with wanting what others have'
+	},
+	'the-lazy-man-who-became-an-ox': {
+		searchName: 'The Lazy Man Who Became an Ox: Soga Doen Geeureumbaengi',
+		related: ['the-old-man-and-the-goblins', 'the-golden-axe', 'heungbu-and-nolbu'],
+		pick: 'Jun answers every job with one word: "Later." A funny farmyard tale for children who would also rather not do their chores.',
+		theme: 'Laziness, hard work, and helping at home'
 	}
 };
