@@ -1,0 +1,6 @@
+diff --git a/pipeline/export_web.py b/pipeline/export_web.py
+--- a/pipeline/export_web.py
++++ b/pipeline/export_web.py
+@@ -39,0 +40,2 @@ KOREAN_TITLES = {
++    "17-snail-bride": "우렁각시",
++    "18-grateful-magpie": "은혜 갚은 까치",
