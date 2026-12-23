@@ -8,7 +8,7 @@ const published = (b) =>
 	(b.statusEbook === 'live' && Boolean(b.asinEbook)) ||
 	(b.statusPaperback === 'live' && Boolean(b.asinPaperback)) ||
 	b.storeLinks.length > 0;
-/** 2026-12-18 공개 조회(docs/design/2026-12-18-catalog-sixteen/store-readback.json)로 확인한 상품. */
+/** 12월 18일에 1~16권을, 12월 23일에 17~18권을 공개 서점에서 확인했다. */
 const STORES = {
 	1: { apple: '6834414435', google: 'l6UsEgAAQBAJ', amazon: true },
 	2: { apple: '6835827216', google: 'Ct4uEgAAQBAJ', amazon: true },
@@ -25,7 +25,9 @@ const STORES = {
 	13: { apple: '6838622422', google: 'OHEyEgAAQBAJ', amazon: false },
 	14: { apple: '6838623597', google: 'nHEyEgAAQBAJ', amazon: false },
 	15: { apple: null, google: 'SztBEgAAQBAJ', amazon: false },
-	16: { apple: null, google: 'TTtBEgAAQBAJ', amazon: false }
+	16: { apple: null, google: 'TTtBEgAAQBAJ', amazon: false },
+	17: { apple: null, google: 'o49EEgAAQBAJ', amazon: false },
+	18: { apple: null, google: 'AZBEEgAAQBAJ', amazon: false }
 };
 function buildFiles(dir = 'build') {
 	return readdirSync(dir).flatMap((entry) => {
@@ -54,10 +56,10 @@ test('파일럿 공개 번들은 첫 장면과 허용 이미지 한 장만 제�
 		/currently exclusive to Kindle|full text.*returns|read.*in full, free/i
 	);
 });
-test('16권 모두 첫 장면과 허용 이미지 한 장만 공개한다', () => {
+test('18권 모두 첫 장면과 허용 이미지 한 장만 공개한다', () => {
 	assert.deepEqual(
 		books.map((b) => b.number),
-		Array.from({ length: 16 }, (_, i) => i + 1)
+		Array.from({ length: 18 }, (_, i) => i + 1)
 	);
 	for (const tale of books) {
 		assert.equal(tale.webPublication?.mode, 'preview', tale.title);
@@ -133,21 +135,30 @@ test('공개 확인된 Apple·Google·Amazon 상품만 연결한다', () => {
 });
 
 test('공개 확인 전 상품과 지역 전용 주소는 빌드에 남지 않는다', () => {
-	const withheld = ['id6849010172', 'id6849010412', 'gl=KR', 'hl=ko'];
+	const withheld = [
+		'id6849010172',
+		'id6849010412',
+		'id6851175718',
+		'id6851176815',
+		'gl=KR',
+		'hl=ko'
+	];
 	for (const file of buildFiles()) {
 		const text = readFileSync(file, 'utf8');
 		for (const token of withheld) assert.ok(!text.includes(token), `${file}: ${token}`);
 	}
 });
 
-test('새 6권의 원전 제목과 주소를 제공하고 11권은 출간 예정으로 둔다', () => {
+test('11~18권의 원전 제목과 주소를 제공하고 11권은 출간 예정으로 둔다', () => {
 	const titles = {
 		11: ['the-cowherd-and-the-weaver', '견우와 직녀'],
 		12: ['the-kings-donkey-ears', '임금님 귀는 당나귀 귀'],
 		13: ['master-serpent', '구렁덩덩 신선비'],
 		14: ['the-tigers-on-a-string', '호랑이 잡은 기름 강아지'],
 		15: ['the-old-man-and-the-goblins', '혹부리 영감'],
-		16: ['the-lazy-man-who-became-an-ox', '소가 된 게으름뱅이']
+		16: ['the-lazy-man-who-became-an-ox', '소가 된 게으름뱅이'],
+		17: ['the-snail-bride', '우렁각시'],
+		18: ['the-grateful-magpie', '은혜 갚은 까치']
 	};
 	for (const [number, [slug, korean]] of Object.entries(titles)) {
 		const book = books.find((b) => b.number === Number(number));
@@ -155,7 +166,7 @@ test('새 6권의 원전 제목과 주소를 제공하고 11권은 출간 예정
 		assert.ok(existsSync(`build/stories/${slug}/index.html`), slug);
 	}
 	const home = readFileSync('build/index.html', 'utf8');
-	assert.match(home, /All 16 picture books/);
+	assert.match(home, /All 18 picture books/);
 	const eleventh =
 		/<li\b[^>]*>(?:(?!<\/li>)[\s\S])*?the-cowherd-and-the-weaver(?:(?!<\/li>)[\s\S])*<\/li>/.exec(
 			home

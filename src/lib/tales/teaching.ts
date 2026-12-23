@@ -122,5 +122,17 @@ export const teachingNotes: Record<string, TeachingNote> = {
 		related: ['the-old-man-and-the-goblins', 'the-golden-axe', 'heungbu-and-nolbu'],
 		pick: 'Jun answers every job with one word: "Later." A funny farmyard tale for children who would also rather not do their chores.',
 		theme: 'Laziness, hard work, and helping at home'
+	},
+	'the-snail-bride': {
+		searchName: 'The Snail Bride: Ureong Gaksi',
+		related: ['the-grateful-magpie', 'master-serpent', 'the-cowherd-and-the-weaver'],
+		pick: 'A farmer asks a question in a quiet rice field. Pause before the tiny voice answers and let children guess who might be hiding among the green shoots.',
+		theme: 'Patience, sharing a meal, and giving someone time to choose'
+	},
+	'the-grateful-magpie': {
+		searchName: 'The Grateful Magpie: Eunhye Gapeun Kkachi',
+		related: ['heungbu-and-nolbu', 'granny-and-the-tiger', 'the-snail-bride'],
+		pick: 'Three hungry chicks call from a pine tree. Let little listeners join in with each cheep as a young scholar looks up into the branches.',
+		theme: 'Kindness, teamwork, and listening for sounds in the mountains'
 	}
 };

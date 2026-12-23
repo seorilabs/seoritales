@@ -1208,6 +1208,148 @@
       "previewSpreads": [
         "spread-01"
       ]
+    },
+    {
+      "slug": "the-snail-bride",
+      "sourceDir": "17-snail-bride",
+      "number": 17,
+      "title": "The Snail Bride",
+      "subtitle": "A Korean Folktale of Rice and Patience",
+      "koreanTitle": "우렁각시",
+      "ageRange": "4-8",
+      "gradeRange": null,
+      "language": "en",
+      "copyrightYear": "2026",
+      "interiorPages": 24,
+      "status": "publication_submitted",
+      "statusEbook": "in_review",
+      "statusPaperback": "in_review",
+      "liveDate": null,
+      "asinEbook": null,
+      "asinPaperback": null,
+      "isbn13Paperback": "9798156069859",
+      "kdpSelect": {
+        "enrolled": false,
+        "termEnds": null
+      },
+      "webPublication": {
+        "mode": "preview"
+      },
+      "readAloudMinutes": 2,
+      "storeLinks": [
+        {
+          "store": "google_play_books",
+          "label": "Google Play Books",
+          "url": "https://play.google.com/store/books/details?id=o49EEgAAQBAJ"
+        }
+      ],
+      "priceEbookUsd": 3.99,
+      "descriptionHtml": null,
+      "backBlurb": null,
+      "keywords": [
+        "bedtime read aloud ages 4 8",
+        "gentle fairy tale picture book",
+        "waiting for an answer",
+        "farm mystery storytime",
+        "food and family dinner",
+        "magic transformation for kids",
+        "autumn harvest classroom"
+      ],
+      "categories": [
+        "Asian",
+        "Multicultural",
+        "Fantasy & Magic"
+      ],
+      "glossaryHeading": null,
+      "glossary": [],
+      "cultureNote": {
+        "heading": null,
+        "body": []
+      },
+      "story": [
+        {
+          "id": "p01",
+          "text": [
+            "A farmer planted rice in a field full of water. “Who will share this rice with me?” he asked."
+          ],
+          "alt": "A farmer stands among young shoots in a flooded rice field.",
+          "spread": "spread-01"
+        }
+      ],
+      "previewSpreads": [
+        "spread-01"
+      ]
+    },
+    {
+      "slug": "the-grateful-magpie",
+      "sourceDir": "18-grateful-magpie",
+      "number": 18,
+      "title": "The Grateful Magpie",
+      "subtitle": "A Korean Folktale of Three Bell Rings",
+      "koreanTitle": "은혜 갚은 까치",
+      "ageRange": "4-8",
+      "gradeRange": null,
+      "language": "en",
+      "copyrightYear": "2026",
+      "interiorPages": 24,
+      "status": "publication_submitted",
+      "statusEbook": "creation_limit_reached",
+      "statusPaperback": "creation_limit_reached",
+      "liveDate": null,
+      "asinEbook": null,
+      "asinPaperback": null,
+      "isbn13Paperback": null,
+      "kdpSelect": {
+        "enrolled": false,
+        "termEnds": null
+      },
+      "webPublication": {
+        "mode": "preview"
+      },
+      "readAloudMinutes": 2,
+      "storeLinks": [
+        {
+          "store": "google_play_books",
+          "label": "Google Play Books",
+          "url": "https://play.google.com/store/books/details?id=AZBEEgAAQBAJ"
+        }
+      ],
+      "priceEbookUsd": 3.99,
+      "descriptionHtml": null,
+      "backBlurb": null,
+      "keywords": [
+        "bedtime read aloud ages 4 8",
+        "helping others kindness classroom",
+        "forest animals storytime",
+        "counting sounds preschool activity",
+        "gentle suspense for kids",
+        "birds teamwork rescue",
+        "thank you for a friend"
+      ],
+      "categories": [
+        "Asian",
+        "Multicultural",
+        "Animals"
+      ],
+      "glossaryHeading": null,
+      "glossary": [],
+      "cultureNote": {
+        "heading": null,
+        "body": []
+      },
+      "story": [
+        {
+          "id": "p01",
+          "text": [
+            "A young scholar was walking through the mountains when he heard, “Cheep! Cheep! Cheep!”"
+          ],
+          "alt": "A scholar in a blue robe and black hat pauses on a mountain path.",
+          "spread": "spread-01"
+        }
+      ],
+      "previewSpreads": [
+        "spread-01"
+      ]
     }
   ]
 }

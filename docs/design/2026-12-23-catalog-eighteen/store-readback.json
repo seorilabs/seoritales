@@ -1,0 +1,76 @@
+[
+	{
+		"number": 17,
+		"title": "The Snail Bride",
+		"google": {
+			"url": "https://play.google.com/store/books/details?id=o49EEgAAQBAJ",
+			"volume_id": "o49EEgAAQBAJ",
+			"price_usd": 3.99,
+			"verified_at": "2026-12-23T22:16:32+09:00",
+			"storefront_checks": {
+				"US": {
+					"http": 200,
+					"product_page_visible": true,
+					"purchase_button_visible": true,
+					"purchase_button_enabled": true,
+					"guest": true,
+					"checked_at": "2026-12-23T22:16:32+09:00",
+					"url": "https://play.google.com/store/books/details?id=o49EEgAAQBAJ&gl=US&hl=en",
+					"list_usd": 3.99,
+					"signed_in_purchase_button_enabled": false
+				},
+				"KR": {
+					"http": 200,
+					"product_page_visible": true,
+					"purchase_button_visible": true,
+					"purchase_button_enabled": true,
+					"guest": true,
+					"checked_at": "2026-12-23T22:16:32+09:00",
+					"url": "https://play.google.com/store/books/details?id=o49EEgAAQBAJ&gl=KR&hl=ko",
+					"list_krw": 5400,
+					"displayed_sale_price_krw": 4900,
+					"signed_in_purchase_button_enabled": true
+				}
+			}
+		},
+		"apple": "waiting_for_review",
+		"amazon": "in_review"
+	},
+	{
+		"number": 18,
+		"title": "The Grateful Magpie",
+		"google": {
+			"url": "https://play.google.com/store/books/details?id=AZBEEgAAQBAJ",
+			"volume_id": "AZBEEgAAQBAJ",
+			"price_usd": 3.99,
+			"verified_at": "2026-12-23T22:16:32+09:00",
+			"storefront_checks": {
+				"US": {
+					"http": 200,
+					"product_page_visible": true,
+					"purchase_button_visible": true,
+					"purchase_button_enabled": true,
+					"guest": true,
+					"checked_at": "2026-12-23T22:16:32+09:00",
+					"url": "https://play.google.com/store/books/details?id=AZBEEgAAQBAJ&gl=US&hl=en",
+					"list_usd": 3.99,
+					"signed_in_purchase_button_enabled": false
+				},
+				"KR": {
+					"http": 200,
+					"product_page_visible": true,
+					"purchase_button_visible": true,
+					"purchase_button_enabled": true,
+					"guest": true,
+					"checked_at": "2026-12-23T22:16:32+09:00",
+					"url": "https://play.google.com/store/books/details?id=AZBEEgAAQBAJ&gl=KR&hl=ko",
+					"list_krw": 5400,
+					"displayed_sale_price_krw": 4900,
+					"signed_in_purchase_button_enabled": true
+				}
+			}
+		},
+		"apple": "waiting_for_review",
+		"amazon": "creation_limit_reached"
+	}
+]

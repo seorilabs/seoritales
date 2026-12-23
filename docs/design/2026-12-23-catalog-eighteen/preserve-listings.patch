@@ -1,0 +1,56 @@
+diff --git a/books/15-old-man-and-the-goblins/book.json b/books/15-old-man-and-the-goblins/book.json
+--- a/books/15-old-man-and-the-goblins/book.json
++++ b/books/15-old-man-and-the-goblins/book.json
+@@ -37,4 +37,2 @@
+       "ebook_wide_eligible": true,
+-      "asin_ebook": "B0HWQ7WPVS",
+-      "asin_paperback": "B0HWQHXTTB",
+       "isbn13_paperback": "9798153876344",
+@@ -51,2 +49,9 @@
+           "approved": false,
++          "public": false
++        },
++        "google_play_books": {
++          "store_id": "GGKEY:6JFC2JJ4EGF",
++          "status": "public_paid_listing",
++          "submitted": true,
++          "approved": true,
+           "public": true,
+@@ -57,9 +62,2 @@
+           "volume_id": "SztBEgAAQBAJ"
+-        },
+-        "google_play_books": {
+-          "store_id": "GGKEY:6JFC2JJ4EGF",
+-          "status": "public_paid_listing",
+-          "submitted": true,
+-          "approved": true,
+-          "public": true
+         }
+diff --git a/books/16-lazy-man-and-the-ox/book.json b/books/16-lazy-man-and-the-ox/book.json
+--- a/books/16-lazy-man-and-the-ox/book.json
++++ b/books/16-lazy-man-and-the-ox/book.json
+@@ -37,4 +37,2 @@
+       "ebook_wide_eligible": true,
+-      "asin_ebook": "B0HWQ8L2CH",
+-      "asin_paperback": "B0HWR3RPLP",
+       "isbn13_paperback": "9798153876337",
+@@ -51,2 +49,9 @@
+           "approved": false,
++          "public": false
++        },
++        "google_play_books": {
++          "store_id": "GGKEY:7606RKGJ9GK",
++          "status": "public_paid_listing",
++          "submitted": true,
++          "approved": true,
+           "public": true,
+@@ -57,9 +62,2 @@
+           "volume_id": "TTtBEgAAQBAJ"
+-        },
+-        "google_play_books": {
+-          "store_id": "GGKEY:7606RKGJ9GK",
+-          "status": "public_paid_listing",
+-          "submitted": true,
+-          "approved": true,
+-          "public": true
+         }
