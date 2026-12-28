@@ -1,0 +1,405 @@
+diff --git a/books/01-sun-and-moon/book.json b/books/01-sun-and-moon/book.json
+index 651fbda..fc33dfe 100644
+--- a/books/01-sun-and-moon/book.json
++++ b/books/01-sun-and-moon/book.json
+@@ -69,7 +69,8 @@
+       "kdp_checked_at": "2026-10-27T20:15:15+09:00",
+       "kdp_evidence_nas": "/Volumes/Data/Backup/agent-artifacts/folktales/2026-10-27/read-only/kdp-select-c0720bac/summary.json",
+       "kdp_select_checked_at": "2026-11-17T09:38:42.820956+00:00",
+-      "kdp_select_auto_renewal": null
++      "kdp_select_auto_renewal": null,
++      "list_price_paperback_usd": 9.99
+     },
+     "paperback": {
+       "glossary_heading": "Korean Words in This Story",
+diff --git a/books/02-rabbit-dragon-king/book.json b/books/02-rabbit-dragon-king/book.json
+index 13dc933..0d975fd 100644
+--- a/books/02-rabbit-dragon-king/book.json
++++ b/books/02-rabbit-dragon-king/book.json
+@@ -86,7 +86,8 @@
+       "kdp_checked_at": "2026-10-27T20:15:15+09:00",
+       "kdp_evidence_nas": "/Volumes/Data/Backup/agent-artifacts/folktales/2026-10-27/read-only/kdp-select-c0720bac/summary.json",
+       "kdp_select_checked_at": "2026-11-17T09:38:42.820956+00:00",
+-      "kdp_select_auto_renewal": null
++      "kdp_select_auto_renewal": null,
++      "list_price_paperback_usd": 9.99
+     },
+     "web_publication": {
+       "mode": "preview",
+diff --git a/books/03-heungbu-nolbu/book.json b/books/03-heungbu-nolbu/book.json
+index 8f05469..050b54b 100644
+--- a/books/03-heungbu-nolbu/book.json
++++ b/books/03-heungbu-nolbu/book.json
+@@ -84,7 +84,8 @@
+       "kdp_checked_at": "2026-10-27T20:15:15+09:00",
+       "kdp_evidence_nas": "/Volumes/Data/Backup/agent-artifacts/folktales/2026-10-27/read-only/kdp-select-c0720bac/summary.json",
+       "kdp_select_checked_at": "2026-11-17T09:38:42.820956+00:00",
+-      "kdp_select_auto_renewal": null
++      "kdp_select_auto_renewal": null,
++      "list_price_paperback_usd": 9.99
+     },
+     "web_publication": {
+       "mode": "preview",
+diff --git a/books/04-fairy-woodcutter/book.json b/books/04-fairy-woodcutter/book.json
+index 85bff57..330ba5d 100644
+--- a/books/04-fairy-woodcutter/book.json
++++ b/books/04-fairy-woodcutter/book.json
+@@ -84,7 +84,8 @@
+       "kdp_checked_at": "2026-10-27T20:15:15+09:00",
+       "kdp_evidence_nas": "/Volumes/Data/Backup/agent-artifacts/folktales/2026-10-27/read-only/kdp-select-c0720bac/summary.json",
+       "kdp_select_checked_at": "2026-11-17T09:38:42.820956+00:00",
+-      "kdp_select_auto_renewal": null
++      "kdp_select_auto_renewal": null,
++      "list_price_paperback_usd": 9.99
+     },
+     "web_publication": {
+       "mode": "preview",
+diff --git a/books/05-kongjwi-patjwi/book.json b/books/05-kongjwi-patjwi/book.json
+index 21d1c87..424dd15 100644
+--- a/books/05-kongjwi-patjwi/book.json
++++ b/books/05-kongjwi-patjwi/book.json
+@@ -136,7 +136,8 @@
+       "kdp_evidence_nas": "/Volumes/Data/Backup/agent-artifacts/folktales/2026-10-27/read-only/kdp-select-c0720bac/summary.json",
+       "kdp_select_checked_at": "2026-11-17T09:38:42.820956+00:00",
+       "kdp_select_auto_renewal": null,
+-      "retail_recheck_required": true
++      "retail_recheck_required": true,
++      "list_price_paperback_usd": 9.99
+     },
+     "web_publication": {
+       "mode": "preview",
+diff --git a/books/06-golden-axe/book.json b/books/06-golden-axe/book.json
+index ec9dad8..8f3267b 100644
+--- a/books/06-golden-axe/book.json
++++ b/books/06-golden-axe/book.json
+@@ -90,7 +90,7 @@
+           "price_usd": 3.99,
+           "asin": "B0HCGLWYB3",
+           "live_date": null,
+-          "amazon_com_buyable": null,
++          "amazon_com_buyable": false,
+           "converted_body_reviewed": true,
+           "converted_cover_reviewed": "pass_native_portrait",
+           "ai_saved_readback": true,
+@@ -100,10 +100,10 @@
+           "royalty_usd": 2.46,
+           "candidate_live_confirmed": false,
+           "amazon_com_url": "https://www.amazon.com/dp/B0HCGLWYB3",
+-          "retail_status": "HTTP 404 at initial product-page check",
++          "retail_status": "HTTP 404 on two checks; paperback page and Kindle search list no Kindle edition",
+           "live_confirmed_at": "2026-10-27T20:15:15+09:00",
+           "retail_recheck_required": true,
+-          "retail_checked_date": "2026-10-23"
++          "retail_checked_date": "2026-12-28"
+         },
+         "paperback": {
+           "status": "live",
+@@ -133,7 +133,8 @@
+       "kdp_select_checked_at": "2026-11-17T09:38:42.820956+00:00",
+       "kdp_select_auto_renewal": null,
+       "retail_recheck_required": true,
+-      "kdp_live_confirmed_at": "2026-10-27T20:15:15+09:00"
++      "kdp_live_confirmed_at": "2026-10-27T20:15:15+09:00",
++      "list_price_paperback_usd": 9.99
+     },
+     "cover": {
+       "portrait_text_bottom": 0.26
+diff --git a/books/07-tiger-and-persimmon/book.json b/books/07-tiger-and-persimmon/book.json
+index fc0c0dd..725f265 100644
+--- a/books/07-tiger-and-persimmon/book.json
++++ b/books/07-tiger-and-persimmon/book.json
+@@ -178,7 +178,8 @@
+       "upload_complete": true,
+       "publication_submitted": true,
+       "publication_complete": false,
+-      "kdp_select_checked_at": "2026-11-17T09:38:42.820956+00:00"
++      "kdp_select_checked_at": "2026-11-17T09:38:42.820956+00:00",
++      "list_price_paperback_usd": 9.99
+     },
+     "web_publication": {
+       "mode": "preview",
+diff --git a/books/08-goblins-and-hazelnut/book.json b/books/08-goblins-and-hazelnut/book.json
+index b8947df..be7eeac 100644
+--- a/books/08-goblins-and-hazelnut/book.json
++++ b/books/08-goblins-and-hazelnut/book.json
+@@ -211,7 +211,8 @@
+       "upload_complete": true,
+       "publication_submitted": true,
+       "publication_complete": false,
+-      "kdp_select_checked_at": "2026-11-17T09:38:42.820956+00:00"
++      "kdp_select_checked_at": "2026-11-17T09:38:42.820956+00:00",
++      "list_price_paperback_usd": 9.99
+     },
+     "web_publication": {
+       "mode": "preview",
+diff --git a/books/09-granny-and-tiger/book.json b/books/09-granny-and-tiger/book.json
+index ab9895e..002d76c 100644
+--- a/books/09-granny-and-tiger/book.json
++++ b/books/09-granny-and-tiger/book.json
+@@ -232,7 +232,8 @@
+       "upload_complete": true,
+       "publication_submitted": true,
+       "publication_complete": false,
+-      "kdp_select_checked_at": "2026-11-17T09:38:42.820956+00:00"
++      "kdp_select_checked_at": "2026-11-17T09:38:42.820956+00:00",
++      "list_price_paperback_usd": 9.99
+     },
+     "web_publication": {
+       "mode": "preview",
+diff --git a/books/10-red-blue-fan/book.json b/books/10-red-blue-fan/book.json
+index 52b4790..3f77baf 100644
+--- a/books/10-red-blue-fan/book.json
++++ b/books/10-red-blue-fan/book.json
+@@ -87,7 +87,8 @@
+           "price_usd": 3.99,
+           "volume_id": "ueEuEgAAQBAJ"
+         }
+-      }
++      },
++      "list_price_paperback_usd": 9.99
+     },
+     "modified_utc": "2026-11-03T12:58:25Z",
+     "web_publication": {
+diff --git a/books/12-kings-donkey-ears/book.json b/books/12-kings-donkey-ears/book.json
+index bb91639..6a57ffe 100644
+--- a/books/12-kings-donkey-ears/book.json
++++ b/books/12-kings-donkey-ears/book.json
+@@ -240,7 +240,8 @@
+         "paperback": {
+           "status": "live"
+         }
+-      }
++      },
++      "list_price_paperback_usd": 9.99
+     },
+     "modified_utc": "2026-11-18T01:29:07.860001+00:00",
+     "web_publication": {
+diff --git a/books/15-old-man-and-the-goblins/book.json b/books/15-old-man-and-the-goblins/book.json
+index d8e2f4b..c69945c 100644
+--- a/books/15-old-man-and-the-goblins/book.json
++++ b/books/15-old-man-and-the-goblins/book.json
+@@ -77,7 +77,8 @@
+         "paperback": {
+           "status": "live"
+         }
+-      }
++      },
++      "list_price_paperback_usd": 9.99
+     },
+     "web_publication": {
+       "mode": "preview",
+diff --git a/books/16-lazy-man-and-the-ox/book.json b/books/16-lazy-man-and-the-ox/book.json
+index e3e690c..bafe65d 100644
+--- a/books/16-lazy-man-and-the-ox/book.json
++++ b/books/16-lazy-man-and-the-ox/book.json
+@@ -77,7 +77,8 @@
+         "paperback": {
+           "status": "live"
+         }
+-      }
++      },
++      "list_price_paperback_usd": 9.99
+     },
+     "web_publication": {
+       "mode": "preview",
+diff --git a/pipeline/export_web.py b/pipeline/export_web.py
+index 38c3049..c23f064 100644
+--- a/pipeline/export_web.py
++++ b/pipeline/export_web.py
+@@ -17,6 +17,12 @@ from PIL import Image
+ 
+ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ BOOKS = os.path.join(ROOT, "books")
++WORLD = os.path.join(ROOT, "world")
++
++# 판매가 확인된 세계 편만 내보낸다. 값은 화면에 쓰는 이야기의 출신이다.
++WORLD_ORIGINS = {
++    "01-three-little-pigs": "English folktale",
++}
+ 
+ # Original Korean titles. Not recorded in book.json (only prose in storyboard-en.md),
+ # so they are declared here and cross-checked against the book directory name.
+@@ -48,6 +54,8 @@ PREVIEW_SPREADS = (1, 4, 8)
+ COVER_W = 800          # 2x the largest rendered width on the site
+ SPREAD_W = 900
+ OG_SIZE = (1200, 630)
++# 정사각 표지 그림을 가로로 자를 때 남길 세로 위치. 0은 위, 1은 아래다.
++OG_FOCUS = {"01-three-little-pigs": 0.8}
+ 
+ 
+ def slugify(text):
+@@ -65,13 +73,13 @@ def save_webp(src, dst, width):
+     return os.path.getsize(dst)
+ 
+ 
+-def save_og(src, dst):
+-    """1200x630 centre crop. JPEG, because some share-card crawlers still skip WebP."""
++def save_og(src, dst, focus=0.5):
++    """1200x630 crop. JPEG, because some share-card crawlers still skip WebP."""
+     im = Image.open(src).convert("RGB")
+     tw, th = OG_SIZE
+     scale = max(tw / im.width, th / im.height)
+     im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+-    left, top = (im.width - tw) // 2, (im.height - th) // 2
++    left, top = (im.width - tw) // 2, int((im.height - th) * focus)
+     im.crop((left, top, left + tw, top + th)).save(
+         dst, "JPEG", quality=86, optimize=True, progressive=True
+     )
+@@ -115,7 +123,7 @@ def public_store_links(distribution):
+     return links
+ 
+ 
+-def export_book(bookdir, outdir):
++def export_book(bookdir, outdir, collection):
+     name = os.path.basename(bookdir.rstrip("/"))
+     with open(os.path.join(bookdir, "book.json")) as source:
+         book = json.load(source)
+@@ -130,7 +138,7 @@ def export_book(bookdir, outdir):
+         mode = "preview"
+     preview_numbers = (1,) if mode == "preview" else PREVIEW_SPREADS
+ 
+-    if name not in KOREAN_TITLES:
++    if collection == "korean" and name not in KOREAN_TITLES:
+         sys.exit(f"{name}: no Korean title declared in KOREAN_TITLES")
+ 
+     slug = slugify(meta["title"])
+@@ -142,7 +150,7 @@ def export_book(bookdir, outdir):
+         os.path.join(imgdir, "cover.webp"), COVER_W)
+     total += save_og(
+         os.path.join(bookdir, "cover", "cover-art-square.png"),
+-        os.path.join(imgdir, "og.jpg"))
++        os.path.join(imgdir, "og.jpg"), OG_FOCUS.get(name, 0.5))
+ 
+     previews = []
+     for n in preview_numbers:
+@@ -178,18 +186,23 @@ def export_book(bookdir, outdir):
+ 
+     return {
+         "slug": slug,
++        "collection": collection,
++        "origin": "Korean folktale" if collection == "korean" else WORLD_ORIGINS[name],
+         "sourceDir": name,
+         "number": meta["book_number"],
+         "title": meta["title"],
+         "subtitle": meta["subtitle"],
+-        "koreanTitle": KOREAN_TITLES[name],
++        "koreanTitle": KOREAN_TITLES[name] if collection == "korean" else None,
+         "ageRange": meta["age_range"],
+         "gradeRange": kdp.get("grade_range"),
+         "language": meta["language"],
+         "copyrightYear": meta["copyright_year"],
+         "interiorPages": kdp.get("paperback", {}).get("interior_pages"),
+         "status": dist.get("status"),
+-        "statusEbook": dist.get("editions", {}).get("ebook", {}).get("status", dist.get("status") if clean(dist.get("asin_ebook")) else None),
++        # KDP가 Live여도 Amazon 상품 페이지가 없으면 판매 중으로 내보내지 않는다.
++        "statusEbook": "retail_unavailable"
++        if dist.get("editions", {}).get("ebook", {}).get("amazon_com_buyable") is False
++        else dist.get("editions", {}).get("ebook", {}).get("status", dist.get("status") if clean(dist.get("asin_ebook")) else None),
+         "statusPaperback": dist.get("editions", {}).get("paperback", {}).get("status", dist.get("status") if clean(dist.get("asin_paperback")) else None),
+         "liveDate": clean(dist.get("kdp_live_date")),
+         "asinEbook": clean(dist.get("asin_ebook")),
+@@ -205,6 +218,7 @@ def export_book(bookdir, outdir):
+         "readAloudMinutes": reading_minutes,
+         "storeLinks": public_store_links(dist),
+         "priceEbookUsd": dist.get("list_price_usd"),
++        "pricePaperbackUsd": dist.get("list_price_paperback_usd"),
+         "descriptionHtml": kdp["description_html"] if mode == "full" else None,
+         "backBlurb": pb.get("back_blurb") if mode == "full" else None,
+         "keywords": kdp.get("keywords", []),
+@@ -227,37 +241,34 @@ def main():
+     args = ap.parse_args()
+     os.makedirs(args.out, exist_ok=True)
+ 
+-    dirs = sorted(
+-        os.path.join(BOOKS, d) for d in os.listdir(BOOKS)
+-        if os.path.isdir(os.path.join(BOOKS, d))
+-    )
+-    books, total = [], 0
+-    for d in dirs:
+-        b = export_book(d, args.out)
++    sources = {
++        "korean": sorted(
++            os.path.join(BOOKS, d) for d in os.listdir(BOOKS)
++            if os.path.isdir(os.path.join(BOOKS, d))
++        ),
++        "world": [os.path.join(WORLD, d) for d in sorted(WORLD_ORIGINS)],
++    }
++    series, books, total = {}, [], 0
++    for collection, dirs in sources.items():
++        meta0 = json.load(open(os.path.join(dirs[0], "book.json")))["meta"]
++        series[collection] = {k: meta0[f] for k, f in (
++            ("name", "series"), ("author", "author"), ("publisher", "publisher"))}
++        exported = [export_book(d, args.out, collection) for d in dirs]
++        books += sorted(exported, key=lambda b: b["number"])
++    for b in books:
+         total += b.pop("_bytes")
+-        books.append(b)
+         flag = "" if b["asinEbook"] or b["asinPaperback"] else "   <- no published edition ASIN"
+-        print(f"  {b['number']}. {b['slug']:32} {b['asinEbook'] or '-':12}{flag}")
+-    books.sort(key=lambda b: b["number"])
+-
+-    first = json.load(open(os.path.join(dirs[0], "kdp", "metadata.json")))
+-    meta0 = json.load(open(os.path.join(dirs[0], "book.json")))["meta"]
+-    bundle = {
+-        "series": {
+-            "name": meta0["series"],
+-            "author": meta0["author"],
+-            "publisher": meta0["publisher"],
+-            "descriptionHtml": first["series"]["description_html"],
+-            "seriesPageAsin": meta0["distribution"].get("series_page_asin"),
+-        },
+-        "books": books,
+-    }
++        print(f"  {b['collection']} {b['number']}. {b['slug']:32} {b['asinEbook'] or '-':12}{flag}")
++    slugs = [b["slug"] for b in books]
++    if len(set(slugs)) != len(slugs):
++        sys.exit("duplicate slug across collections")
++    bundle = {"series": series, "books": books}
+     path = os.path.join(args.out, "tales.json")
+     with open(path, "w") as f:
+         json.dump(bundle, f, ensure_ascii=False, indent=2)
+         f.write("\n")
+ 
+-    missing = [b["number"] for b in books if not b["asinEbook"] and not b["asinPaperback"]]
++    missing = [f"{b['collection']} {b['number']}" for b in books if not b["asinEbook"] and not b["asinPaperback"]]
+     print(f"\n{path}  ({os.path.getsize(path)/1024:.0f} KB)")
+     print(f"images: {total/1024/1024:.2f} MB")
+     if missing:
+diff --git a/world/01-three-little-pigs/book.json b/world/01-three-little-pigs/book.json
+index b857e31..907d779 100644
+--- a/world/01-three-little-pigs/book.json
++++ b/world/01-three-little-pigs/book.json
+@@ -20,10 +20,31 @@
+       ]
+     },
+     "distribution": {
+-      "status": "submitted",
++      "status": "live",
+       "uploaded": true,
+       "publication_submitted": true,
+-      "publication_complete": false
++      "publication_complete": false,
++      "kdp_select": false,
++      "asin_ebook": "B0HXZHWQNX",
++      "isbn13_paperback": "9798157482503",
++      "list_price_usd": 3.99,
++      "editions": {
++        "ebook": {
++          "status": "live"
++        },
++        "paperback": {
++          "status": "in_review"
++        }
++      },
++      "wide_stores": {
++        "google_play_books": {
++          "status": "buyable",
++          "purchase_verified": true,
++          "verified_at": "2026-12-28T12:30:00Z",
++          "volume_id": "7L9GEgAAQBAJ",
++          "url": "https://play.google.com/store/books/details?id=7L9GEgAAQBAJ"
++        }
++      }
+     },
+     "paperback": {
+       "dedication": [

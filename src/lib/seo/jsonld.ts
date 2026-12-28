@@ -1,7 +1,16 @@
 import { site } from '$lib/site';
 import { absoluteUrl } from '$lib/seo/urls';
-import { bookPath, coverPath, editionUrl, isPublished, series, storyPath } from '$lib/tales/data';
-import type { Tale } from '$lib/tales/types';
+import {
+	bookPath,
+	collections,
+	coverPath,
+	editionUrl,
+	isPublished,
+	mainPath,
+	seriesOf,
+	talesIn
+} from '$lib/tales/data';
+import type { CollectionId, Tale } from '$lib/tales/types';
 import { teachingNotes } from '$lib/tales/teaching';
 
 export const ORGANIZATION_ID = `${site.url}/#organization`;
@@ -56,14 +65,14 @@ export function bookSchema(tale: Tale) {
 		'@type': 'Book',
 		'@id': `${absoluteUrl(bookPath(tale))}#book`,
 		name: tale.title,
-		alternateName: tale.koreanTitle,
-		description: tale.backBlurb ?? teachingNotes[tale.slug].pick,
-		author: { '@type': 'Organization', name: series.author },
+		...(tale.koreanTitle ? { alternateName: tale.koreanTitle } : {}),
+		description: teachingNotes[tale.slug].pick,
+		author: { '@type': 'Organization', name: seriesOf(tale).author },
 		publisher: { '@id': ORGANIZATION_ID },
 		inLanguage: 'en',
 		image: absoluteUrl(coverPath(tale)),
 		url: absoluteUrl(bookPath(tale)),
-		isPartOf: { '@type': 'BookSeries', name: series.name },
+		isPartOf: { '@type': 'BookSeries', name: seriesOf(tale).name },
 		typicalAgeRange: tale.ageRange,
 		workExample: [
 			...tale.storeLinks.map((store) => ({
@@ -104,61 +113,61 @@ export function bookSchema(tale: Tale) {
 	};
 }
 
-/** 공개 범위에 맞는 이야기 또는 첫 장면. */
+/** 사이트에 공개한 첫 장면. */
 export function storySchema(tale: Tale, path: string) {
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'ShortStory',
 		'@id': `${absoluteUrl(path)}#story`,
 		name: tale.title,
-		alternateName: tale.koreanTitle,
+		...(tale.koreanTitle ? { alternateName: tale.koreanTitle } : {}),
 		url: absoluteUrl(path),
 		inLanguage: 'en',
-		genre: 'Korean folktale',
-		description:
-			tale.webPublication.mode === 'preview'
-				? 'Opening scene preview of the illustrated edition.'
-				: 'Complete read-aloud story.',
+		genre: tale.origin,
+		description: 'Opening scene preview of the illustrated edition.',
 		isAccessibleForFree: true,
 		typicalAgeRange: tale.ageRange,
-		author: { '@type': 'Organization', name: series.author },
+		author: { '@type': 'Organization', name: seriesOf(tale).author },
 		publisher: { '@id': ORGANIZATION_ID },
 		...(isPublished(tale) ? { isPartOf: { '@id': `${absoluteUrl(bookPath(tale))}#book` } } : {}),
 		isBasedOn: {
 			'@type': 'CreativeWork',
-			name: tale.koreanTitle,
-			description: 'Traditional Korean folktale in the public domain.'
+			name: tale.koreanTitle ?? tale.title,
+			description: `Traditional ${tale.origin} in the public domain.`
 		}
 	};
 }
 
-export function storyListSchema(tales: Tale[]) {
+export function taleListSchema(tales: Tale[]) {
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'ItemList',
-		name: 'Korean picture books and previews',
+		name: 'Folktale picture books',
 		itemListElement: tales.map((tale, index) => ({
 			'@type': 'ListItem',
 			position: index + 1,
 			name: tale.title,
-			url: absoluteUrl(isPublished(tale) ? bookPath(tale) : storyPath(tale))
+			url: absoluteUrl(mainPath(tale))
 		}))
 	};
 }
 
-export function seriesListSchema(tales: Tale[]) {
+export function seriesSchema(id: CollectionId) {
+	const { path, series } = collections[id];
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'BookSeries',
 		name: series.name,
-		url: `${site.url}/`,
+		url: absoluteUrl(path),
 		inLanguage: 'en',
 		publisher: { '@id': ORGANIZATION_ID },
-		hasPart: tales.map((tale) => ({
-			'@type': 'Book',
-			name: tale.title,
-			url: absoluteUrl(bookPath(tale)),
-			position: tale.number
-		}))
+		hasPart: talesIn(id)
+			.filter(isPublished)
+			.map((tale) => ({
+				'@type': 'Book',
+				name: tale.title,
+				url: absoluteUrl(bookPath(tale)),
+				position: tale.number
+			}))
 	};
 }

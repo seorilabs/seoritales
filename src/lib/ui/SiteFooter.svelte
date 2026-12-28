@@ -1,34 +1,43 @@
 <script lang="ts">
 	import { site } from '$lib/site';
-	import { series } from '$lib/tales/data';
+	import { collections } from '$lib/tales/data';
 </script>
 
 <footer>
 	<div class="wrap">
-		<p>
-			{series.name}. Published by {site.publisher}.
-		</p>
-		<p class="fine">
-			These stories are retellings of traditional Korean folktales in the public domain. Text and
-			illustrations &copy; 2026 {site.publisher}. Questions?
+		<p class="links">
+			<a href={collections.korean.path}>{collections.korean.name}</a>
+			<a href={collections.world.path}>{collections.world.name}</a>
+			<a href="/for-parents-and-teachers/">Parents &amp; teachers</a>
+			<a href="/about/">About</a>
 			<a href="mailto:{site.email}">{site.email}</a>
 		</p>
-		<p class="fine"><a href="https://www.seorilabs.com/">Seori Labs</a></p>
+		<p>
+			{site.name} is published by {site.publisher}, part of
+			<a href="https://www.seorilabs.com/">Seori Labs</a>. These are new retellings of traditional
+			tales in the public domain. Text and illustrations &copy; 2026 {site.publisher}.
+		</p>
 	</div>
 </footer>
 
 <style>
 	footer {
-		border-top: 1px solid var(--line);
-		margin-top: 4rem;
-		padding: 1.5rem 0 3rem;
-		font-size: 0.9rem;
+		margin-top: clamp(3rem, 6vw, 5rem);
+		border-top: 2px solid var(--line);
+		padding-block: 1.75rem 2.5rem;
+		font-size: 1rem;
 		color: var(--muted);
 	}
-	p {
-		margin: 0 0 0.4rem;
+	.wrap {
+		display: grid;
+		gap: 1rem;
 	}
-	.fine {
-		font-size: 0.82rem;
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.5rem;
+	}
+	p {
+		max-width: 60rem;
 	}
 </style>

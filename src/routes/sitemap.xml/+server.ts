@@ -1,11 +1,13 @@
 import { site } from '$lib/site';
-import { bookPath, liveTales, storyPath, tales } from '$lib/tales/data';
+import { bookPath, collections, liveTales, storyPath, tales } from '$lib/tales/data';
 import updates from '$lib/seo/updates.json';
 
 export const prerender = true;
 const updatedAt: Record<string, string> = updates;
 const paths = [
 	'/',
+	collections.korean.path,
+	collections.world.path,
 	'/for-parents-and-teachers/',
 	'/about/',
 	...tales.map(storyPath),

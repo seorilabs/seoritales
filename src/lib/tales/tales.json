@@ -1,14 +1,21 @@
 {
   "series": {
-    "name": "Seori Tales — Korean Folktales for Children",
-    "author": "Seori Tales",
-    "publisher": "Seori Books",
-    "descriptionHtml": "<p><b>Timeless Korean folktales, retold and illustrated for children everywhere.</b></p><p>For hundreds of years, Korean grandparents have told these stories at bedtime — tales of brave sisters and clever brothers, hungry tigers and magic ropes, kindness rewarded and greed undone. <i>Seori Tales</i> brings them to a new generation of readers around the world, in warm, read-aloud English paired with rich illustrations that blend gentle storybook art with the bold spirit of Korean folk painting.</p><p>Each book is a complete story you can read in one sitting — perfect for bedtime, story time, or quiet afternoons together. Along the way, little touches of Korean culture appear naturally in the pictures and words, with a friendly culture note and a \"Korean Words in This Story\" page in the back, so children discover a new part of the world while they enjoy a wonderful tale.</p><ul><li><b>Read-aloud English</b> — written to sound lovely spoken out loud.</li><li><b>Beautiful illustrations</b> on every page.</li><li><b>A gentle window into Korea</b> — culture notes and simple Korean words.</li><li><b>Stories that travel</b> — beloved in Korea, new to the world.</li></ul><p>Start the collection and share the magic of Korea's best-loved folktales, one story at a time.</p>",
-    "seriesPageAsin": "B0H7QCTW8M"
+    "korean": {
+      "name": "Seori Tales — Korean Folktales for Children",
+      "author": "Seori Tales",
+      "publisher": "Seori Books"
+    },
+    "world": {
+      "name": "Seori Tales — World Folktales for Children",
+      "author": "Seori Tales",
+      "publisher": "Seori Books"
+    }
   },
   "books": [
     {
       "slug": "the-sun-and-the-moon",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "01-sun-and-moon",
       "number": 1,
       "title": "The Sun and the Moon",
@@ -47,6 +54,7 @@
         }
       ],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": 9.99,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -86,6 +94,8 @@
     },
     {
       "slug": "the-rabbit-and-the-dragon-king",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "02-rabbit-dragon-king",
       "number": 2,
       "title": "The Rabbit and the Dragon King",
@@ -124,6 +134,7 @@
         }
       ],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": 9.99,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -164,6 +175,8 @@
     },
     {
       "slug": "heungbu-and-nolbu",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "03-heungbu-nolbu",
       "number": 3,
       "title": "Heungbu and Nolbu",
@@ -202,6 +215,7 @@
         }
       ],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": 9.99,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -242,6 +256,8 @@
     },
     {
       "slug": "the-fairy-and-the-woodcutter",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "04-fairy-woodcutter",
       "number": 4,
       "title": "The Fairy and the Woodcutter",
@@ -280,6 +296,7 @@
         }
       ],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": 9.99,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -320,6 +337,8 @@
     },
     {
       "slug": "kongjwi-and-the-flower-shoe",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "05-kongjwi-patjwi",
       "number": 5,
       "title": "Kongjwi and the Flower Shoe",
@@ -358,6 +377,7 @@
         }
       ],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": 9.99,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -396,6 +416,8 @@
     },
     {
       "slug": "the-golden-axe",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "06-golden-axe",
       "number": 6,
       "title": "The Golden Axe",
@@ -407,7 +429,7 @@
       "copyrightYear": "2026",
       "interiorPages": 24,
       "status": "live",
-      "statusEbook": "live",
+      "statusEbook": "retail_unavailable",
       "statusPaperback": "live",
       "liveDate": null,
       "asinEbook": "B0HCGLWYB3",
@@ -434,6 +456,7 @@
         }
       ],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": 9.99,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -472,6 +495,8 @@
     },
     {
       "slug": "the-tiger-and-the-dried-persimmon",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "07-tiger-and-persimmon",
       "number": 7,
       "title": "The Tiger and the Dried Persimmon",
@@ -510,6 +535,7 @@
         }
       ],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": 9.99,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -548,6 +574,8 @@
     },
     {
       "slug": "the-goblins-and-the-hazelnut",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "08-goblins-and-hazelnut",
       "number": 8,
       "title": "The Goblins and the Hazelnut",
@@ -586,6 +614,7 @@
         }
       ],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": 9.99,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -624,6 +653,8 @@
     },
     {
       "slug": "granny-and-the-tiger",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "09-granny-and-tiger",
       "number": 9,
       "title": "Granny and the Tiger",
@@ -662,6 +693,7 @@
         }
       ],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": 9.99,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -700,6 +732,8 @@
     },
     {
       "slug": "the-red-fan-and-the-blue-fan",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "10-red-blue-fan",
       "number": 10,
       "title": "The Red Fan and the Blue Fan",
@@ -738,6 +772,7 @@
         }
       ],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": 9.99,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -776,6 +811,8 @@
     },
     {
       "slug": "the-cowherd-and-the-weaver",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "11-cowherd-weaver",
       "number": 11,
       "title": "The Cowherd and the Weaver",
@@ -803,6 +840,7 @@
       "readAloudMinutes": 2,
       "storeLinks": [],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": null,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -841,6 +879,8 @@
     },
     {
       "slug": "the-kings-donkey-ears",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "12-kings-donkey-ears",
       "number": 12,
       "title": "The King's Donkey Ears",
@@ -879,6 +919,7 @@
         }
       ],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": 9.99,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -917,6 +958,8 @@
     },
     {
       "slug": "master-serpent",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "13-master-serpent",
       "number": 13,
       "title": "Master Serpent",
@@ -955,6 +998,7 @@
         }
       ],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": null,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -993,6 +1037,8 @@
     },
     {
       "slug": "the-tigers-on-a-string",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "14-tigers-on-a-string",
       "number": 14,
       "title": "The Tigers on a String",
@@ -1031,6 +1077,7 @@
         }
       ],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": null,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -1069,6 +1116,8 @@
     },
     {
       "slug": "the-old-man-and-the-goblins",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "15-old-man-and-the-goblins",
       "number": 15,
       "title": "The Old Man and the Goblins",
@@ -1107,6 +1156,7 @@
         }
       ],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": 9.99,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -1145,6 +1195,8 @@
     },
     {
       "slug": "the-lazy-man-who-became-an-ox",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "16-lazy-man-and-the-ox",
       "number": 16,
       "title": "The Lazy Man Who Became an Ox",
@@ -1183,6 +1235,7 @@
         }
       ],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": 9.99,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -1221,6 +1274,8 @@
     },
     {
       "slug": "the-snail-bride",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "17-snail-bride",
       "number": 17,
       "title": "The Snail Bride",
@@ -1259,6 +1314,7 @@
         }
       ],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": null,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -1297,6 +1353,8 @@
     },
     {
       "slug": "the-grateful-magpie",
+      "collection": "korean",
+      "origin": "Korean folktale",
       "sourceDir": "18-grateful-magpie",
       "number": 18,
       "title": "The Grateful Magpie",
@@ -1335,6 +1393,7 @@
         }
       ],
       "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": null,
       "descriptionHtml": null,
       "backBlurb": null,
       "keywords": [
@@ -1364,6 +1423,77 @@
             "A young scholar was walking through the mountains when he heard, “Cheep! Cheep! Cheep!”"
           ],
           "alt": "A scholar in a blue robe and black hat pauses on a mountain path.",
+          "spread": "spread-01"
+        }
+      ],
+      "previewSpreads": [
+        "spread-01"
+      ]
+    },
+    {
+      "slug": "the-three-little-pigs",
+      "collection": "world",
+      "origin": "English folktale",
+      "sourceDir": "01-three-little-pigs",
+      "number": 1,
+      "title": "The Three Little Pigs",
+      "subtitle": "An English Folktale with a Twist",
+      "koreanTitle": null,
+      "ageRange": "4-8",
+      "gradeRange": null,
+      "language": "en",
+      "copyrightYear": "2026",
+      "interiorPages": 24,
+      "status": "live",
+      "statusEbook": "live",
+      "statusPaperback": "in_review",
+      "liveDate": null,
+      "asinEbook": "B0HXZHWQNX",
+      "asinPaperback": null,
+      "isbn13Paperback": "9798157482503",
+      "kdpSelect": {
+        "enrolled": false,
+        "termEnds": null
+      },
+      "webPublication": {
+        "mode": "preview"
+      },
+      "readAloudMinutes": 2,
+      "storeLinks": [
+        {
+          "store": "google_play_books",
+          "label": "Google Play Books",
+          "url": "https://play.google.com/store/books/details?id=7L9GEgAAQBAJ"
+        }
+      ],
+      "priceEbookUsd": 3.99,
+      "pricePaperbackUsd": null,
+      "descriptionHtml": null,
+      "backBlurb": null,
+      "keywords": [
+        "preschool bedtime read aloud",
+        "wind and weather activities",
+        "funny wolf stories",
+        "building materials for kindergarten",
+        "pinwheel surprise ending",
+        "gentle animal adventure",
+        "join in repeated phrases"
+      ],
+      "categories": [],
+      "glossaryHeading": null,
+      "glossary": [],
+      "cultureNote": {
+        "heading": null,
+        "body": []
+      },
+      "story": [
+        {
+          "id": "spread-01",
+          "text": [
+            "Three little pigs built three little houses.",
+            "One of straw, one of sticks, and one of bricks."
+          ],
+          "alt": "On a green hillside, the pigs in turquoise, yellow and lilac wave from a straw hut, a stick cabin and a red brick cottage.",
           "spread": "spread-01"
         }
       ],

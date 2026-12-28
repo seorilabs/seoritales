@@ -11,14 +11,20 @@ export type StorySpread = {
 	spread: string;
 };
 
+export type CollectionId = 'korean' | 'world';
+
 export type Tale = {
 	slug: string;
+	/** 한국 편과 세계 편은 권 번호를 따로 매긴다. */
+	collection: CollectionId;
+	/** 화면에 쓰는 이야기의 출신. 예: Korean folktale. */
+	origin: string;
 	sourceDir: string;
 	number: number;
 	title: string;
 	subtitle: string;
-	/** 원전 한글 제목. */
-	koreanTitle: string;
+	/** 원전 한글 제목. 세계 편은 null. */
+	koreanTitle: string | null;
 	ageRange: string;
 	/** KDP 메타데이터에 학년 범위가 없으면 null. */
 	gradeRange: string | null;
@@ -39,6 +45,8 @@ export type Tale = {
 	readAloudMinutes: number;
 	storeLinks: { store: 'apple_books' | 'google_play_books'; label: string; url: string }[];
 	priceEbookUsd: number;
+	/** 미국 Amazon에서 확인한 값. 확인하지 않았으면 null이며 화면에 쓰지 않는다. */
+	pricePaperbackUsd: number | null;
 	/** 전문 공개 책만 KDP 설명을 포함한다. 미리보기는 짧은 공개 편집 소개를 쓴다. */
 	descriptionHtml: string | null;
 	backBlurb: string | null;
@@ -56,8 +64,6 @@ export type Series = {
 	name: string;
 	author: string;
 	publisher: string;
-	descriptionHtml: string;
-	seriesPageAsin: string;
 };
 
-export type TalesBundle = { series: Series; books: Tale[] };
+export type TalesBundle = { series: Record<CollectionId, Series>; books: Tale[] };

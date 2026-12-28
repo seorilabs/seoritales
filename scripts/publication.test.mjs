@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const { books } = JSON.parse(readFileSync('src/lib/tales/tales.json', 'utf8'));
+const { books: allBooks } = JSON.parse(readFileSync('src/lib/tales/tales.json', 'utf8'));
+/** 권 번호는 시리즈마다 따로 매긴다. 아래 번호 표는 한국 편에만 적용한다. */
+const books = allBooks.filter((b) => b.collection === 'korean');
 const published = (b) =>
 	(b.statusEbook === 'live' && Boolean(b.asinEbook)) ||
 	(b.statusPaperback === 'live' && Boolean(b.asinPaperback)) ||
@@ -15,7 +17,7 @@ const STORES = {
 	3: { apple: '6835833444', google: 'YOAuEgAAQBAJ', amazon: [true, true] },
 	4: { apple: '6835834776', google: 'tOAuEgAAQBAJ', amazon: [true, true] },
 	5: { apple: '6835833434', google: 'P-EuEgAAQBAJ', amazon: [true, true] },
-	6: { apple: '6835837398', google: 'X-EuEgAAQBAJ', amazon: [true, true] },
+	6: { apple: '6835837398', google: 'X-EuEgAAQBAJ', amazon: [false, true] },
 	7: { apple: '6835837336', google: 'e-EuEgAAQBAJ', amazon: [true, true] },
 	8: { apple: '6835837339', google: 'neEuEgAAQBAJ', amazon: [true, true] },
 	9: { apple: '6835837953', google: 'r-EuEgAAQBAJ', amazon: [true, true] },
@@ -56,12 +58,12 @@ test('파일럿 공개 번들은 첫 장면과 허용 이미지 한 장만 제�
 		/currently exclusive to Kindle|full text.*returns|read.*in full, free/i
 	);
 });
-test('18권 모두 첫 장면과 허용 이미지 한 장만 공개한다', () => {
+test('모든 책은 첫 장면과 허용 이미지 한 장만 공개한다', () => {
 	assert.deepEqual(
 		books.map((b) => b.number),
 		Array.from({ length: 18 }, (_, i) => i + 1)
 	);
-	for (const tale of books) {
+	for (const tale of allBooks) {
 		assert.equal(tale.webPublication?.mode, 'preview', tale.title);
 		assert.equal(tale.story.length, 1, tale.title);
 		assert.deepEqual(tale.cultureNote, { heading: null, body: [] });
@@ -72,12 +74,9 @@ test('18권 모두 첫 장면과 허용 이미지 한 장만 공개한다', () =
 			'spread-01.webp'
 		]);
 	}
-	const home = readFileSync('build/index.html', 'utf8');
-	assert.doesNotMatch(home, /0 complete stories|9 complete stories/);
-	assert.match(home, /opening previews/);
 });
 test('공개된 새 서점 링크는 그림책 페이지에 연결한다', () => {
-	for (const b of books) {
+	for (const b of allBooks) {
 		for (const store of b.storeLinks) {
 			const url = new URL(store.url);
 			assert.equal(url.protocol, 'https:');
@@ -87,7 +86,6 @@ test('공개된 새 서점 링크는 그림책 페이지에 연결한다', () =>
 			);
 			const html = readFileSync(`build/books/${b.slug}/index.html`, 'utf8');
 			assert.ok(html.includes(store.url.replaceAll('&', '&amp;')));
-			assert.ok(html.includes(`eBook on ${store.label}`));
 		}
 	}
 });
@@ -125,8 +123,8 @@ test('공개 확인된 Apple·Google·Amazon 상품만 연결한다', () => {
 		if (!existsSync(page)) continue;
 		const html = readFileSync(page, 'utf8');
 		const [ebook, paperback] = expected.amazon;
-		assert.equal(html.includes('Kindle eBook on Amazon'), ebook, book.title);
-		assert.equal(html.includes('Paperback on Amazon'), paperback, book.title);
+		assert.equal(html.includes('Amazon Kindle'), ebook, book.title);
+		assert.equal(html.includes('value="paperback"'), paperback, book.title);
 	}
 	const editions = {
 		12: ['B0HS1KY26V', 'B0HS1SQMKM', '9798143602434'],
@@ -171,15 +169,16 @@ test('11~18권의 원전 제목과 주소를 제공하고 11권은 출간 예정
 		assert.deepEqual([book.slug, book.koreanTitle], [slug, korean]);
 		assert.ok(existsSync(`build/stories/${slug}/index.html`), slug);
 	}
-	const home = readFileSync('build/index.html', 'utf8');
-	assert.match(home, /All 18 picture books/);
-	const eleventh =
-		/<li\b[^>]*>(?:(?!<\/li>)[\s\S])*?the-cowherd-and-the-weaver(?:(?!<\/li>)[\s\S])*<\/li>/.exec(
-			home
-		)?.[0];
-	assert.ok(eleventh);
-	assert.match(eleventh, /picture book coming soon/);
-	assert.doesNotMatch(eleventh, /\/books\//);
+	for (const page of ['build/index.html', 'build/korean/index.html']) {
+		const eleventh = readFileSync(page, 'utf8')
+			.split(/<li[\s>]/)
+			.slice(1)
+			.map((item) => item.split('</li>')[0])
+			.find((item) => item.includes('/stories/the-cowherd-and-the-weaver/'));
+		assert.ok(eleventh, page);
+		assert.match(eleventh, /Coming soon/, page);
+		assert.doesNotMatch(eleventh, /\/books\/|\$\d/, page);
+	}
 });
 
 test('책 페이지의 읽기 연령은 원본에 없는 학년 범위를 빈 괄호로 쓰지 않는다', () => {
@@ -190,41 +189,29 @@ test('책 페이지의 읽기 연령은 원본에 없는 학년 범위를 빈 �
 			.replace(/<!--[\s\S]*?-->/g, '');
 		assert.equal(
 			age,
-			book.gradeRange ? `${book.ageRange} (${book.gradeRange})` : book.ageRange,
+			book.gradeRange
+				? `${book.ageRange.replace('-', '–')} (${book.gradeRange.replace(' - ', ' to ')})`
+				: book.ageRange.replace('-', '–'),
 			book.title
 		);
 	}
 });
 
 test('서점에 없는 책의 미리보기는 판매 중이라고 안내하지 않는다', () => {
-	for (const book of books) {
-		const html = readFileSync(`build/stories/${book.slug}/index.html`, 'utf8');
+	for (const book of allBooks.filter((b) => !published(b))) {
+		// 아래쪽 추천 책의 가격은 다른 책의 것이다.
+		const [html] = readFileSync(`build/stories/${book.slug}/index.html`, 'utf8').split(
+			'Read these next'
+		);
 		const description = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] ?? '';
-		if (published(book)) {
-			assert.match(html, /complete story is available in the\s+illustrated/, book.title);
-			continue;
-		}
-		assert.doesNotMatch(html, /is available in the\s+illustrated|find the complete/, book.title);
-		assert.match(html, /illustrated edition is coming soon/, book.title);
+		assert.doesNotMatch(html, /id="buy"|Get the book|\$\d/, book.title);
+		assert.match(html, /picture book is coming soon/, book.title);
 		assert.match(description, /coming soon/, book.title);
 	}
 });
 
-test('미리보기의 구매 안내는 서점이 있는 책만 책 페이지로 연결한다', () => {
-	for (const book of books) {
-		const html = readFileSync(`build/stories/${book.slug}/index.html`, 'utf8');
-		assert.equal(
-			new RegExp(`class="buy" href="/books/${book.slug}/"`).test(html),
-			published(book),
-			book.title
-		);
-		assert.doesNotMatch(html, /class="buy"(?! href="\/books\/)/, book.title);
-		assert.doesNotMatch(html, /Questions worth asking/, book.title);
-	}
-});
-
 test('공개 미리보기 번들은 결말을 설명하는 기존 판매 소개를 담지 않는다', () => {
-	for (const book of books) {
+	for (const book of allBooks) {
 		assert.equal(book.backBlurb, null, book.title);
 		assert.equal(book.descriptionHtml, null, book.title);
 	}
@@ -236,8 +223,8 @@ test('홈의 구조화 목록은 화면의 기본 책 링크와 일치한다', (
 		.map((match) => JSON.parse(match[1]))
 		.find((schema) => schema['@type'] === 'ItemList');
 	assert.ok(list);
-	assert.equal(list.itemListElement.length, books.length);
-	for (const book of books) {
+	assert.equal(list.itemListElement.length, allBooks.length);
+	for (const book of allBooks) {
 		const path = published(book) ? `/books/${book.slug}/` : `/stories/${book.slug}/`;
 		assert.ok(
 			list.itemListElement.some((item) => item.url === `https://seoritales.com${path}`),

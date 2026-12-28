@@ -6,9 +6,18 @@
 			"core": true,
 			"paths": [
 				"src/routes/+page.svelte",
+				"src/routes/+layout.svelte",
+				"src/routes/+error.svelte",
+				"src/routes/404.html/**",
+				"src/routes/korean/**",
+				"src/routes/world/**",
 				"src/routes/about/**",
 				"src/routes/for-parents-and-teachers/**",
-				"src/lib/tales/**"
+				"src/lib/tales/**",
+				"src/lib/ui/**",
+				"src/app.css",
+				"src/app.html",
+				"static/fonts/**"
 			]
 		},
 		{
@@ -20,6 +29,17 @@
 			"id": "books",
 			"core": true,
 			"paths": ["src/routes/books/**"]
+		},
+		{
+			"id": "purchase",
+			"core": true,
+			"paths": [
+				"src/lib/ui/BuyBox.svelte",
+				"src/lib/ui/StickyBuy.svelte",
+				"src/lib/ui/preferred-store.ts",
+				"src/lib/tales/attribution.ts",
+				"src/lib/tales/data.ts"
+			]
 		},
 		{
 			"id": "seo",

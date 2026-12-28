@@ -1,0 +1,414 @@
+{
+	"scope": "2026-12-28 미국 스토어 공개 화면. Apple은 iTunes Lookup, Google은 상품 페이지의 구조화 데이터, Amazon은 상품 페이지의 구매 칸을 읽었다. 결제는 하지 않았다.",
+	"books": [
+		{
+			"collection": "korean",
+			"number": 1,
+			"title": "The Sun and the Moon",
+			"checked_on": "2026-12-28",
+			"apple_books": {
+				"url": "https://books.apple.com/us/book/id6834414435",
+				"price_usd": 3.99
+			},
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=l6UsEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"amazon_ebook": {
+				"asin": "B0H7QQ9KZT",
+				"price_usd": 3.99,
+				"buy_button": true
+			},
+			"amazon_paperback": {
+				"asin": "B0H7QQ7Y1P",
+				"price_usd": 9.99,
+				"availability": "In Stock"
+			}
+		},
+		{
+			"collection": "korean",
+			"number": 2,
+			"title": "The Rabbit and the Dragon King",
+			"checked_on": "2026-12-28",
+			"apple_books": {
+				"url": "https://books.apple.com/us/book/the-rabbit-and-the-dragon-king/id6835827216",
+				"price_usd": 3.99
+			},
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=Ct4uEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"amazon_ebook": {
+				"asin": "B0H7HC9CH1",
+				"price_usd": 3.99,
+				"buy_button": true
+			},
+			"amazon_paperback": {
+				"asin": "B0H7XRRSZ5",
+				"price_usd": 9.99,
+				"availability": "In Stock"
+			}
+		},
+		{
+			"collection": "korean",
+			"number": 3,
+			"title": "Heungbu and Nolbu",
+			"checked_on": "2026-12-28",
+			"apple_books": {
+				"url": "https://books.apple.com/us/book/heungbu-and-nolbu/id6835833444",
+				"price_usd": 3.99
+			},
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=YOAuEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"amazon_ebook": {
+				"asin": "B0H82MZZWY",
+				"price_usd": 3.99,
+				"buy_button": true
+			},
+			"amazon_paperback": {
+				"asin": "B0H827WVV7",
+				"price_usd": 9.99,
+				"availability": "In Stock"
+			}
+		},
+		{
+			"collection": "korean",
+			"number": 4,
+			"title": "The Fairy and the Woodcutter",
+			"checked_on": "2026-12-28",
+			"apple_books": {
+				"url": "https://books.apple.com/us/book/the-fairy-and-the-woodcutter/id6835834776",
+				"price_usd": 3.99
+			},
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=tOAuEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"amazon_ebook": {
+				"asin": "B0H68ZCNDJ",
+				"price_usd": 3.99,
+				"buy_button": true
+			},
+			"amazon_paperback": {
+				"asin": "B0H84B4VR1",
+				"price_usd": 9.99,
+				"availability": "In Stock"
+			}
+		},
+		{
+			"collection": "korean",
+			"number": 5,
+			"title": "Kongjwi and the Flower Shoe",
+			"checked_on": "2026-12-28",
+			"apple_books": {
+				"url": "https://books.apple.com/us/book/kongjwi-and-the-flower-shoe/id6835833434",
+				"price_usd": 3.99
+			},
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=P-EuEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"amazon_ebook": {
+				"asin": "B0HNYKXK3H",
+				"price_usd": 3.99,
+				"buy_button": true
+			},
+			"amazon_paperback": {
+				"asin": "B0HP11GQ16",
+				"price_usd": 9.99,
+				"availability": "In Stock"
+			}
+		},
+		{
+			"collection": "korean",
+			"number": 6,
+			"title": "The Golden Axe",
+			"checked_on": "2026-12-28",
+			"apple_books": {
+				"url": "https://books.apple.com/us/book/the-golden-axe/id6835837398",
+				"price_usd": 3.99
+			},
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=X-EuEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"amazon_ebook": {
+				"asin": "B0HCGLWYB3",
+				"http": 404,
+				"kindle_format_on_paperback_page": false
+			},
+			"amazon_paperback": {
+				"asin": "B0HP19CYLP",
+				"price_usd": 9.99,
+				"availability": "In Stock"
+			}
+		},
+		{
+			"collection": "korean",
+			"number": 7,
+			"title": "The Tiger and the Dried Persimmon",
+			"checked_on": "2026-12-28",
+			"apple_books": {
+				"url": "https://books.apple.com/us/book/the-tiger-and-the-dried-persimmon/id6835837336",
+				"price_usd": 3.99
+			},
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=e-EuEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"amazon_ebook": {
+				"asin": "B0H68V5V32",
+				"price_usd": 3.99,
+				"buy_button": true
+			},
+			"amazon_paperback": {
+				"asin": "B0HPGN5YPV",
+				"price_usd": 9.99,
+				"availability": "In Stock"
+			}
+		},
+		{
+			"collection": "korean",
+			"number": 8,
+			"title": "The Goblins and the Hazelnut",
+			"checked_on": "2026-12-28",
+			"apple_books": {
+				"url": "https://books.apple.com/us/book/the-goblins-and-the-hazelnut/id6835837339",
+				"price_usd": 3.99
+			},
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=neEuEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"amazon_ebook": {
+				"asin": "B0HKKDSP1G",
+				"price_usd": 3.99,
+				"buy_button": true
+			},
+			"amazon_paperback": {
+				"asin": "B0HPGCKDQ3",
+				"price_usd": 9.99,
+				"availability": "In Stock"
+			}
+		},
+		{
+			"collection": "korean",
+			"number": 9,
+			"title": "Granny and the Tiger",
+			"checked_on": "2026-12-28",
+			"apple_books": {
+				"url": "https://books.apple.com/us/book/granny-and-the-tiger/id6835837953",
+				"price_usd": 3.99
+			},
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=r-EuEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"amazon_ebook": {
+				"asin": "B0HQ6ZCWD8",
+				"price_usd": 3.99,
+				"buy_button": true
+			},
+			"amazon_paperback": {
+				"asin": "B0HQBXG9V3",
+				"price_usd": 9.99,
+				"availability": "In Stock"
+			}
+		},
+		{
+			"collection": "korean",
+			"number": 10,
+			"title": "The Red Fan and the Blue Fan",
+			"checked_on": "2026-12-28",
+			"apple_books": {
+				"url": "https://books.apple.com/us/book/the-red-fan-and-the-blue-fan/id6835839262",
+				"price_usd": 3.99
+			},
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=ueEuEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"amazon_ebook": {
+				"asin": "B0HR5ZXMXZ",
+				"price_usd": 3.99,
+				"buy_button": true
+			},
+			"amazon_paperback": {
+				"asin": "B0HR8NYP58",
+				"price_usd": 9.99,
+				"availability": "In Stock"
+			}
+		},
+		{
+			"collection": "korean",
+			"number": 12,
+			"title": "The King's Donkey Ears",
+			"checked_on": "2026-12-28",
+			"apple_books": {
+				"url": "https://books.apple.com/us/book/the-kings-donkey-ears/id6835970769",
+				"price_usd": 3.99
+			},
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=xvIuEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"amazon_ebook": {
+				"asin": "B0HS1KY26V",
+				"price_usd": 3.99,
+				"buy_button": true
+			},
+			"amazon_paperback": {
+				"asin": "B0HS1SQMKM",
+				"price_usd": 9.99,
+				"availability": "Usually ships within 5 days"
+			}
+		},
+		{
+			"collection": "korean",
+			"number": 13,
+			"title": "Master Serpent",
+			"checked_on": "2026-12-28",
+			"apple_books": {
+				"url": "https://books.apple.com/us/book/master-serpent/id6838622422",
+				"price_usd": 3.99
+			},
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=OHEyEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"amazon_ebook": {
+				"asin": "B0HSRQSZD7",
+				"price_usd": 3.99,
+				"buy_button": true
+			},
+			"amazon_paperback": "not_listed"
+		},
+		{
+			"collection": "korean",
+			"number": 14,
+			"title": "The Tigers on a String",
+			"checked_on": "2026-12-28",
+			"apple_books": {
+				"url": "https://books.apple.com/us/book/the-tigers-on-a-string/id6838623597",
+				"price_usd": 3.99
+			},
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=nHEyEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"amazon_ebook": {
+				"asin": "B0HSRRKZ8P",
+				"price_usd": 3.99,
+				"buy_button": true
+			},
+			"amazon_paperback": "not_listed"
+		},
+		{
+			"collection": "korean",
+			"number": 15,
+			"title": "The Old Man and the Goblins",
+			"checked_on": "2026-12-28",
+			"apple_books": {
+				"url": "https://books.apple.com/us/book/the-old-man-and-the-goblins/id6849010172",
+				"price_usd": 3.99
+			},
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=SztBEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"amazon_ebook": {
+				"asin": "B0HWQ7WPVS",
+				"price_usd": 3.99,
+				"buy_button": true
+			},
+			"amazon_paperback": {
+				"asin": "B0HWQHXTTB",
+				"price_usd": 9.99,
+				"availability": "Usually ships within 5 days"
+			}
+		},
+		{
+			"collection": "korean",
+			"number": 16,
+			"title": "The Lazy Man Who Became an Ox",
+			"checked_on": "2026-12-28",
+			"apple_books": {
+				"url": "https://books.apple.com/us/book/the-lazy-man-who-became-an-ox/id6849010412",
+				"price_usd": 3.99
+			},
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=TTtBEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"amazon_ebook": {
+				"asin": "B0HWQ8L2CH",
+				"price_usd": 3.99,
+				"buy_button": true
+			},
+			"amazon_paperback": {
+				"asin": "B0HWR3RPLP",
+				"price_usd": 9.99,
+				"availability": "In Stock"
+			}
+		},
+		{
+			"collection": "korean",
+			"number": 17,
+			"title": "The Snail Bride",
+			"checked_on": "2026-12-28",
+			"apple_books": {
+				"url": "https://books.apple.com/us/book/the-snail-bride/id6851175718",
+				"price_usd": 3.99
+			},
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=o49EEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"amazon_ebook": {
+				"asin": "B0HXG3C88R",
+				"price_usd": 3.99,
+				"buy_button": true
+			},
+			"amazon_paperback": "not_listed"
+		},
+		{
+			"collection": "korean",
+			"number": 18,
+			"title": "The Grateful Magpie",
+			"checked_on": "2026-12-28",
+			"apple_books": {
+				"url": "https://books.apple.com/us/book/the-grateful-magpie/id6851176815",
+				"price_usd": 3.99
+			},
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=AZBEEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"amazon_ebook": {
+				"asin": "B0HXZC1SS5",
+				"price_usd": 3.99,
+				"buy_button": true
+			},
+			"amazon_paperback": "not_listed"
+		},
+		{
+			"collection": "world",
+			"number": 1,
+			"title": "The Three Little Pigs",
+			"checked_on": "2026-12-28",
+			"google_play_books": {
+				"url": "https://play.google.com/store/books/details?id=7L9GEgAAQBAJ",
+				"price_usd": 3.99
+			},
+			"apple_books": "not_listed",
+			"amazon_ebook": {
+				"asin": "B0HXZHWQNX",
+				"price_usd": 3.99,
+				"buy_button": true
+			},
+			"amazon_paperback": "not_listed"
+		}
+	]
+}

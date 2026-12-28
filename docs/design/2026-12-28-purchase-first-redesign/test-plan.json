@@ -1,0 +1,14 @@
+{
+	"schemaVersion": 1,
+	"level": "L3",
+	"baseline": "e5083fd92afc161081e99b6789fcb6157a61241d",
+	"changedFeatures": ["catalogue", "stories", "books", "purchase", "seo"],
+	"environments": ["dev"],
+	"redesign": true,
+	"foundationRerun": false,
+	"floorOverrides": [],
+	"release": {
+		"markets": ["web"],
+		"until": "public"
+	}
+}

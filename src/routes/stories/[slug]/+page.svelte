@@ -1,169 +1,178 @@
 <script lang="ts">
 	import Seo from '$lib/seo/Seo.svelte';
 	import { breadcrumbSchema, storySchema } from '$lib/seo/jsonld';
-	import { metaDescription, ogImage } from '$lib/seo/urls';
+	import { metaDescription, ogImage, storyTitle } from '$lib/seo/urls';
 	import {
 		bookPath,
+		collections,
 		isPublished,
-		isPreview,
 		ogPath,
-		readAloudMinutes,
-		showsBookExtras,
 		spreadPath,
-		storyPath,
-		taleBySlug,
-		tales,
-		visibleStory
+		storyPath
 	} from '$lib/tales/data';
 	import { teachingNotes } from '$lib/tales/teaching';
+	import BuyBox from '$lib/ui/BuyBox.svelte';
+	import RelatedBooks from '$lib/ui/RelatedBooks.svelte';
+	import StickyBuy from '$lib/ui/StickyBuy.svelte';
 
 	let { data } = $props();
 	const tale = $derived(data.tale);
-
 	const path = $derived(storyPath(tale));
 	const note = $derived(teachingNotes[tale.slug]);
-	const preview = $derived(isPreview(tale));
-	const spreads = $derived(visibleStory(tale));
-	const previews = $derived(new Set(tale.previewSpreads));
-	const others = $derived(note.related.map((slug) => taleBySlug.get(slug)!));
-
-	const description = $derived(
-		metaDescription(
-			preview
-				? `${tale.title} (${tale.koreanTitle}) — a classic Korean folktale for ages ${tale.ageRange}, preview the opening scene ${isPublished(tale) ? 'and find the complete illustrated edition' : 'of the illustrated edition coming soon'}.`
-				: `Read ${tale.title} (${tale.koreanTitle}) in full, free. A classic Korean folktale retold for ages ${tale.ageRange} — about ${readAloudMinutes(tale)} minutes to read aloud.`
-		)
-	);
+	const collection = $derived(collections[tale.collection]);
+	const published = $derived(isPublished(tale));
+	const opening = $derived(tale.story[0]);
+	/** 책 제목을 되풀이하지 않고 다른 이름만 남긴다. */
+	const alias = $derived(note.searchName?.replace(`${tale.title}: `, ''));
+	const withArticle = (origin: string) => `${/^[AEIOU]/.test(origin) ? 'an' : 'a'} ${origin}`;
+	const ages = $derived(tale.ageRange.replace('-', '–'));
 </script>
 
 <Seo
-	title="{note.searchName ?? tale.title} — {preview
-		? 'Opening Preview'
-		: 'Read Aloud'} | Seori Tales"
-	{description}
+	title={storyTitle(note.searchName, tale)}
+	description={metaDescription(
+		`${published ? '' : 'Picture book coming soon. '}${tale.title}${tale.koreanTitle ? ` (${tale.koreanTitle})` : ''}, ${withArticle(tale.origin)} for ages ${ages}. ${note.next} Read the opening.`
+	)}
 	{path}
 	type="article"
 	image={ogImage(ogPath(tale), `Illustration from ${tale.title}`)}
 	jsonLd={[
 		breadcrumbSchema([
-			{ name: 'Korean folktales', path: '/' },
+			{ name: 'Seori Tales', path: '/' },
+			{ name: collection.name, path: collection.path },
 			{ name: tale.title, path }
 		]),
 		storySchema(tale, path)
 	]}
 />
 
-<nav class="crumbs"><a href="/">Korean folktales</a> &rsaquo; {tale.title}</nav>
+{#key tale.slug}
+	<div class="wrap">
+		<article>
+			<header>
+				<nav class="crumbs" aria-label="Breadcrumb">
+					<a href={collection.path}>{collection.name}</a>
+				</nav>
+				<h1>{tale.title}</h1>
+				<p class="meta">
+					{#if tale.koreanTitle}
+						<span lang="ko">{tale.koreanTitle}</span>, {withArticle(tale.origin)}
+					{:else}{tale.subtitle}{/if}
+				</p>
+			</header>
+			<img
+				src={spreadPath(tale, opening.spread)}
+				alt={opening.alt}
+				width="900"
+				height="900"
+				fetchpriority="high"
+			/>
+			<div class="text">
+				{#each opening.text as line}<p class="read">{line}</p>{/each}
+				<section class="next">
+					<h2>{note.next}</h2>
+					{#if published}
+						<p>
+							This is the opening scene. The full story is in the
+							<a href={bookPath(tale)}>illustrated picture book</a>.
+						</p>
+						<BuyBox {tale} />
+					{:else}
+						<p>This is the opening scene. The picture book is coming soon.</p>
+					{/if}
+				</section>
+			</div>
+		</article>
 
-<h1>{tale.title}</h1>
-<p class="lede">{tale.subtitle}</p>
-{#if note.searchName}
-	<p class="meta">Also known as {note.searchName}.</p>
-{/if}
-<p class="meta">
-	Original Korean title: {tale.koreanTitle} · Ages {tale.ageRange} · about
-	{readAloudMinutes(tale)} minutes to read aloud
-</p>
+		<section class="section prose">
+			<h2>About this story</h2>
+			<p>{note.pick}</p>
+			<dl class="facts">
+				{#if alias}
+					<dt>Also known as</dt>
+					<dd>{alias}</dd>
+				{/if}
+				<dt>Good for talking about</dt>
+				<dd>{note.theme}</dd>
+				<dt>Reading aloud</dt>
+				<dd>About {tale.readAloudMinutes} minutes, ages {ages}</dd>
+				{#if note.source}
+					<dt>Where it comes from</dt>
+					<dd>{note.source}</dd>
+				{/if}
+			</dl>
+		</section>
 
-<div class="prose">
-	<p>{note.pick}</p>
-</div>
-
-<article class="prose story">
-	{#each spreads as spread (spread.id)}
-		{#if previews.has(spread.spread)}
-			<figure>
-				<img
-					src={spreadPath(tale, spread.spread)}
-					alt={spread.alt}
-					width="900"
-					height="900"
-					loading={spread.spread === tale.previewSpreads[0] ? 'eager' : 'lazy'}
-				/>
-			</figure>
-		{/if}
-		{#each spread.text as line}
-			<p>{line}</p>
-		{/each}
-	{/each}
-</article>
-
-{#if preview}
-	<div class="panel prose">
-		<h2>The rest of this story</h2>
-		{#if isPublished(tale)}
-			<p>
-				This is the opening scene of {tale.title}. The complete story is available in the
-				illustrated edition.
-			</p>
-			<p><a class="buy" href={bookPath(tale)}>Choose a store</a></p>
-		{:else}
-			<p>
-				This is the opening scene of {tale.title}. The complete illustrated edition is coming soon.
-			</p>
-		{/if}
-		<p class="meta">
-			Full colour, ages {tale.ageRange}.
-			{#if isPublished(tale)}See the <a href={bookPath(tale)}>book page</a>.{/if}
-			Explore more stories —
-			<a href="/">see all {tales.length} stories</a>.
-		</p>
+		<RelatedBooks {tale} />
 	</div>
-{:else if isPublished(tale)}
-	<div class="panel prose">
-		<h2>Read it as a picture book</h2>
-		<p>{note.pick}</p>
-		<p><a class="buy" href={bookPath(tale)}>Choose a store</a></p>
-		<p class="meta">
-			{tale.interiorPages} pages, full colour, ages {tale.ageRange}. Also on the
-			<a href={bookPath(tale)}>book page</a>.
-		</p>
-	</div>
-{/if}
-
-{#if showsBookExtras(tale)}
-	<div class="prose">
-		<h2>{tale.cultureNote.heading}</h2>
-		{#each tale.cultureNote.body as line}
-			<p>{line}</p>
-		{/each}
-
-		<h2>{tale.glossaryHeading}</h2>
-		<ul>
-			{#each tale.glossary as entry}
-				<li>{entry}</li>
-			{/each}
-		</ul>
-		<p class="meta">Say them out loud together.</p>
-	</div>
-{/if}
-
-<h2>More Korean folktales</h2>
-<ul class="grid">
-	{#each others as other (other.slug)}
-		<li class="card">
-			<a href={storyPath(other)}>
-				<h3>{other.title}</h3>
-				<p>{other.koreanTitle} · {readAloudMinutes(other)} min</p>
-			</a>
-		</li>
-	{/each}
-</ul>
+	{#if published}<StickyBuy {tale} />{/if}
+{/key}
 
 <style>
-	.crumbs {
-		font-size: 0.9rem;
-		color: var(--muted);
-		margin: 1.5rem 0 1rem;
+	article {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1rem;
+		padding-top: 1rem;
 	}
-	.story p {
-		margin: 0 0 1.15rem;
+	h1 {
+		margin-top: 0.25rem;
 	}
-	.story figure {
-		margin: 2rem 0;
+	.meta {
+		margin-top: 0.35rem;
 	}
-	.story img {
-		border-radius: 0.75rem;
-		box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+	article img {
+		width: 100%;
+		border-radius: 0.875rem;
+	}
+	.read {
+		font-size: 1.375rem;
+		line-height: 1.45;
+		margin-bottom: 0.875rem;
+	}
+	.next {
+		background: var(--sky);
+		border-radius: 1.125rem;
+		padding: 1.125rem;
+		margin-top: 1.25rem;
+	}
+	.next h2 {
+		font-size: 1.5rem;
+		line-height: 1.18;
+	}
+	.next > p {
+		margin: 0.6rem 0 1rem;
+	}
+	.next > p:last-child {
+		margin-bottom: 0;
+	}
+	/* 하늘색 바탕 위에서도 고른 판형이 보이게 흰 칸으로 바꾼다. */
+	.next :global(.format:not(.only)) {
+		border-color: var(--navy);
+		background: transparent;
+	}
+	.next :global(input:checked + .format) {
+		background: var(--paper);
+	}
+	.next :global(.note) {
+		color: var(--navy);
+	}
+	@media (min-width: 48rem) {
+		article {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
+			gap: 1.25rem clamp(1.75rem, 4vw, 3.5rem);
+			padding-top: 2rem;
+		}
+		article img {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+		}
+		header {
+			grid-column: 2;
+		}
+		.text {
+			grid-column: 2;
+		}
 	}
 </style>
