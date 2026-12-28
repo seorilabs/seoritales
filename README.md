@@ -77,7 +77,7 @@ npm run lint
 
 ## 배포와 승인
 
-`main` 병합은 공개 배포를 시작하지 않는다. 최종 main SHA의 개발 근거를 등록하고 중앙 `before-deploy` 검증을 통과한 뒤 `.github/workflows/deploy.yaml`을 명시적으로 실행해 GitHub Pages에 배포한다.
+`main`에 병합하면 `.github/workflows/deploy.yaml`이 타입 검사, 빌드와 테스트를 통과한 커밋을 바로 GitHub Pages에 배포한다. 검수 근거 파일과 수동 실행은 필요 없다. 이는 중앙 계약 `webDeployException`에 등록된 예외다. 병합이 곧 공개이므로 설계에 적은 검수는 병합 전에 마친다. 게시만 실패했으면 `main`에서 같은 워크플로를 수동 실행한다.
 코드 변경은 Ready PR과 로컬 코드 리뷰, 필수 검사를 거친다. 공개 후에는 변경 주소와
 본문, 서점 링크, 사이트맵을 다시 읽어 확인한다.
 
