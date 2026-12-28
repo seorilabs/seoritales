@@ -93,6 +93,20 @@ test('쓰는 기기에서 살 수 있는 서점을 앞에 둔다', () => {
 	}
 });
 
+test('스크립트가 없어도 첫 판형 하나만 선택되어 있다', () => {
+	for (const book of books.filter(published)) {
+		for (const path of [`/books/${book.slug}/`, `/stories/${book.slug}/`]) {
+			const radios = buyBox(page(path)).match(/<input\b[^>]*type="radio"[^>]*>/g) ?? [];
+			const checked = radios.map((radio) => /\schecked\b/.test(radio));
+			assert.deepEqual(
+				checked,
+				radios.map((_, i) => i === 0),
+				path
+			);
+		}
+	}
+});
+
 test('책의 언어와 없는 판형, 판매 중인 권수를 알린다', () => {
 	for (const book of books.filter(published)) {
 		const html = main(page(`/books/${book.slug}/`));
@@ -225,11 +239,16 @@ test('제목 단계를 건너뛰지 않고 한글은 한국어로 표시한다',
 	}
 });
 
-test('HTML과 스크립트가 같은 빌드에서 나왔다', () => {
+test('스크립트는 한 파일이고 HTML과 같은 빌드에서 나왔다', () => {
 	// 식별자가 다르면 화면은 보여도 서점 순서, 거르기, 메뉴가 모두 멈춘다.
 	const id = /__sveltekit_\w+/g;
-	const scripts = readdirSync('build/_app/immutable', { recursive: true })
-		.filter((file) => file.endsWith('.js'))
-		.flatMap((file) => readFileSync(`build/_app/immutable/${file}`, 'utf8').match(id) ?? []);
+	const files = readdirSync('build/_app/immutable', { recursive: true }).filter((file) =>
+		file.endsWith('.js')
+	);
+	// 조각이 나뉘면 이동 중 하나만 못 받아도 책 페이지가 오류 화면으로 바뀐다.
+	assert.equal(files.length, 1);
+	const scripts = files.flatMap(
+		(file) => readFileSync(`build/_app/immutable/${file}`, 'utf8').match(id) ?? []
+	);
 	assert.deepEqual([...new Set(page('/').match(id))], [...new Set(scripts)]);
 });

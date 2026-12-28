@@ -58,8 +58,8 @@
 		<p>
 			The English text and illustrations are created with AI tools and revised through editorial and
 			visual review. A fixed style guide and character sheets guide the pictures. The retellings are
-			checked for read-aloud flow, story continuity, and suitability for ages 4–8. We disclose the
-			use of AI to our retailers.
+			checked for read-aloud flow, story continuity, and suitability for ages 4–&#8288;8. We
+			disclose the use of AI to our retailers.
 		</p>
 		<p>
 			We say this plainly because a parent choosing a children's book deserves to know how it was

@@ -8,9 +8,11 @@
 
 	/** 정적 HTML은 기본 순서로 둔다. 화면이 뜨면 쓰는 기기의 서점을 앞으로 옮긴다. */
 	let order = $state.raw(defaultOrder);
-	/** 화면이 뜨기 전에 고른 판형은 Svelte가 이어받는다. */
-	let chosen = $state(untrack(() => editions(tale)[0].format));
+	let chosen = $state<string>(untrack(() => editions(tale)[0].format));
+	let box: HTMLFieldSetElement;
 	onMount(() => {
+		// 스크립트가 오기 전에 고른 판형을 먼저 읽는다. 순서부터 바꾸면 다시 그리면서 선택이 풀린다.
+		chosen = box.querySelector<HTMLInputElement>('input:checked')?.value ?? chosen;
 		order = storeOrder(navigator);
 	});
 
@@ -23,7 +25,7 @@
 </script>
 
 <!-- 판형 전환은 라디오와 CSS만 쓴다. 스크립트가 없어도 두 판형을 모두 살 수 있다. -->
-<fieldset id="buy" class="buy" tabindex="-1">
+<fieldset bind:this={box} id="buy" class="buy" tabindex="-1">
 	<legend class="sr">Buy {tale.title}</legend>
 	{#if available.length > 1}
 		{#each available as { format, label, price } (format)}
@@ -74,6 +76,10 @@
 		margin: 0;
 		padding: 0;
 		min-width: 0;
+	}
+	/* 하단 막대에서 넘어올 때만 초점을 받는다. 안의 버튼에는 초점 표시가 따로 있다. */
+	.buy:focus {
+		outline: none;
 	}
 	.format {
 		position: relative;

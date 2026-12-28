@@ -7,6 +7,8 @@
 			"paths": [
 				"src/routes/+page.svelte",
 				"src/routes/+layout.svelte",
+				"src/routes/+error.svelte",
+				"src/routes/404.html/**",
 				"src/routes/korean/**",
 				"src/routes/world/**",
 				"src/routes/about/**",

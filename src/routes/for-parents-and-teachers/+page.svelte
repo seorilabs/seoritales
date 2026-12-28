@@ -9,7 +9,7 @@
 
 <Seo
 	title="Folktales for Kids: Guide for Parents & Teachers | Seori Tales"
-	description="{liveTales.length} Korean and world folktale picture books for ages 4–8, listed by theme and read-aloud time, with notes on reading them aloud at home or in class."
+	description="{liveTales.length} Korean and world folktale picture books for ages 4–8, with the theme and read-aloud time of each and notes on reading them aloud at home or in class."
 	{path}
 	jsonLd={[
 		breadcrumbSchema([
