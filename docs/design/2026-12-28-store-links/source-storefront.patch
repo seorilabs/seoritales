@@ -1,0 +1,210 @@
+diff --git a/books/13-master-serpent/book.json b/books/13-master-serpent/book.json
+index 4a7010c..069ead0 100644
+--- a/books/13-master-serpent/book.json
++++ b/books/13-master-serpent/book.json
+@@ -35,7 +35,7 @@
+       "launch_channel": "Amazon KDP",
+       "kdp_select": false,
+       "ebook_wide_eligible": true,
+-      "asin_ebook": null,
++      "asin_ebook": "B0HSRQSZD7",
+       "asin_paperback": null,
+       "isbn13_paperback": "9798145521870",
+       "list_price_usd": 3.99,
+@@ -66,6 +66,11 @@
+           "verified_at": "2026-12-18T09:04:40Z",
+           "volume_id": "OHEyEgAAQBAJ"
+         }
++      },
++      "editions": {
++        "ebook": {
++          "status": "live"
++        }
+       }
+     },
+     "modified_utc": "2026-11-24T06:55:08.919443+00:00",
+diff --git a/books/14-tigers-on-a-string/book.json b/books/14-tigers-on-a-string/book.json
+index 588a93a..31e9c15 100644
+--- a/books/14-tigers-on-a-string/book.json
++++ b/books/14-tigers-on-a-string/book.json
+@@ -35,7 +35,7 @@
+       "launch_channel": "Amazon KDP",
+       "kdp_select": false,
+       "ebook_wide_eligible": true,
+-      "asin_ebook": null,
++      "asin_ebook": "B0HSRRKZ8P",
+       "asin_paperback": null,
+       "isbn13_paperback": "9798145523348",
+       "list_price_usd": 3.99,
+@@ -66,6 +66,11 @@
+           "verified_at": "2026-12-18T09:04:40Z",
+           "volume_id": "nHEyEgAAQBAJ"
+         }
++      },
++      "editions": {
++        "ebook": {
++          "status": "live"
++        }
+       }
+     },
+     "modified_utc": "2026-11-24T06:55:08.936702+00:00",
+diff --git a/books/15-old-man-and-the-goblins/book.json b/books/15-old-man-and-the-goblins/book.json
+index cba30bd..d8e2f4b 100644
+--- a/books/15-old-man-and-the-goblins/book.json
++++ b/books/15-old-man-and-the-goblins/book.json
+@@ -44,10 +44,14 @@
+       "wide_stores": {
+         "apple_books": {
+           "store_id": "6849010172",
+-          "status": "waiting_for_review",
++          "status": "public_paid_listing",
+           "submitted": true,
+-          "approved": false,
+-          "public": false
++          "approved": true,
++          "public": true,
++          "url": "https://books.apple.com/us/book/the-old-man-and-the-goblins/id6849010172",
++          "verified_at": "2026-12-28T12:03:48Z",
++          "price_usd": 3.99,
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified."
+         },
+         "google_play_books": {
+           "store_id": "GGKEY:6JFC2JJ4EGF",
+@@ -63,7 +67,17 @@
+         }
+       },
+       "latest_revision": "2026-12-18-hands",
+-      "revision_submitted": true
++      "revision_submitted": true,
++      "asin_ebook": "B0HWQ7WPVS",
++      "asin_paperback": "B0HWQHXTTB",
++      "editions": {
++        "ebook": {
++          "status": "live"
++        },
++        "paperback": {
++          "status": "live"
++        }
++      }
+     },
+     "web_publication": {
+       "mode": "preview",
+diff --git a/books/16-lazy-man-and-the-ox/book.json b/books/16-lazy-man-and-the-ox/book.json
+index 611ca7f..e3e690c 100644
+--- a/books/16-lazy-man-and-the-ox/book.json
++++ b/books/16-lazy-man-and-the-ox/book.json
+@@ -44,10 +44,14 @@
+       "wide_stores": {
+         "apple_books": {
+           "store_id": "6849010412",
+-          "status": "waiting_for_review",
++          "status": "public_paid_listing",
+           "submitted": true,
+-          "approved": false,
+-          "public": false
++          "approved": true,
++          "public": true,
++          "url": "https://books.apple.com/us/book/the-lazy-man-who-became-an-ox/id6849010412",
++          "verified_at": "2026-12-28T12:03:48Z",
++          "price_usd": 3.99,
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified."
+         },
+         "google_play_books": {
+           "store_id": "GGKEY:7606RKGJ9GK",
+@@ -63,7 +67,17 @@
+         }
+       },
+       "latest_revision": "2026-12-18-hands",
+-      "revision_submitted": true
++      "revision_submitted": true,
++      "asin_ebook": "B0HWQ8L2CH",
++      "asin_paperback": "B0HWR3RPLP",
++      "editions": {
++        "ebook": {
++          "status": "live"
++        },
++        "paperback": {
++          "status": "live"
++        }
++      }
+     },
+     "web_publication": {
+       "mode": "preview",
+diff --git a/books/17-snail-bride/book.json b/books/17-snail-bride/book.json
+index 63e1d47..6cf18ad 100644
+--- a/books/17-snail-bride/book.json
++++ b/books/17-snail-bride/book.json
+@@ -42,7 +42,7 @@
+       "publication_complete": false,
+       "editions": {
+         "ebook": {
+-          "status": "publishing"
++          "status": "live"
+         },
+         "paperback": {
+           "status": "in_review"
+@@ -51,12 +51,15 @@
+       "isbn13_paperback": "9798156069859",
+       "wide_stores": {
+         "apple_books": {
+-          "status": "waiting_for_review",
+-          "approved": false,
+-          "public": false,
++          "status": "public_paid_listing",
++          "approved": true,
++          "public": true,
+           "purchase_verified": false,
+           "price_usd": 3.99,
+-          "apple_id": "6851175718"
++          "apple_id": "6851175718",
++          "url": "https://books.apple.com/us/book/the-snail-bride/id6851175718",
++          "verified_at": "2026-12-28T12:03:48Z",
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified."
+         },
+         "google_play_books": {
+           "status": "buyable",
+diff --git a/books/18-grateful-magpie/book.json b/books/18-grateful-magpie/book.json
+index 3e09524..46bded2 100644
+--- a/books/18-grateful-magpie/book.json
++++ b/books/18-grateful-magpie/book.json
+@@ -44,20 +44,23 @@
+       "publication_complete": false,
+       "editions": {
+         "ebook": {
+-          "status": "creation_limit_reached"
++          "status": "live"
+         },
+         "paperback": {
+-          "status": "creation_limit_reached"
++          "status": "in_review"
+         }
+       },
+       "wide_stores": {
+         "apple_books": {
+-          "status": "waiting_for_review",
+-          "approved": false,
+-          "public": false,
++          "status": "public_paid_listing",
++          "approved": true,
++          "public": true,
+           "purchase_verified": false,
+           "price_usd": 3.99,
+-          "apple_id": "6851176815"
++          "apple_id": "6851176815",
++          "url": "https://books.apple.com/us/book/the-grateful-magpie/id6851176815",
++          "verified_at": "2026-12-28T12:03:48Z",
++          "remaining_gate": "Native checkout, completed purchase and settlement unverified."
+         },
+         "google_play_books": {
+           "status": "buyable",
+@@ -69,7 +72,9 @@
+           "verified_at": "2026-12-23T22:16:32+09:00",
+           "volume_id": "AZBEEgAAQBAJ"
+         }
+-      }
++      },
++      "asin_ebook": "B0HXZC1SS5",
++      "isbn13_paperback": "9798157473730"
+     },
+     "web_publication": {
+       "mode": "preview",

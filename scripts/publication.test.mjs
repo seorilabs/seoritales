@@ -8,26 +8,26 @@ const published = (b) =>
 	(b.statusEbook === 'live' && Boolean(b.asinEbook)) ||
 	(b.statusPaperback === 'live' && Boolean(b.asinPaperback)) ||
 	b.storeLinks.length > 0;
-/** 12월 18일에 1~16권을, 12월 23일에 17~18권을 공개 서점에서 확인했다. */
+/** 12월 18일과 23일, 28일에 공개 서점에서 확인한 상품. Amazon은 [전자책, 종이책] 순서다. */
 const STORES = {
-	1: { apple: '6834414435', google: 'l6UsEgAAQBAJ', amazon: true },
-	2: { apple: '6835827216', google: 'Ct4uEgAAQBAJ', amazon: true },
-	3: { apple: '6835833444', google: 'YOAuEgAAQBAJ', amazon: true },
-	4: { apple: '6835834776', google: 'tOAuEgAAQBAJ', amazon: true },
-	5: { apple: '6835833434', google: 'P-EuEgAAQBAJ', amazon: true },
-	6: { apple: '6835837398', google: 'X-EuEgAAQBAJ', amazon: true },
-	7: { apple: '6835837336', google: 'e-EuEgAAQBAJ', amazon: true },
-	8: { apple: '6835837339', google: 'neEuEgAAQBAJ', amazon: true },
-	9: { apple: '6835837953', google: 'r-EuEgAAQBAJ', amazon: true },
-	10: { apple: '6835839262', google: 'ueEuEgAAQBAJ', amazon: true },
-	11: { apple: null, google: null, amazon: false },
-	12: { apple: '6835970769', google: 'xvIuEgAAQBAJ', amazon: true },
-	13: { apple: '6838622422', google: 'OHEyEgAAQBAJ', amazon: false },
-	14: { apple: '6838623597', google: 'nHEyEgAAQBAJ', amazon: false },
-	15: { apple: null, google: 'SztBEgAAQBAJ', amazon: false },
-	16: { apple: null, google: 'TTtBEgAAQBAJ', amazon: false },
-	17: { apple: null, google: 'o49EEgAAQBAJ', amazon: false },
-	18: { apple: null, google: 'AZBEEgAAQBAJ', amazon: false }
+	1: { apple: '6834414435', google: 'l6UsEgAAQBAJ', amazon: [true, true] },
+	2: { apple: '6835827216', google: 'Ct4uEgAAQBAJ', amazon: [true, true] },
+	3: { apple: '6835833444', google: 'YOAuEgAAQBAJ', amazon: [true, true] },
+	4: { apple: '6835834776', google: 'tOAuEgAAQBAJ', amazon: [true, true] },
+	5: { apple: '6835833434', google: 'P-EuEgAAQBAJ', amazon: [true, true] },
+	6: { apple: '6835837398', google: 'X-EuEgAAQBAJ', amazon: [true, true] },
+	7: { apple: '6835837336', google: 'e-EuEgAAQBAJ', amazon: [true, true] },
+	8: { apple: '6835837339', google: 'neEuEgAAQBAJ', amazon: [true, true] },
+	9: { apple: '6835837953', google: 'r-EuEgAAQBAJ', amazon: [true, true] },
+	10: { apple: '6835839262', google: 'ueEuEgAAQBAJ', amazon: [true, true] },
+	11: { apple: null, google: null, amazon: [false, false] },
+	12: { apple: '6835970769', google: 'xvIuEgAAQBAJ', amazon: [true, true] },
+	13: { apple: '6838622422', google: 'OHEyEgAAQBAJ', amazon: [true, false] },
+	14: { apple: '6838623597', google: 'nHEyEgAAQBAJ', amazon: [true, false] },
+	15: { apple: '6849010172', google: 'SztBEgAAQBAJ', amazon: [true, true] },
+	16: { apple: '6849010412', google: 'TTtBEgAAQBAJ', amazon: [true, true] },
+	17: { apple: '6851175718', google: 'o49EEgAAQBAJ', amazon: [true, false] },
+	18: { apple: '6851176815', google: 'AZBEEgAAQBAJ', amazon: [true, false] }
 };
 function buildFiles(dir = 'build') {
 	return readdirSync(dir).flatMap((entry) => {
@@ -124,25 +124,31 @@ test('공개 확인된 Apple·Google·Amazon 상품만 연결한다', () => {
 		assert.equal(existsSync(page), published(book), book.title);
 		if (!existsSync(page)) continue;
 		const html = readFileSync(page, 'utf8');
-		assert.equal(html.includes('Kindle eBook on Amazon'), expected.amazon, book.title);
-		assert.equal(html.includes('Paperback on Amazon'), expected.amazon, book.title);
+		const [ebook, paperback] = expected.amazon;
+		assert.equal(html.includes('Kindle eBook on Amazon'), ebook, book.title);
+		assert.equal(html.includes('Paperback on Amazon'), paperback, book.title);
 	}
-	const twelfth = books.find((b) => b.number === 12);
-	assert.deepEqual(
-		[twelfth.asinEbook, twelfth.asinPaperback, twelfth.isbn13Paperback],
-		['B0HS1KY26V', 'B0HS1SQMKM', '9798143602434']
-	);
+	const editions = {
+		12: ['B0HS1KY26V', 'B0HS1SQMKM', '9798143602434'],
+		13: ['B0HSRQSZD7', null, '9798145521870'],
+		14: ['B0HSRRKZ8P', null, '9798145523348'],
+		15: ['B0HWQ7WPVS', 'B0HWQHXTTB', '9798153876344'],
+		16: ['B0HWQ8L2CH', 'B0HWR3RPLP', '9798153876337'],
+		17: ['B0HXG3C88R', null, '9798156069859'],
+		18: ['B0HXZC1SS5', null, '9798157473730']
+	};
+	for (const [number, expected] of Object.entries(editions)) {
+		const book = books.find((b) => b.number === Number(number));
+		assert.deepEqual(
+			[book.asinEbook, book.asinPaperback, book.isbn13Paperback],
+			expected,
+			book.title
+		);
+	}
 });
 
-test('공개 확인 전 상품과 지역 전용 주소는 빌드에 남지 않는다', () => {
-	const withheld = [
-		'id6849010172',
-		'id6849010412',
-		'id6851175718',
-		'id6851176815',
-		'gl=KR',
-		'hl=ko'
-	];
+test('지역 전용 서점 주소는 빌드에 남지 않는다', () => {
+	const withheld = ['gl=KR', 'hl=ko'];
 	for (const file of buildFiles()) {
 		const text = readFileSync(file, 'utf8');
 		for (const token of withheld) assert.ok(!text.includes(token), `${file}: ${token}`);

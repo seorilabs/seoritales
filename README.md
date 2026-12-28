@@ -15,7 +15,7 @@ Seori Tales 그림책 시리즈의 영어 이야기와 도서 안내 사이트�
 | `/for-parents-and-teachers/` | 주제와 읽기 시간별 도서 선택 안내 |
 | `/about/`                    | 제작 방식과 연락처                |
 
-책 페이지는 판형별 Live 상태와 ASIN이 있거나, 공개 확인된 Apple·Google 상품 링크가 있을 때 만든다. 2026-12-18과 2026-12-23의 공개 조회 기준으로 Apple Books 미국 스토어는 1–10권과 12–14권, Google Play Books는 1–10권과 12–18권, Amazon은 1–10권과 12권을 연결한다. 11권은 서점에 제출하지 않아 책 페이지 없이 출간 예정으로 표시한다. 15–18권 Apple과 13–18권 Amazon은 공개를 확인한 뒤 연결한다. 네이티브 앱 구매 버튼 확인과 실제 결제는 링크 연결 근거와 별개다.
+책 페이지는 판형별 Live 상태와 ASIN이 있거나, 공개 확인된 Apple·Google 상품 링크가 있을 때 만든다. 2026-12-28까지의 공개 조회 기준으로 Apple Books 미국 스토어와 Amazon 전자책은 1–10권과 12–18권, Google Play Books도 1–10권과 12–18권, Amazon 종이책은 1–10권과 12, 15, 16권을 연결한다. 11권은 서점에 제출하지 않아 책 페이지 없이 출간 예정으로 표시한다. 13, 14, 17, 18권 종이책은 공개를 확인한 뒤 연결한다. 네이티브 앱 구매 버튼 확인과 실제 결제는 링크 연결 근거와 별개다.
 
 ## 원본 가져오기
 
@@ -52,6 +52,8 @@ Apple Books 2–10권의 확인 기록과 원본 유통 객체 변경은 `docs/d
 11–16권 추가와 2026-12-18 서점 재조회는 `docs/design/2026-12-18-catalog-sixteen/`에 있다. 필요한 파일만 담은 격리 복사본에 `2026-11-17-purchase-previews/source-export.patch`, `2026-11-22-apple-books-links/source-storefront.patch`, 이 폴더의 `source-export.patch`와 `source-storefront.patch`를 차례로 적용해 1–16권을 생성한다. 원본 폴더는 수정하지 않는다. exporter는 주소에서 아포스트로피를 지운다(`the-kings-donkey-ears`).
 
 17권과 18권은 [추가 설계](docs/design/2026-12-23-catalog-eighteen/design.md)의 순서대로 기존 네 패치에 `preserve-listings.patch`와 `source-export.patch`를 더해 생성한다. 기존 16권 데이터와 이미지를 보존하고 새 두 권의 이미지만 추가한다.
+
+13–18권의 Apple Books와 Amazon 링크는 위 결과에 [서점 링크 추가 설계](docs/design/2026-12-28-store-links/design.md)의 `source-storefront.patch`를 더해 생성한다.
 
 ## 검색 정보와 검증
 

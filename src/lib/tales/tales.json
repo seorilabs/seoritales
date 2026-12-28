@@ -928,10 +928,10 @@
       "copyrightYear": "2026",
       "interiorPages": 24,
       "status": "wide_storefront_partial",
-      "statusEbook": null,
+      "statusEbook": "live",
       "statusPaperback": null,
       "liveDate": null,
-      "asinEbook": null,
+      "asinEbook": "B0HSRQSZD7",
       "asinPaperback": null,
       "isbn13Paperback": "9798145521870",
       "kdpSelect": {
@@ -1004,10 +1004,10 @@
       "copyrightYear": "2026",
       "interiorPages": 24,
       "status": "wide_storefront_partial",
-      "statusEbook": null,
+      "statusEbook": "live",
       "statusPaperback": null,
       "liveDate": null,
-      "asinEbook": null,
+      "asinEbook": "B0HSRRKZ8P",
       "asinPaperback": null,
       "isbn13Paperback": "9798145523348",
       "kdpSelect": {
@@ -1080,11 +1080,11 @@
       "copyrightYear": "2026",
       "interiorPages": 24,
       "status": "publication_submitted",
-      "statusEbook": null,
-      "statusPaperback": null,
+      "statusEbook": "live",
+      "statusPaperback": "live",
       "liveDate": null,
-      "asinEbook": null,
-      "asinPaperback": null,
+      "asinEbook": "B0HWQ7WPVS",
+      "asinPaperback": "B0HWQHXTTB",
       "isbn13Paperback": "9798153876344",
       "kdpSelect": {
         "enrolled": false,
@@ -1095,6 +1095,11 @@
       },
       "readAloudMinutes": 2,
       "storeLinks": [
+        {
+          "store": "apple_books",
+          "label": "Apple Books",
+          "url": "https://books.apple.com/us/book/the-old-man-and-the-goblins/id6849010172"
+        },
         {
           "store": "google_play_books",
           "label": "Google Play Books",
@@ -1151,11 +1156,11 @@
       "copyrightYear": "2026",
       "interiorPages": 24,
       "status": "publication_submitted",
-      "statusEbook": null,
-      "statusPaperback": null,
+      "statusEbook": "live",
+      "statusPaperback": "live",
       "liveDate": null,
-      "asinEbook": null,
-      "asinPaperback": null,
+      "asinEbook": "B0HWQ8L2CH",
+      "asinPaperback": "B0HWR3RPLP",
       "isbn13Paperback": "9798153876337",
       "kdpSelect": {
         "enrolled": false,
@@ -1166,6 +1171,11 @@
       },
       "readAloudMinutes": 2,
       "storeLinks": [
+        {
+          "store": "apple_books",
+          "label": "Apple Books",
+          "url": "https://books.apple.com/us/book/the-lazy-man-who-became-an-ox/id6849010412"
+        },
         {
           "store": "google_play_books",
           "label": "Google Play Books",
@@ -1222,10 +1232,10 @@
       "copyrightYear": "2026",
       "interiorPages": 24,
       "status": "publication_submitted",
-      "statusEbook": "in_review",
+      "statusEbook": "live",
       "statusPaperback": "in_review",
       "liveDate": null,
-      "asinEbook": null,
+      "asinEbook": "B0HXG3C88R",
       "asinPaperback": null,
       "isbn13Paperback": "9798156069859",
       "kdpSelect": {
@@ -1237,6 +1247,11 @@
       },
       "readAloudMinutes": 2,
       "storeLinks": [
+        {
+          "store": "apple_books",
+          "label": "Apple Books",
+          "url": "https://books.apple.com/us/book/the-snail-bride/id6851175718"
+        },
         {
           "store": "google_play_books",
           "label": "Google Play Books",
@@ -1293,12 +1308,12 @@
       "copyrightYear": "2026",
       "interiorPages": 24,
       "status": "publication_submitted",
-      "statusEbook": "creation_limit_reached",
-      "statusPaperback": "creation_limit_reached",
+      "statusEbook": "live",
+      "statusPaperback": "in_review",
       "liveDate": null,
-      "asinEbook": null,
+      "asinEbook": "B0HXZC1SS5",
       "asinPaperback": null,
-      "isbn13Paperback": null,
+      "isbn13Paperback": "9798157473730",
       "kdpSelect": {
         "enrolled": false,
         "termEnds": null
@@ -1308,6 +1323,11 @@
       },
       "readAloudMinutes": 2,
       "storeLinks": [
+        {
+          "store": "apple_books",
+          "label": "Apple Books",
+          "url": "https://books.apple.com/us/book/the-grateful-magpie/id6851176815"
+        },
         {
           "store": "google_play_books",
           "label": "Google Play Books",
