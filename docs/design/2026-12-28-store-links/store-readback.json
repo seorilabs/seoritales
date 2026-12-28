@@ -1,0 +1,110 @@
+[
+	{
+		"number": 13,
+		"title": "Master Serpent",
+		"checked_on": "2026-12-28",
+		"amazon_ebook": {
+			"asin": "B0HSRQSZD7",
+			"url": "https://www.amazon.com/dp/B0HSRQSZD7",
+			"title_match": true,
+			"purchase_button_visible": true
+		},
+		"amazon_paperback": "unverified"
+	},
+	{
+		"number": 14,
+		"title": "The Tigers on a String",
+		"checked_on": "2026-12-28",
+		"amazon_ebook": {
+			"asin": "B0HSRRKZ8P",
+			"url": "https://www.amazon.com/dp/B0HSRRKZ8P",
+			"title_match": true,
+			"purchase_button_visible": true
+		},
+		"amazon_paperback": "unverified"
+	},
+	{
+		"number": 15,
+		"title": "The Old Man and the Goblins",
+		"checked_on": "2026-12-28",
+		"apple": {
+			"url": "https://books.apple.com/us/book/the-old-man-and-the-goblins/id6849010172",
+			"lookup_result_count": 1,
+			"http": 200,
+			"price_usd": 3.99
+		},
+		"amazon_ebook": {
+			"asin": "B0HWQ7WPVS",
+			"url": "https://www.amazon.com/dp/B0HWQ7WPVS",
+			"title_match": true,
+			"purchase_button_visible": true
+		},
+		"amazon_paperback": {
+			"asin": "B0HWQHXTTB",
+			"url": "https://www.amazon.com/dp/B0HWQHXTTB",
+			"title_match": true,
+			"purchase_button_visible": true,
+			"availability": "Usually ships within 5 days"
+		}
+	},
+	{
+		"number": 16,
+		"title": "The Lazy Man Who Became an Ox",
+		"checked_on": "2026-12-28",
+		"apple": {
+			"url": "https://books.apple.com/us/book/the-lazy-man-who-became-an-ox/id6849010412",
+			"lookup_result_count": 1,
+			"http": 200,
+			"price_usd": 3.99
+		},
+		"amazon_ebook": {
+			"asin": "B0HWQ8L2CH",
+			"url": "https://www.amazon.com/dp/B0HWQ8L2CH",
+			"title_match": true,
+			"purchase_button_visible": true
+		},
+		"amazon_paperback": {
+			"asin": "B0HWR3RPLP",
+			"url": "https://www.amazon.com/dp/B0HWR3RPLP",
+			"title_match": true,
+			"purchase_button_visible": true,
+			"availability": "In Stock"
+		}
+	},
+	{
+		"number": 17,
+		"title": "The Snail Bride",
+		"checked_on": "2026-12-28",
+		"apple": {
+			"url": "https://books.apple.com/us/book/the-snail-bride/id6851175718",
+			"lookup_result_count": 1,
+			"http": 200,
+			"price_usd": 3.99
+		},
+		"amazon_ebook": {
+			"asin": "B0HXG3C88R",
+			"url": "https://www.amazon.com/dp/B0HXG3C88R",
+			"title_match": true,
+			"purchase_button_visible": true
+		},
+		"amazon_paperback": "unverified"
+	},
+	{
+		"number": 18,
+		"title": "The Grateful Magpie",
+		"checked_on": "2026-12-28",
+		"apple": {
+			"url": "https://books.apple.com/us/book/the-grateful-magpie/id6851176815",
+			"lookup_result_count": 1,
+			"http": 200,
+			"price_usd": 3.99
+		},
+		"amazon_ebook": {
+			"asin": "B0HXZC1SS5",
+			"url": "https://www.amazon.com/dp/B0HXZC1SS5",
+			"title_match": true,
+			"purchase_button_visible": true
+		},
+		"amazon_paperback": "unverified"
+	}
+]
