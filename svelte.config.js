@@ -5,11 +5,12 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 const config = {
 	preprocess: vitePreprocess(),
 	kit: {
+		// 404 화면은 어느 깊이의 주소에서든 열리므로 파일 주소를 루트부터 적는다.
+		paths: { relative: false },
 		adapter: adapter({
 			pages: 'build',
 			assets: 'build',
-			// GitHub Pages는 없는 주소에 이 파일을 보낸다. 화면은 +error.svelte가 그린다.
-			fallback: '404.html',
+			fallback: undefined,
 			precompress: false,
 			strict: true
 		})

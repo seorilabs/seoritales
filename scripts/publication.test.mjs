@@ -189,7 +189,9 @@ test('책 페이지의 읽기 연령은 원본에 없는 학년 범위를 빈 �
 			.replace(/<!--[\s\S]*?-->/g, '');
 		assert.equal(
 			age,
-			book.gradeRange ? `${book.ageRange} (${book.gradeRange})` : book.ageRange,
+			book.gradeRange
+				? `${book.ageRange.replace('-', '–')} (${book.gradeRange.replace(' - ', ' to ')})`
+				: book.ageRange.replace('-', '–'),
 			book.title
 		);
 	}

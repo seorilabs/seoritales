@@ -1,12 +1,11 @@
-<script lang="ts">
-	import { page } from '$app/state';
-</script>
-
-<svelte:head><title>Page not found | Seori Tales</title></svelte:head>
+<svelte:head>
+	<title>Page not found | Seori Tales</title>
+	<meta name="robots" content="noindex" />
+</svelte:head>
 
 <div class="band">
 	<div class="wrap">
-		<h1>{page.status === 404 ? 'We can’t find that page' : 'Something went wrong'}</h1>
+		<h1>We can’t find that page</h1>
 		<p>The books are all still here.</p>
 		<a class="btn" href="/">See all books</a>
 	</div>

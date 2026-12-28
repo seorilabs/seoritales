@@ -55,7 +55,9 @@
 				</nav>
 				<h1>{tale.title}</h1>
 				<p class="meta">
-					{tale.koreanTitle ? `${tale.koreanTitle}, ${withArticle(tale.origin)}` : tale.subtitle}
+					{#if tale.koreanTitle}
+						<span lang="ko">{tale.koreanTitle}</span>, {withArticle(tale.origin)}
+					{:else}{tale.subtitle}{/if}
 				</p>
 			</header>
 			<img

@@ -105,8 +105,11 @@ test('책의 언어와 없는 판형, 판매 중인 권수를 알린다', () => 
 });
 
 test('없는 주소도 사이트 화면으로 받는다', () => {
-	assert.ok(existsSync('build/404.html'));
-	assert.doesNotMatch(readFileSync('build/404.html', 'utf8'), /(?:src|href)="\.\.?\//);
+	// 어느 깊이의 주소에서도 열리고, 스크립트가 없어도 홈으로 갈 수 있어야 한다.
+	const html = readFileSync('build/404.html', 'utf8');
+	assert.doesNotMatch(html, /(?:src|href)="\.\.?\//);
+	assert.match(html, /<meta name="robots" content="noindex"/);
+	assert.ok(links(main(html)).some((link) => link.button && link.href === '/'));
 });
 
 test('가격은 확인한 판형에만 표시한다', () => {
@@ -203,6 +206,22 @@ test('검색 제목은 65자를 넘지 않고 미리보기라는 말로 자리�
 		const title = decode(/<title>([^<]*)<\/title>/.exec(page(path))[1]);
 		assert.ok(title.length <= 65, `${path}: ${title.length}자 ${title}`);
 		assert.doesNotMatch(title, /Opening Preview/, path);
+	}
+});
+
+test('제목 단계를 건너뛰지 않고 한글은 한국어로 표시한다', () => {
+	const paths = ['/', '/korean/', '/world/', '/for-parents-and-teachers/', '/about/'].concat(
+		books.map((b) => `/stories/${b.slug}/`),
+		books.filter(published).map((b) => `/books/${b.slug}/`)
+	);
+	for (const path of paths) {
+		const html = main(page(path));
+		const levels = [...html.matchAll(/<h([1-6])\b/g)].map((m) => Number(m[1]));
+		levels.forEach((level, i) =>
+			assert.ok(i === 0 || level <= levels[i - 1] + 1, `${path} h${level}`)
+		);
+		const rest = html.replace(/<(\w+)[^>]*\blang="ko"[^>]*>[^<]*<\/\1>/g, '');
+		assert.doesNotMatch(rest, /[가-힣]/, path);
 	}
 });
 

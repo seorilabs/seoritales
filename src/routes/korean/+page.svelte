@@ -34,6 +34,7 @@
 </div>
 
 <div class="wrap">
+	<h2 class="sr">All books</h2>
 	<ul class="shelf section">
 		{#each books as tale, index (tale.slug)}
 			<BookCard {tale} eager={index < 4} />

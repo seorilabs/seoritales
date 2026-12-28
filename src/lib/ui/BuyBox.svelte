@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { editions, usd } from '$lib/tales/data';
 	import type { Tale } from '$lib/tales/types';
 	import { defaultOrder, storeOrder } from './preferred-store';
@@ -8,6 +8,8 @@
 
 	/** 정적 HTML은 기본 순서로 둔다. 화면이 뜨면 쓰는 기기의 서점을 앞으로 옮긴다. */
 	let order = $state.raw(defaultOrder);
+	/** 화면이 뜨기 전에 고른 판형은 Svelte가 이어받는다. */
+	let chosen = $state(untrack(() => editions(tale)[0].format));
 	onMount(() => {
 		order = storeOrder(navigator);
 	});
@@ -21,17 +23,17 @@
 </script>
 
 <!-- 판형 전환은 라디오와 CSS만 쓴다. 스크립트가 없어도 두 판형을 모두 살 수 있다. -->
-<fieldset id="buy" class="buy">
+<fieldset id="buy" class="buy" tabindex="-1">
 	<legend class="sr">Buy {tale.title}</legend>
 	{#if available.length > 1}
-		{#each available as { format, label, price }, index (format)}
+		{#each available as { format, label, price } (format)}
 			<input
 				type="radio"
 				name="format"
 				value={format}
 				id="format-{format}"
 				class="sr pick-{format}"
-				checked={index === 0}
+				bind:group={chosen}
 			/>
 			<label for="format-{format}" class="format for-{format}">
 				{label} <span class="price">{usd(price)}</span>

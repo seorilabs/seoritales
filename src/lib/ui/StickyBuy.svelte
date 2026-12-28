@@ -17,6 +17,9 @@
 		observer.observe(box);
 		return () => observer.disconnect();
 	});
+
+	/** 키보드로 누르면 다음 Tab이 구매 칸 안에서 이어지게 한다. */
+	const focusBox = () => document.getElementById('buy')?.focus({ preventScroll: true });
 </script>
 
 <div class="sticky-buy" class:away={buyVisible}>
@@ -25,7 +28,7 @@
 		<b>{tale.title}</b>
 		<span>{priceLabel(tale)}</span>
 	</p>
-	<a class="btn" href="#buy">Get the book</a>
+	<a class="btn" href="#buy" onclick={focusBox}>Get the book</a>
 </div>
 
 <style>
@@ -72,8 +75,12 @@
 			display: none;
 		}
 	}
-	/* 넓은 화면은 구매 칸이 가깝고, 크게 확대한 화면은 막대가 본문을 가린다. */
-	@media (min-width: 48rem), (max-width: 17rem) {
+	/* 초점이 막대 뒤에 숨지 않게 한다. */
+	:global(html:has(.sticky-buy)) {
+		scroll-padding-bottom: 6.5rem;
+	}
+	/* 넓은 화면은 구매 칸이 가깝고, 낮거나 크게 확대한 화면은 막대가 본문을 가린다. */
+	@media (min-width: 48rem), (max-width: 17rem), (max-height: 25rem) {
 		.sticky-buy {
 			display: none;
 		}

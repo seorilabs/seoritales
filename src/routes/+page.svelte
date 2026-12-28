@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { tick } from 'svelte';
 	import Seo from '$lib/seo/Seo.svelte';
 	import { organizationSchema, taleListSchema, webSiteSchema } from '$lib/seo/jsonld';
 	import {
@@ -40,10 +41,17 @@
 		{ label: 'Under 3 minutes', test: (tale) => tale.readAloudMinutes < 3 }
 	];
 	let chosen = $state.raw(filters[0]);
-	/** 책을 보고 돌아와도 고른 종류를 유지한다. */
-	export const snapshot: Snapshot<string> = {
-		capture: () => chosen.label,
-		restore: (label) => (chosen = filters.find((filter) => filter.label === label) ?? filters[0])
+	let strip: HTMLElement;
+	/** 책을 보고 돌아오면 고른 종류와 보던 자리를 되살린다. 목록이 줄어든 뒤에 스크롤한다. */
+	export const snapshot: Snapshot<{ label: string; y: number }> = {
+		capture: () => ({ label: chosen.label, y: scrollY }),
+		restore: async ({ label, y }) => {
+			chosen = filters.find((filter) => filter.label === label) ?? filters[0];
+			await tick();
+			scrollTo(0, y);
+			const button = strip.querySelector<HTMLElement>('[aria-pressed="true"]');
+			if (button) strip.scrollLeft = button.offsetLeft - strip.clientWidth / 2;
+		}
 	};
 	const shown = $derived(shelf.filter(chosen.test));
 	const showFeature = $derived(chosen.test(feature));
@@ -54,14 +62,14 @@
 	title="Korean & World Folktales for Kids: Picture Books | Seori Tales"
 	description={`${liveTales.length} folktale picture books for ages 4–8, from Korea and around the world. Read the opening of each story, then get the eBook from $3.99.`}
 	path="/"
-	jsonLd={[organizationSchema(), webSiteSchema(), taleListSchema(tales)]}
+	jsonLd={[organizationSchema(), webSiteSchema(), taleListSchema([feature, ...shelf])]}
 />
 
 <div class="band hero">
 	<div class="wrap">
 		<h1>Pick a folktale to read tonight</h1>
 		<p>Korean folktales and stories from around the world, in picture books for ages 4–8.</p>
-		<div class="filters" role="group" aria-label="Show books by kind">
+		<div bind:this={strip} class="filters" role="group" aria-label="Show books by kind">
 			{#each filters as filter (filter.label)}
 				<button type="button" aria-pressed={chosen === filter} onclick={() => (chosen = filter)}>
 					{filter.label}
@@ -73,6 +81,7 @@
 </div>
 
 <div class="wrap">
+	<h2 class="sr">All books</h2>
 	<ul class="shelf books">
 		{#if showFeature}
 			<li class="wide">
@@ -100,7 +109,7 @@
 		<section>
 			<h2>Choosing for a class or a bedtime?</h2>
 			<p>
-				The guide lists every book by theme and reading time, with notes on reading them aloud and
+				The guide gives the theme and reading time of every book, with notes on reading aloud and
 				what to do about the scary parts.
 			</p>
 			<a href="/for-parents-and-teachers/">Open the parents and teachers guide</a>
@@ -117,6 +126,7 @@
 		margin-top: 0.6rem;
 	}
 	.filters {
+		position: relative;
 		display: flex;
 		gap: 0.5rem;
 		margin-top: 1.125rem;
@@ -137,6 +147,7 @@
 	}
 	button {
 		flex: none;
+		scroll-margin-inline: var(--gutter);
 		border: 0;
 		border-radius: 999px;
 		background: var(--paper);
@@ -151,6 +162,14 @@
 	button[aria-pressed='true'] {
 		background: var(--navy);
 		color: var(--paper);
+	}
+	/* 고대비 화면은 배경색을 지우므로 시스템의 선택 색을 쓴다. */
+	@media (forced-colors: active) {
+		button[aria-pressed='true'] {
+			forced-color-adjust: none;
+			background: SelectedItem;
+			color: SelectedItemText;
+		}
 	}
 	.books {
 		margin-top: -1.75rem;

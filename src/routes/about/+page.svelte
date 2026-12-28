@@ -35,7 +35,7 @@
 		<p>
 			Seori Tales is a picture book imprint from {site.publisher}. There are {liveTales.length} books
 			out now and {tales.length} stories on this site, each one a traditional tale told in read-aloud
-			English for ages 4–8.
+			English for ages 4–&#8288;8.
 		</p>
 
 		<h2>Why these stories</h2>

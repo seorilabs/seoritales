@@ -33,6 +33,7 @@
 </div>
 
 <div class="wrap">
+	<h2 class="sr">All books</h2>
 	<ul class="section books">
 		{#each books as tale (tale.slug)}
 			<li><FeatureBook {tale} intro={teachingNotes[tale.slug].pick} /></li>

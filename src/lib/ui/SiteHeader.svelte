@@ -85,7 +85,7 @@
 		top: calc(100% - 0.25rem);
 		right: var(--gutter);
 		display: grid;
-		min-width: 15rem;
+		width: min(15rem, 100% - 2 * var(--gutter));
 		background: var(--paper);
 		border: 2px solid var(--navy);
 		border-radius: 1rem;

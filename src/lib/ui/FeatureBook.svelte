@@ -11,7 +11,7 @@
 		<img src={coverPath(tale)} alt="" width="800" height="1280" />
 	</a>
 	<div>
-		<h2><a href={bookPath(tale)}>{tale.title}</a></h2>
+		<h3><a href={bookPath(tale)}>{tale.title}</a></h3>
 		<p>{intro}</p>
 		<a class="btn" href={bookPath(tale)}
 			>Buy, {priceLabel(tale)}<span class="sr">: {tale.title}</span></a
@@ -48,10 +48,10 @@
 		width: 100%;
 		border-radius: 0.625rem;
 	}
-	h2 {
-		font-size: 1.6rem;
+	h3 {
+		font: 400 1.6rem/1.1 var(--display);
 	}
-	h2 a {
+	h3 a {
 		text-decoration: none;
 	}
 	p {

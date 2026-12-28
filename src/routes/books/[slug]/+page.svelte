@@ -94,12 +94,13 @@
 				<dd>{seriesOf(tale).name}, Book {tale.number}</dd>
 				<dt>Original tale</dt>
 				<dd>
-					{tale.koreanTitle ?? tale.origin}, <a href={storyPath(tale)}>read about the story</a>
+					{#if tale.koreanTitle}<span lang="ko">{tale.koreanTitle}</span>{:else}{tale.origin}{/if},
+					<a href={storyPath(tale)}>read about the story</a>
 				</dd>
 				<dt>Good for talking about</dt>
 				<dd>{note.theme}</dd>
 				<dt>Reading age</dt>
-				<dd>{tale.gradeRange ? `${tale.ageRange} (${tale.gradeRange})` : tale.ageRange}</dd>
+				<dd>{tale.gradeRange ? `${ages} (${tale.gradeRange.replace(' - ', ' to ')})` : ages}</dd>
 				<dt>Publisher</dt>
 				<dd>{seriesOf(tale).publisher}</dd>
 				{#if tale.isbn13Paperback && tale.asinPaperback}
@@ -173,7 +174,7 @@
 	@media (min-width: 48rem) {
 		.hero {
 			display: grid;
-			grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
+			grid-template-columns: min(18rem, 40%) minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
 			column-gap: clamp(1.75rem, 4vw, 3.5rem);
 			align-items: start;

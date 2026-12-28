@@ -38,7 +38,8 @@
 				<div>
 					<h2><a href={mainPath(tale)}>{tale.title}</a></h2>
 					<p class="meta">
-						{tale.koreanTitle ?? tale.origin}, {tale.readAloudMinutes} minutes aloud
+						{#if tale.koreanTitle}<span lang="ko">{tale.koreanTitle}</span
+							>{:else}{tale.origin}{/if}, {tale.readAloudMinutes} minutes aloud
 					</p>
 					<p>{teachingNotes[tale.slug].theme}</p>
 				</div>
