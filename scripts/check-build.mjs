@@ -73,6 +73,7 @@ for (const file of htmlFiles(buildDir)) {
 	}));
 	if (tags.some((t) => t.name === 'robots' && t.content?.includes('noindex'))) continue;
 	const rel = relative(buildDir, file).replaceAll('\\', '/');
+	if (rel === '404.html') continue;
 	const path =
 		rel === 'index.html' ? '/' : rel.endsWith('/index.html') ? '/' + rel.slice(0, -10) : '/' + rel;
 	paths.add(path);

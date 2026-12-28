@@ -9,10 +9,21 @@
 		{ name: 'About', path: '/about/' }
 	];
 	let menu: HTMLDetailsElement;
-	afterNavigate(() => {
-		menu.open = false;
-	});
+	const close = () => (menu.open = false);
+	afterNavigate(close);
+
+	/** 메뉴 밖을 누르거나 초점이 밖으로 나가면 닫는다. */
+	function closeOutside(target: EventTarget | null) {
+		if (target instanceof Node && !menu.contains(target)) close();
+	}
+	function closeWithKey(event: KeyboardEvent) {
+		if (event.key !== 'Escape' || !menu.open) return;
+		close();
+		menu.querySelector('summary')?.focus();
+	}
 </script>
+
+<svelte:window onclick={(event) => closeOutside(event.target)} onkeydown={closeWithKey} />
 
 <header class="band">
 	<div class="wrap bar">
@@ -20,7 +31,7 @@
 		<nav class="wide" aria-label="Main">
 			{#each links as { name, path } (path)}<a href={path}>{name}</a>{/each}
 		</nav>
-		<details bind:this={menu}>
+		<details bind:this={menu} onfocusout={(event) => closeOutside(event.relatedTarget)}>
 			<summary>Menu</summary>
 			<nav aria-label="Menu">
 				{#each links as { name, path } (path)}<a href={path}>{name}</a>{/each}

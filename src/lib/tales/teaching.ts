@@ -85,7 +85,7 @@ export const teachingNotes: Record<string, TeachingNote> = {
 		related: ['heungbu-and-nolbu', 'the-golden-axe', 'granny-and-the-tiger'],
 		pick: 'A boy gathering wood discovers a hazelnut in the forest. A rhythmic tale for children who like joining in with sounds.',
 		theme: 'Sharing, greed, and thinking of others first',
-		next: 'The path grows dark, and the boy climbs into the roof of an old, empty house.',
+		next: 'The path grows dark, and the boy climbs up under the roof of an old, empty house.',
 		moods: ['magic', 'kindness']
 	},
 	'granny-and-the-tiger': {
@@ -96,7 +96,7 @@ export const teachingNotes: Record<string, TeachingNote> = {
 			'kongjwi-and-the-flower-shoe',
 			'the-three-little-pigs'
 		],
-		pick: 'A tiger visits Granny while her red-bean porridge bubbles. A cosy winter tale for children who enjoy an unlikely team.',
+		pick: 'A tiger visits Granny while her red-bean porridge bubbles. A cozy winter tale for children who enjoy an unlikely team.',
 		theme: 'Small friends, sharing, and standing together',
 		next: 'A big striped tiger jumps out of the bushes, and Granny has to think fast.',
 		moods: ['tigers', 'kindness']
@@ -145,7 +145,7 @@ export const teachingNotes: Record<string, TeachingNote> = {
 			'the-rabbit-and-the-dragon-king'
 		],
 		pick: 'A cheerful puppy knocks over a jar of sesame oil in the village. A slapstick chase for children who love counting, slipping, and sliding.',
-		theme: 'One small puppy, three big tigers, and a lot of slipping',
+		theme: 'Small against big, and how one slip leads to another',
 		next: 'One big wag of the puppy’s tail, and a whole jar of sesame oil tips over.',
 		moods: ['funny', 'tigers']
 	},
@@ -184,7 +184,7 @@ export const teachingNotes: Record<string, TeachingNote> = {
 	'the-three-little-pigs': {
 		related: ['the-sun-and-the-moon', 'granny-and-the-tiger', 'the-tiger-and-the-dried-persimmon'],
 		pick: 'One little pig has a red pinwheel and no wind. Puff out your cheeks and join in when the wolf takes a big breath.',
-		theme: 'Three houses, one big breath, and a favorite chant to say together',
+		theme: 'Safe homes, sticking together, and a chant to say out loud',
 		next: 'The first little pig has a red pinwheel and no wind. Then along comes a wolf.',
 		moods: ['funny'],
 		source:

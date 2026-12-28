@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Seo from '$lib/seo/Seo.svelte';
 	import { breadcrumbSchema } from '$lib/seo/jsonld';
-	import { coverPath, isPublished, mainPath, priceLabel, tales } from '$lib/tales/data';
+	import { coverPath, isPublished, liveTales, mainPath, priceLabel, tales } from '$lib/tales/data';
 	import { teachingNotes } from '$lib/tales/teaching';
 
 	const path = '/for-parents-and-teachers/';
@@ -9,7 +9,7 @@
 
 <Seo
 	title="Folktales for Kids: Guide for Parents & Teachers | Seori Tales"
-	description="{tales.length} Korean and world folktale picture books for ages 4–8, listed by theme and read-aloud time, with notes on reading them aloud at home or in class."
+	description="{liveTales.length} Korean and world folktale picture books for ages 4–8, listed by theme and read-aloud time, with notes on reading them aloud at home or in class."
 	{path}
 	jsonLd={[
 		breadcrumbSchema([
@@ -22,7 +22,9 @@
 <div class="band head">
 	<div class="wrap">
 		<h1>Korean and world folktales for kids: a guide for parents and teachers</h1>
-		<p>{tales.length} picture books for ages 4–8. Compare themes and reading times, then choose.</p>
+		<p>
+			{liveTales.length} picture books for ages 4–8. Compare themes and reading times, then choose.
+		</p>
 	</div>
 </div>
 

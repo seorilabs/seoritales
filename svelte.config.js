@@ -8,7 +8,8 @@ const config = {
 		adapter: adapter({
 			pages: 'build',
 			assets: 'build',
-			fallback: undefined,
+			// GitHub Pages는 없는 주소에 이 파일을 보낸다. 화면은 +error.svelte가 그린다.
+			fallback: '404.html',
 			precompress: false,
 			strict: true
 		})

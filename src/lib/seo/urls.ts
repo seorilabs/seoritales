@@ -57,12 +57,10 @@ export function metaDescription(text: string): string {
 	if (clean.length <= META_LIMIT) return clean;
 
 	const head = clean.slice(0, META_LIMIT + 1);
-	const sentenceEnd = Math.max(
-		head.lastIndexOf('. '),
-		head.lastIndexOf('! '),
-		head.lastIndexOf('? ')
-	);
-	if (sentenceEnd >= 80) return clean.slice(0, sentenceEnd + 1);
+	// 따옴표로 끝나는 문장("Later.")도 문장 끝으로 본다.
+	const sentenceEnd = [...head.matchAll(/[.!?]["”’]?(?=\s)/g)].at(-1);
+	if (sentenceEnd && sentenceEnd.index >= 70)
+		return clean.slice(0, sentenceEnd.index + sentenceEnd[0].length);
 
 	const wordEnd = head.lastIndexOf(' ');
 	return clean.slice(0, wordEnd > 0 ? wordEnd : META_LIMIT).trimEnd() + '…';

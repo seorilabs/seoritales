@@ -1,7 +1,8 @@
 <script lang="ts">
 	import Seo from '$lib/seo/Seo.svelte';
 	import { breadcrumbSchema, seriesSchema } from '$lib/seo/jsonld';
-	import { bookPath, collections, coverPath, taleBySlug, talesIn } from '$lib/tales/data';
+	import { ogImage } from '$lib/seo/urls';
+	import { bookPath, collections, coverPath, ogPath, taleBySlug, talesIn } from '$lib/tales/data';
 	import { teachingNotes } from '$lib/tales/teaching';
 	import FeatureBook from '$lib/ui/FeatureBook.svelte';
 
@@ -14,6 +15,7 @@
 	title="World Folktales for Kids: Picture Books | Seori Tales"
 	description="Favorite folktales from around the world, retold to read aloud with children ages 4–8. The first book is The Three Little Pigs, an English folktale with a twist."
 	{path}
+	image={ogImage(ogPath(books[0]), `Illustration from ${books[0].title}`)}
 	jsonLd={[
 		breadcrumbSchema([
 			{ name: 'Seori Tales', path: '/' },

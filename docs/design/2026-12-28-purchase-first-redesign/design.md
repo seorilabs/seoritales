@@ -17,7 +17,7 @@
 | 부모와 교사 안내          | 서점 링크가 없는 표          | 표지, 주제, 읽기 시간, 구매 버튼이 있는 목록                                                                  |
 | 《The Three Little Pigs》 | 없음                         | 책과 이야기 페이지. 한국 책으로 소개하지 않는다                                                               |
 
-- 서점 순서는 iPhone과 iPad에서 Apple Books, Android에서 Google Play, 그 밖에는 Amazon을 먼저 둔다. 스크립트가 없으면 Amazon이 먼저이고 판형 전환은 CSS로 동작한다.
+- 서점 순서는 iPhone과 iPad에서 Apple Books, Android에서 Google Play, 그 밖에는 Amazon을 먼저 둔다. Apple 기기가 아니면 Apple Books를 맨 뒤에 둔다. 스크립트가 없으면 Amazon, Google Play, Apple Books 순이고 판형 전환은 CSS로 동작한다.
 - 가격은 서점 공개 화면에서 읽은 미국 정가만 적는다. 구매 칸에 지역별로 다를 수 있다고 안내한다. 구조화 데이터의 Offer는 계속 만들지 않는다.
 - 공개 범위는 표지와 첫 장면까지다. 세계 편도 같다. 이야기 페이지의 다음 장면 문장은 본문을 옮기지 않고 새로 쓴 안내다.
 - 책 페이지 제목은 책을 사려는 검색에, 이야기 페이지 제목은 줄거리와 원제를 찾는 검색에 맞춘다. 제목은 65자를 넘지 않는다.

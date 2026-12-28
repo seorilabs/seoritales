@@ -203,7 +203,7 @@ index e3e690c..bafe65d 100644
      "web_publication": {
        "mode": "preview",
 diff --git a/pipeline/export_web.py b/pipeline/export_web.py
-index 38c3049..dc7ff05 100644
+index 38c3049..c23f064 100644
 --- a/pipeline/export_web.py
 +++ b/pipeline/export_web.py
 @@ -17,6 +17,12 @@ from PIL import Image
@@ -219,7 +219,33 @@ index 38c3049..dc7ff05 100644
  
  # Original Korean titles. Not recorded in book.json (only prose in storyboard-en.md),
  # so they are declared here and cross-checked against the book directory name.
-@@ -115,7 +121,7 @@ def public_store_links(distribution):
+@@ -48,6 +54,8 @@ PREVIEW_SPREADS = (1, 4, 8)
+ COVER_W = 800          # 2x the largest rendered width on the site
+ SPREAD_W = 900
+ OG_SIZE = (1200, 630)
++# 정사각 표지 그림을 가로로 자를 때 남길 세로 위치. 0은 위, 1은 아래다.
++OG_FOCUS = {"01-three-little-pigs": 0.8}
+ 
+ 
+ def slugify(text):
+@@ -65,13 +73,13 @@ def save_webp(src, dst, width):
+     return os.path.getsize(dst)
+ 
+ 
+-def save_og(src, dst):
+-    """1200x630 centre crop. JPEG, because some share-card crawlers still skip WebP."""
++def save_og(src, dst, focus=0.5):
++    """1200x630 crop. JPEG, because some share-card crawlers still skip WebP."""
+     im = Image.open(src).convert("RGB")
+     tw, th = OG_SIZE
+     scale = max(tw / im.width, th / im.height)
+     im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+-    left, top = (im.width - tw) // 2, (im.height - th) // 2
++    left, top = (im.width - tw) // 2, int((im.height - th) * focus)
+     im.crop((left, top, left + tw, top + th)).save(
+         dst, "JPEG", quality=86, optimize=True, progressive=True
+     )
+@@ -115,7 +123,7 @@ def public_store_links(distribution):
      return links
  
  
@@ -228,7 +254,7 @@ index 38c3049..dc7ff05 100644
      name = os.path.basename(bookdir.rstrip("/"))
      with open(os.path.join(bookdir, "book.json")) as source:
          book = json.load(source)
-@@ -130,7 +136,7 @@ def export_book(bookdir, outdir):
+@@ -130,7 +138,7 @@ def export_book(bookdir, outdir):
          mode = "preview"
      preview_numbers = (1,) if mode == "preview" else PREVIEW_SPREADS
  
@@ -237,7 +263,16 @@ index 38c3049..dc7ff05 100644
          sys.exit(f"{name}: no Korean title declared in KOREAN_TITLES")
  
      slug = slugify(meta["title"])
-@@ -178,18 +184,23 @@ def export_book(bookdir, outdir):
+@@ -142,7 +150,7 @@ def export_book(bookdir, outdir):
+         os.path.join(imgdir, "cover.webp"), COVER_W)
+     total += save_og(
+         os.path.join(bookdir, "cover", "cover-art-square.png"),
+-        os.path.join(imgdir, "og.jpg"))
++        os.path.join(imgdir, "og.jpg"), OG_FOCUS.get(name, 0.5))
+ 
+     previews = []
+     for n in preview_numbers:
+@@ -178,18 +186,23 @@ def export_book(bookdir, outdir):
  
      return {
          "slug": slug,
@@ -263,7 +298,7 @@ index 38c3049..dc7ff05 100644
          "statusPaperback": dist.get("editions", {}).get("paperback", {}).get("status", dist.get("status") if clean(dist.get("asin_paperback")) else None),
          "liveDate": clean(dist.get("kdp_live_date")),
          "asinEbook": clean(dist.get("asin_ebook")),
-@@ -205,6 +216,7 @@ def export_book(bookdir, outdir):
+@@ -205,6 +218,7 @@ def export_book(bookdir, outdir):
          "readAloudMinutes": reading_minutes,
          "storeLinks": public_store_links(dist),
          "priceEbookUsd": dist.get("list_price_usd"),
@@ -271,7 +306,7 @@ index 38c3049..dc7ff05 100644
          "descriptionHtml": kdp["description_html"] if mode == "full" else None,
          "backBlurb": pb.get("back_blurb") if mode == "full" else None,
          "keywords": kdp.get("keywords", []),
-@@ -227,37 +239,34 @@ def main():
+@@ -227,37 +241,34 @@ def main():
      args = ap.parse_args()
      os.makedirs(args.out, exist_ok=True)
  

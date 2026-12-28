@@ -28,7 +28,9 @@
 
 <Seo
 	title={bookTitle(tale)}
-	description={metaDescription(`Picture book for ages ${ages}, ${priceLabel(tale)}. ${note.pick}`)}
+	description={metaDescription(
+		`Picture book in English for ages ${ages}, ${priceLabel(tale)}. ${note.pick}`
+	)}
 	{path}
 	type="book"
 	image={ogImage(ogPath(tale), `Cover of ${tale.title}`)}
@@ -62,7 +64,7 @@
 				<ul>
 					<li>Ages {ages}</li>
 					<li>{tale.readAloudMinutes} min read-aloud</li>
-					<li>{tale.interiorPages} pages</li>
+					<li>{tale.interiorPages} pages, in English</li>
 				</ul>
 			</div>
 			<div class="purchase"><BuyBox {tale} /></div>

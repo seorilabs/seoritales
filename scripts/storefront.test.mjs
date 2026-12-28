@@ -1,7 +1,8 @@
 /** 어느 페이지로 들어와도 확인된 서점과 가격으로 이어지는지 검사한다. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { storeOrder } from '../src/lib/ui/preferred-store.ts';
 
 const { books } = JSON.parse(readFileSync('src/lib/tales/tales.json', 'utf8'));
 const korean = books.filter((b) => b.collection === 'korean');
@@ -58,6 +59,54 @@ test('책과 이야기 페이지의 구매 칸은 확인된 서점을 한 번씩
 			for (const { url } of book.storeLinks) assert.ok(hrefs.includes(url), `${path}: ${url}`);
 		}
 	}
+});
+
+test('쓰는 기기에서 살 수 있는 서점을 앞에 둔다', () => {
+	const order = (userAgent, maxTouchPoints = 0) => storeOrder({ userAgent, maxTouchPoints });
+	const elsewhere = ['amazon', 'google_play_books', 'apple_books'];
+	assert.equal(
+		order('Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X)', 5)[0],
+		'apple_books'
+	);
+	assert.equal(order('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5)[0], 'apple_books');
+	assert.equal(order('Mozilla/5.0 (Linux; Android 16; Pixel 9)', 5)[0], 'google_play_books');
+	assert.equal(order('Mozilla/5.0 (Linux; Android 16; Pixel 9)', 5).at(-1), 'apple_books');
+	for (const userAgent of [
+		'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+		'Mozilla/5.0 (X11; CrOS x86_64 14541.0.0)',
+		'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'
+	])
+		assert.deepEqual(order(userAgent), elsewhere, userAgent);
+	assert.equal(order('Mozilla/5.0 (Linux; Android 11; KFTRWI) Silk/120', 5)[0], 'amazon');
+
+	// 기기를 모르는 정적 HTML도 Apple 기기 전용 서점을 앞에 두지 않는다.
+	const rank = (href) =>
+		['www.amazon.com', 'play.google.com', 'books.apple.com'].indexOf(new URL(href).hostname);
+	for (const book of books.filter(published)) {
+		const ebooks = section(page(`/books/${book.slug}/`), /<div class="stores ebook/, '</div>');
+		const ranks = storeLinks(ebooks).map(rank);
+		assert.deepEqual(
+			ranks,
+			ranks.toSorted((x, y) => x - y),
+			book.title
+		);
+	}
+});
+
+test('책의 언어와 없는 판형, 판매 중인 권수를 알린다', () => {
+	for (const book of books.filter(published)) {
+		const html = main(page(`/books/${book.slug}/`));
+		assert.match(html, /in English/, book.title);
+		assert.equal(/eBook only for now/.test(html), !isPaperback(book), book.title);
+	}
+	const count = (list) => list.filter(published).length;
+	assert.match(page('/'), new RegExp(`content="${count(books)} folktale picture books`));
+	assert.match(page('/korean/'), new RegExp(`: ${count(korean)} Picture Books`));
+});
+
+test('없는 주소도 사이트 화면으로 받는다', () => {
+	assert.ok(existsSync('build/404.html'));
+	assert.doesNotMatch(readFileSync('build/404.html', 'utf8'), /(?:src|href)="\.\.?\//);
 });
 
 test('가격은 확인한 판형에만 표시한다', () => {
@@ -155,4 +204,13 @@ test('검색 제목은 65자를 넘지 않고 미리보기라는 말로 자리�
 		assert.ok(title.length <= 65, `${path}: ${title.length}자 ${title}`);
 		assert.doesNotMatch(title, /Opening Preview/, path);
 	}
+});
+
+test('HTML과 스크립트가 같은 빌드에서 나왔다', () => {
+	// 식별자가 다르면 화면은 보여도 서점 순서, 거르기, 메뉴가 모두 멈춘다.
+	const id = /__sveltekit_\w+/g;
+	const scripts = readdirSync('build/_app/immutable', { recursive: true })
+		.filter((file) => file.endsWith('.js'))
+		.flatMap((file) => readFileSync(`build/_app/immutable/${file}`, 'utf8').match(id) ?? []);
+	assert.deepEqual([...new Set(page('/').match(id))], [...new Set(scripts)]);
 });

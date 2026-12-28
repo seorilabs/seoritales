@@ -11,7 +11,7 @@
 </script>
 
 <Seo
-	title="Korean Folktales for Kids: {books.length} Picture Books | Seori Tales"
+	title="Korean Folktales for Kids: {books.filter(isPublished).length} Picture Books | Seori Tales"
 	description="Tigers, goblins, magic fans and a snail with a secret. {books.length} Korean folktales retold in read-aloud English for ages 4–8, with the opening of each story to read first."
 	{path}
 	jsonLd={[

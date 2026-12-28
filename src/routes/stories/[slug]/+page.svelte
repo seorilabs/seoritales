@@ -22,13 +22,16 @@
 	const collection = $derived(collections[tale.collection]);
 	const published = $derived(isPublished(tale));
 	const opening = $derived(tale.story[0]);
+	/** 책 제목을 되풀이하지 않고 다른 이름만 남긴다. */
+	const alias = $derived(note.searchName?.replace(`${tale.title}: `, ''));
+	const withArticle = (origin: string) => `${/^[AEIOU]/.test(origin) ? 'an' : 'a'} ${origin}`;
 	const ages = $derived(tale.ageRange.replace('-', '–'));
 </script>
 
 <Seo
 	title={storyTitle(note.searchName, tale)}
 	description={metaDescription(
-		`${published ? '' : 'Picture book coming soon. '}${tale.title}${tale.koreanTitle ? ` (${tale.koreanTitle})` : ''}, ${tale.collection === 'korean' ? 'a Korean' : 'an English'} folktale for ages ${ages}. ${note.next} Read the opening.`
+		`${published ? '' : 'Picture book coming soon. '}${tale.title}${tale.koreanTitle ? ` (${tale.koreanTitle})` : ''}, ${withArticle(tale.origin)} for ages ${ages}. ${note.next} Read the opening.`
 	)}
 	{path}
 	type="article"
@@ -52,7 +55,7 @@
 				</nav>
 				<h1>{tale.title}</h1>
 				<p class="meta">
-					{tale.koreanTitle ? `${tale.koreanTitle}, a Korean folktale` : tale.subtitle}
+					{tale.koreanTitle ? `${tale.koreanTitle}, ${withArticle(tale.origin)}` : tale.subtitle}
 				</p>
 			</header>
 			<img
@@ -83,9 +86,9 @@
 			<h2>About this story</h2>
 			<p>{note.pick}</p>
 			<dl class="facts">
-				{#if note.searchName}
+				{#if alias}
 					<dt>Also known as</dt>
-					<dd>{note.searchName}</dd>
+					<dd>{alias}</dd>
 				{/if}
 				<dt>Good for talking about</dt>
 				<dd>{note.theme}</dd>

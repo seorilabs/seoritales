@@ -38,6 +38,12 @@
 		flex: 1 1 8rem;
 		min-width: 0;
 	}
+	/* 넓은 칸에서는 옆의 표지와 비슷한 크기로 키운다. */
+	@media (min-width: 34rem) {
+		.feature > a {
+			flex-grow: 1.4;
+		}
+	}
 	img {
 		width: 100%;
 		border-radius: 0.625rem;

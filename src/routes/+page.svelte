@@ -1,9 +1,18 @@
 <script lang="ts">
 	import Seo from '$lib/seo/Seo.svelte';
 	import { organizationSchema, taleListSchema, webSiteSchema } from '$lib/seo/jsonld';
-	import { collections, hasMood, isPublished, talesIn, tales, taleBySlug } from '$lib/tales/data';
+	import {
+		collections,
+		hasMood,
+		isPublished,
+		liveTales,
+		talesIn,
+		tales,
+		taleBySlug
+	} from '$lib/tales/data';
 	import type { Mood } from '$lib/tales/teaching';
 	import type { Tale } from '$lib/tales/types';
+	import type { Snapshot } from './$types';
 	import BookCard from '$lib/ui/BookCard.svelte';
 	import FeatureBook from '$lib/ui/FeatureBook.svelte';
 
@@ -31,6 +40,11 @@
 		{ label: 'Under 3 minutes', test: (tale) => tale.readAloudMinutes < 3 }
 	];
 	let chosen = $state.raw(filters[0]);
+	/** 책을 보고 돌아와도 고른 종류를 유지한다. */
+	export const snapshot: Snapshot<string> = {
+		capture: () => chosen.label,
+		restore: (label) => (chosen = filters.find((filter) => filter.label === label) ?? filters[0])
+	};
 	const shown = $derived(shelf.filter(chosen.test));
 	const showFeature = $derived(chosen.test(feature));
 	const count = $derived(shown.length + Number(showFeature));
@@ -38,7 +52,7 @@
 
 <Seo
 	title="Korean & World Folktales for Kids: Picture Books | Seori Tales"
-	description={`${tales.length} folktale picture books for ages 4–8, from Korea and around the world. Read the opening of each story, then get the eBook from $3.99.`}
+	description={`${liveTales.length} folktale picture books for ages 4–8, from Korea and around the world. Read the opening of each story, then get the eBook from $3.99.`}
 	path="/"
 	jsonLd={[organizationSchema(), webSiteSchema(), taleListSchema(tales)]}
 />
@@ -77,8 +91,9 @@
 		<section>
 			<h2>Folktales from Korea</h2>
 			<p>
-				Brave sisters, clever rabbits and very silly tigers. Grandparents carried these stories, not
-				books, so they move fast and repeat their best lines. A listener can join in.
+				Brave sisters, clever rabbits and very silly tigers. These stories were passed down by
+				grandparents, not by books. They move fast and repeat their best lines, so a listener can
+				join in.
 			</p>
 			<a href={collections.korean.path}>See all {talesIn('korean').length} Korean folktales</a>
 		</section>
@@ -110,6 +125,12 @@
 		scrollbar-width: none;
 		margin-inline: calc(-1 * var(--gutter));
 		padding: 0.375rem var(--gutter);
+	}
+	/* 스크립트가 없으면 고를 수 없으므로 감춘다. */
+	@media (scripting: none) {
+		.filters {
+			display: none;
+		}
 	}
 	.filters::-webkit-scrollbar {
 		display: none;

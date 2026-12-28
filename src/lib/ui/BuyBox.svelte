@@ -1,23 +1,21 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { editions, usd, type StoreId } from '$lib/tales/data';
+	import { editions, usd } from '$lib/tales/data';
 	import type { Tale } from '$lib/tales/types';
-	import { preferredStore } from './preferred-store';
+	import { defaultOrder, storeOrder } from './preferred-store';
 
 	let { tale }: { tale: Tale } = $props();
 
-	/** 정적 HTML은 Amazon을 먼저 둔다. 화면이 뜨면 쓰는 기기의 서점을 앞으로 옮긴다. */
-	let preferred = $state<StoreId>('amazon');
+	/** 정적 HTML은 기본 순서로 둔다. 화면이 뜨면 쓰는 기기의 서점을 앞으로 옮긴다. */
+	let order = $state.raw(defaultOrder);
 	onMount(() => {
-		preferred = preferredStore(navigator);
+		order = storeOrder(navigator);
 	});
 
 	const available = $derived(
 		editions(tale).map((edition) => ({
 			...edition,
-			stores: [...edition.stores].sort(
-				(a, b) => Number(b.id === preferred) - Number(a.id === preferred)
-			)
+			stores: [...edition.stores].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
 		}))
 	);
 </script>
@@ -54,7 +52,10 @@
 			{/each}
 		</div>
 	{/each}
-	<p class="note">US list price. Your store may show a different price.</p>
+	<p class="note">
+		{#if available.length === 1 && available[0].format === 'ebook'}eBook only for now.{/if}
+		US list price. Your store may show a different price.
+	</p>
 </fieldset>
 
 <style>
