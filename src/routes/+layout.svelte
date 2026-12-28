@@ -7,5 +7,5 @@
 </script>
 
 <SiteHeader />
-<main class="wrap">{@render children()}</main>
+<main>{@render children()}</main>
 <SiteFooter />

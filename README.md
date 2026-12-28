@@ -1,21 +1,22 @@
 # seoritales.com
 
-Seori Tales 그림책 시리즈의 영어 이야기와 도서 안내 사이트다. SvelteKit과
+Seori Tales의 한국 편과 세계 편 그림책을 소개하고 서점으로 연결하는 영어 사이트다. SvelteKit과
 `adapter-static`으로 빌드하고 GitHub Pages로 공개한다.
 
 ## 콘텐츠와 출간 상태
 
-18권 모두 첫 장면과 그림 1장만 공개하고, 결말 해설과 권별 질문은 제공하지 않는다. 홈은 구매 안내를 먼저 보여주고 미리보기의 구매 버튼은 서점을 고르는 책 페이지로 연결한다. KDP Live와 지역별 실제 구매 가능 상태는 별도로 확인한다. 사이트는 검증되지 않은 가격·재고 Offer를 생성하지 않는다.
+한국 편 18권과 세계 편 1권 모두 첫 장면과 그림 1장만 공개한다. 결말 해설과 권별 질문은 제공하지 않는다. 목록과 이야기 페이지마다 가격과 구매 경로를 두고, 가격은 서점 공개 화면에서 읽은 미국 정가만 적는다. 구조화 데이터의 가격과 재고 Offer는 만들지 않는다.
 
-| 경로                         | 역할                              |
-| ---------------------------- | --------------------------------- |
-| `/`                          | 전체 이야기 목록                  |
-| `/stories/<slug>/`           | 첫 장면과 그림 1장 미리보기       |
-| `/books/<slug>/`             | 출간 판본과 확인된 서점 상품 링크 |
-| `/for-parents-and-teachers/` | 주제와 읽기 시간별 도서 선택 안내 |
-| `/about/`                    | 제작 방식과 연락처                |
+| 경로                         | 역할                                    |
+| ---------------------------- | --------------------------------------- |
+| `/`                          | 전체 책 목록, 취향별 거르기             |
+| `/korean/`, `/world/`        | 시리즈별 책 목록                        |
+| `/books/<slug>/`             | 판형별 가격과 확인된 서점 링크, 첫 장면 |
+| `/stories/<slug>/`           | 첫 장면과 그림 1장, 구매 칸             |
+| `/for-parents-and-teachers/` | 주제와 읽기 시간별 도서 선택 안내       |
+| `/about/`                    | 제작 방식과 연락처                      |
 
-책 페이지는 판형별 Live 상태와 ASIN이 있거나, 공개 확인된 Apple·Google 상품 링크가 있을 때 만든다. 2026-12-28까지의 공개 조회 기준으로 Apple Books 미국 스토어와 Amazon 전자책은 1–10권과 12–18권, Google Play Books도 1–10권과 12–18권, Amazon 종이책은 1–10권과 12, 15, 16권을 연결한다. 11권은 서점에 제출하지 않아 책 페이지 없이 출간 예정으로 표시한다. 13, 14, 17, 18권 종이책은 공개를 확인한 뒤 연결한다. 네이티브 앱 구매 버튼 확인과 실제 결제는 링크 연결 근거와 별개다.
+책 페이지는 판형별 Live 상태와 ASIN이 있거나, 공개 확인된 Apple·Google 상품 링크가 있을 때 만든다. 2026-12-28까지의 공개 조회 기준으로 Apple Books 미국 스토어와 Google Play Books는 1–10권과 12–18권, Amazon 전자책은 1–5권, 7–10권, 12–18권, Amazon 종이책은 1–10권과 12, 15, 16권을 연결한다. 6권 Kindle은 KDP 기록이 Live지만 Amazon 상품 페이지가 없어 연결하지 않는다. 11권은 서점에 제출하지 않아 책 페이지 없이 출간 예정으로 표시한다. 세계 편은 Amazon 전자책과 Google Play Books만 연결한다. 13, 14, 17, 18권과 세계 편의 종이책, 세계 편의 Apple Books는 공개를 확인한 뒤 연결한다. 네이티브 앱 구매 버튼 확인과 실제 결제는 링크 연결 근거와 별개다.
 
 ## 원본 가져오기
 
@@ -29,7 +30,7 @@ cp -R /tmp/seoritales-web/images/. static/images/
 ```
 
 이야기가 추가되면 원본 exporter에 원전 제목을 등록하고 사이트의 `teaching.ts`에
-주제, 결말을 숨기는 짧은 소개와 관련 이야기를 추가한다. 원본 exporter 변경분은 승인 설계의
+주제, 결말을 숨기는 짧은 소개, 다음 장면을 여는 한 문장, 거르기 분류와 관련 이야기를 추가한다. 원본 exporter 변경분은 승인 설계의
 `source-export.patch`에 기록했다. 2026-11-10 원본 매핑과 판본 상태 갱신은 `docs/design/2026-11-10-catalog-update/source-export.patch`에 기록했다. 원본 또는 격리 복사본에 `git apply --unidiff-zero`로 패치를 적용한 뒤 내보낸다. 생성 데이터에는 판형별 상태를 담는다.
 
 - `statusEbook`, `asinEbook`: 전자책 출간 상태와 상품 식별자.
@@ -54,6 +55,8 @@ Apple Books 2–10권의 확인 기록과 원본 유통 객체 변경은 `docs/d
 17권과 18권은 [추가 설계](docs/design/2026-12-23-catalog-eighteen/design.md)의 순서대로 기존 네 패치에 `preserve-listings.patch`와 `source-export.patch`를 더해 생성한다. 기존 16권 데이터와 이미지를 보존하고 새 두 권의 이미지만 추가한다.
 
 13–18권의 Apple Books와 Amazon 링크는 위 결과에 [서점 링크 추가 설계](docs/design/2026-12-28-store-links/design.md)의 `source-storefront.patch`를 더해 생성한다.
+
+시리즈 구분, 종이책 가격과 세계 편은 위 결과에 [구매 전환 개편 설계](docs/design/2026-12-28-purchase-first-redesign/design.md)의 `source-export.patch`를 더해 생성한다.
 
 ## 검색 정보와 검증
 
@@ -83,6 +86,6 @@ npm run lint
 코드 변경은 Ready PR과 로컬 코드 리뷰, 필수 검사를 거친다. 공개 후에는 변경 주소와
 본문, 서점 링크, 사이트맵을 다시 읽어 확인한다.
 
-승인 설계와 L1 개발 환경 테스트 계획은 `docs/design/2026-10-28-books-seo/`에 있다.
-검색 유입과 순위의 변화는 별도 지표다. 이번 작업에서는 Search Console 지표를
-확인하지 않았으며 신규 분석 도구를 추가하지 않는다.
+승인 설계와 테스트 계획은 작업별로 `docs/design/`에 있고, 현재 화면의 기준은
+[구매 전환 개편 설계](docs/design/2026-12-28-purchase-first-redesign/design.md)다. 방문자 분석 도구는
+넣지 않는다. 검색 유입은 Search Console에서, Amazon 구매는 Amazon Attribution에서 본다.

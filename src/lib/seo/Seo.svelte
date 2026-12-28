@@ -30,7 +30,7 @@
 <svelte:head>
 	<title>{title}</title>
 	<meta name="description" content={description} />
-	<meta name="theme-color" content="#f6efe0" />
+	<meta name="theme-color" content="#ffc93d" />
 	<link rel="canonical" href={canonical} />
 	<meta property="og:type" content={type} />
 	<meta property="og:site_name" content={site.name} />

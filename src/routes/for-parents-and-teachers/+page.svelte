@@ -1,149 +1,145 @@
 <script lang="ts">
 	import Seo from '$lib/seo/Seo.svelte';
 	import { breadcrumbSchema } from '$lib/seo/jsonld';
-	import {
-		bookPath,
-		freeTales,
-		isPublished,
-		readAloudMinutes,
-		storyPath,
-		tales
-	} from '$lib/tales/data';
+	import { coverPath, isPublished, mainPath, priceLabel, tales } from '$lib/tales/data';
 	import { teachingNotes } from '$lib/tales/teaching';
 
 	const path = '/for-parents-and-teachers/';
 </script>
 
 <Seo
-	title="Korean folktales for kids — a guide for parents and teachers | Seori Tales"
-	description={`${tales.length} Korean folktales for ages 4–8, sorted by theme and read-aloud length, with opening previews and links to the illustrated editions${freeTales.length ? ` and ${freeTales.length} complete stories` : ''}.`}
+	title="Folktales for Kids: Guide for Parents & Teachers | Seori Tales"
+	description="{tales.length} Korean and world folktale picture books for ages 4–8, listed by theme and read-aloud time, with notes on reading them aloud at home or in class."
 	{path}
 	jsonLd={[
 		breadcrumbSchema([
-			{ name: 'Korean folktales', path: '/' },
+			{ name: 'Seori Tales', path: '/' },
 			{ name: 'For parents and teachers', path }
 		])
 	]}
 />
 
-<nav class="crumbs"><a href="/">Korean folktales</a> &rsaquo; For parents and teachers</nav>
-
-<h1>Korean folktales for kids: a guide for parents and teachers</h1>
-<p class="lede">
-	{tales.length} picture books for ages 4–8. Compare themes and reading times, then choose a book to read
-	together.
-</p>
-
-<div class="prose">
-	<p>
-		Korean folktales work well read aloud because that is how they were built. They were told, not
-		written, so they move fast, repeat their best lines, and end on a turn a small child can feel
-		coming. Most take under ten minutes.
-	</p>
-	<p>
-		Opening previews show the first scene of each story, with no sign-up.
-		{#if freeTales.length}
-			There are also {freeTales.length} complete stories to read free.
-		{/if}
-		Published illustrated editions are linked from their story pages.
-	</p>
-
-	<h2>Choosing a story</h2>
+<div class="band head">
+	<div class="wrap">
+		<h1>Korean and world folktales for kids: a guide for parents and teachers</h1>
+		<p>{tales.length} picture books for ages 4–8. Compare themes and reading times, then choose.</p>
+	</div>
 </div>
 
-<div class="scroll">
-	<table>
-		<thead>
-			<tr>
-				<th scope="col">Story</th>
-				<th scope="col">What it is about</th>
-				<th scope="col">Read-aloud</th>
-			</tr>
-		</thead>
-		<tbody>
-			{#each tales as tale (tale.slug)}
-				<tr>
-					<th scope="row">
-						<a href={isPublished(tale) ? bookPath(tale) : storyPath(tale)}>{tale.title}</a>
-						<span class="ko">{tale.koreanTitle}</span>
-					</th>
-					<td>{teachingNotes[tale.slug].theme}</td>
-					<td class="num">{readAloudMinutes(tale)} min</td>
-				</tr>
-			{/each}
-		</tbody>
-	</table>
-</div>
+<div class="wrap">
+	<ul class="section list">
+		{#each tales as tale (tale.slug)}
+			<li>
+				<a class="thumb" href={mainPath(tale)} aria-hidden="true" tabindex="-1">
+					<img src={coverPath(tale)} alt="" width="800" height="1280" loading="lazy" />
+				</a>
+				<div>
+					<h2><a href={mainPath(tale)}>{tale.title}</a></h2>
+					<p class="meta">
+						{tale.koreanTitle ?? tale.origin}, {tale.readAloudMinutes} minutes aloud
+					</p>
+					<p>{teachingNotes[tale.slug].theme}</p>
+				</div>
+				{#if isPublished(tale)}
+					<a class="btn" href={mainPath(tale)}
+						>Buy, {priceLabel(tale)}<span class="sr">: {tale.title}</span></a
+					>
+				{:else}
+					<p class="soon">Coming soon</p>
+				{/if}
+			</li>
+		{/each}
+	</ul>
 
-<div class="prose">
-	<h2>Reading them aloud</h2>
-	<p>
-		Give the tiger a voice. These stories were performed, and they reward a bit of ham — a low
-		growl, a pause before the rope comes down from the sky. Children who will not sit for a quiet
-		book will sit for a loud one.
-	</p>
-	<p>
-		Do not skip the frightening parts. Folktales put danger in on purpose and then resolve it, which
-		is the whole point; a tiger that is never scary is not worth escaping. The endings here are
-		safe.
-	</p>
-	<p>
-		Say the Korean words out loud. The paperbacks introduce words from the stories — <i>tteok</i>,
-		<i>hanbok</i>,
-		<i>gotgam</i> — with a short gloss. Getting them slightly wrong together is fine and is usually the
-		part children remember.
-	</p>
-</div>
+	<div class="section prose">
+		<h2>Reading them aloud</h2>
+		<p>
+			Folktales work well read aloud because that is how they were built. They were told, not
+			written, so they move fast, repeat their best lines, and end on a turn a small child can feel
+			coming. Most take under ten minutes.
+		</p>
+		<p>
+			Give the tiger a voice. These stories were performed, and they reward a bit of ham: a low
+			growl, a pause before the wolf takes his breath. Children who will not sit for a quiet book
+			will sit for a loud one.
+		</p>
+		<p>
+			Do not skip the frightening parts. Folktales put danger in on purpose and then resolve it, and
+			a tiger that is never scary is not worth escaping. The endings here are safe.
+		</p>
+		<p>
+			Say the Korean words out loud. The paperbacks introduce words from the stories, such as
+			<i>tteok</i>, <i>hanbok</i> and <i>gotgam</i>, with a short gloss. Getting them slightly wrong
+			together is usually the part children remember.
+		</p>
 
-<div class="prose">
-	<h2>A note on where these come from</h2>
-	<p>
-		Every tale here is a traditional Korean folktale in the public domain, told for centuries before
-		anyone wrote it down. There is no single authoritative version of any of them — the one your
-		Korean neighbour grew up with may differ from ours in its details. We keep the beats that Korean
-		tellers keep and say so on each story page.
-	</p>
+		<h2>Where these stories come from</h2>
+		<p>
+			Every tale here is traditional and in the public domain, told for centuries before anyone
+			wrote it down. There is no single authoritative version, and the one your neighbor grew up
+			with may differ from ours in its details. Each story page says which tale it retells.
+		</p>
+	</div>
 </div>
 
 <style>
-	.crumbs {
-		font-size: 0.9rem;
-		color: var(--muted);
-		margin: 1.5rem 0 1rem;
+	.head {
+		padding-block: 0.75rem 2.25rem;
 	}
-	.scroll {
-		overflow-x: auto;
-		margin: 1.5rem 0 2rem;
+	.head h1 {
+		max-width: 22em;
+		font-size: clamp(1.8rem, 1.3rem + 2vw, 2.9rem);
 	}
-	table {
-		border-collapse: collapse;
-		width: 100%;
-		min-width: 34rem;
-		font-size: 0.98rem;
+	.head p {
+		font-size: 1.15rem;
+		margin-top: 0.6rem;
 	}
-	th,
-	td {
-		text-align: left;
-		vertical-align: top;
-		padding: 0.6rem 0.75rem;
+	.list {
+		list-style: none;
+		padding: 0;
+		margin-bottom: 0;
+	}
+	.list li {
+		display: grid;
+		grid-template-columns: min(4.5rem, 22%) minmax(0, 1fr);
+		gap: 0.75rem 1.125rem;
+		align-items: center;
+		padding-block: 1rem;
 		border-bottom: 1px solid var(--line);
 	}
-	thead th {
-		color: var(--muted);
-		font-size: 0.85rem;
-		text-transform: uppercase;
-		letter-spacing: 0.04em;
+	.list li:first-child {
+		padding-top: 0;
 	}
-	tbody th {
+	.thumb img {
+		border-radius: 0.375rem;
+	}
+	.list h2 {
+		font: 700 1.2rem/1.25 var(--body);
+	}
+	.list h2 a {
+		text-decoration: none;
+	}
+	.list h2 a:hover {
+		text-decoration: underline;
+	}
+	.list .btn,
+	.soon {
+		grid-column: 2;
+		justify-self: start;
+	}
+	.soon {
+		color: var(--muted);
 		font-weight: 700;
 	}
-	.ko {
-		display: block;
-		font-weight: 400;
-		font-size: 0.85rem;
-		color: var(--muted);
-	}
-	.num {
-		white-space: nowrap;
+	@media (min-width: 48rem) {
+		.list li {
+			grid-template-columns: 4.5rem minmax(0, 1fr) 12rem;
+		}
+		.list .btn,
+		.soon {
+			grid-column: 3;
+			justify-self: stretch;
+			text-align: center;
+		}
 	}
 </style>

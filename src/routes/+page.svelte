@@ -1,184 +1,157 @@
 <script lang="ts">
 	import Seo from '$lib/seo/Seo.svelte';
-	import {
-		organizationSchema,
-		seriesListSchema,
-		storyListSchema,
-		webSiteSchema
-	} from '$lib/seo/jsonld';
-	import {
-		bookPath,
-		coverPath,
-		freeTales,
-		isPublished,
-		isPreview,
-		liveTales,
-		readAloudMinutes,
-		storyPath,
-		tales
-	} from '$lib/tales/data';
-	import { teachingNotes } from '$lib/tales/teaching';
+	import { organizationSchema, taleListSchema, webSiteSchema } from '$lib/seo/jsonld';
+	import { collections, hasMood, isPublished, talesIn, tales, taleBySlug } from '$lib/tales/data';
+	import type { Mood } from '$lib/tales/teaching';
+	import type { Tale } from '$lib/tales/types';
+	import BookCard from '$lib/ui/BookCard.svelte';
+	import FeatureBook from '$lib/ui/FeatureBook.svelte';
+
+	/** 2026년 9~12월 Google 검색 노출이 많은 세 권과 유머가 뚜렷한 한 권을 첫 줄에 둔다. */
+	const first = [
+		'the-sun-and-the-moon',
+		'the-fairy-and-the-woodcutter',
+		'the-rabbit-and-the-dragon-king',
+		'the-tiger-and-the-dried-persimmon'
+	];
+	const feature = taleBySlug.get('the-three-little-pigs')!;
+	const rank = (tale: Tale) => (!isPublished(tale) ? 2 : first.includes(tale.slug) ? 0 : 1);
+	const shelf = tales
+		.filter((tale) => tale !== feature)
+		.sort((a, b) => rank(a) - rank(b) || first.indexOf(a.slug) - first.indexOf(b.slug));
+
+	type Filter = { label: string; test: (tale: Tale) => boolean };
+	const mood = (id: Mood) => (tale: Tale) => hasMood(tale, id);
+	const filters: Filter[] = [
+		{ label: 'All books', test: () => true },
+		{ label: 'Funny', test: mood('funny') },
+		{ label: 'Tigers', test: mood('tigers') },
+		{ label: 'Magic', test: mood('magic') },
+		{ label: 'Kindness', test: mood('kindness') },
+		{ label: 'Under 3 minutes', test: (tale) => tale.readAloudMinutes < 3 }
+	];
+	let chosen = $state.raw(filters[0]);
+	const shown = $derived(shelf.filter(chosen.test));
+	const showFeature = $derived(chosen.test(feature));
+	const count = $derived(shown.length + Number(showFeature));
 </script>
 
 <Seo
-	title="Korean Folktales for Children — Stories and Previews | Seori Tales"
-	description={`${tales.length} Korean folktales in read-aloud English for ages 4–8. Explore opening previews${freeTales.length ? ` and ${freeTales.length} complete stories` : ''}, and find the complete illustrated editions.`}
+	title="Korean & World Folktales for Kids: Picture Books | Seori Tales"
+	description={`${tales.length} folktale picture books for ages 4–8, from Korea and around the world. Read the opening of each story, then get the eBook from $3.99.`}
 	path="/"
-	jsonLd={[
-		organizationSchema(),
-		webSiteSchema(),
-		seriesListSchema(liveTales),
-		storyListSchema(tales)
-	]}
+	jsonLd={[organizationSchema(), webSiteSchema(), taleListSchema(tales)]}
 />
 
-<h1>Korean folktales for children</h1>
-<p class="lede">
-	Tales of brave sisters, clever rabbits and very silly tigers — told in Korea for hundreds of
-	years, retold here in read-aloud English for ages 4–8.
-</p>
-
-<div class="prose">
-	<p>
-		Explore opening previews of {tales.length} tales below. Each preview shows the first scene and one
-		illustration. Choose a book to find the complete illustrated story in your preferred store.
-		{#if freeTales.length}
-			There are also {freeTales.length} complete stories, with cultural notes and Korean words.
-		{/if}
-	</p>
-	<p>
-		A child in Ohio can name three European fairy tales before breakfast and has probably never met
-		a tiger who is frightened of a dried persimmon. These stories are as old and as strange as any
-		in the world, and outside Korea almost nobody knows them. That is the gap this site exists to
-		close.
-	</p>
-	<p>
-		If you are choosing for a classroom or a specific age, the
-		<a href="/for-parents-and-teachers/">parents and teachers guide</a> sorts the stories by theme and
-		length.
-	</p>
+<div class="band hero">
+	<div class="wrap">
+		<h1>Pick a folktale to read tonight</h1>
+		<p>Korean folktales and stories from around the world, in picture books for ages 4–8.</p>
+		<div class="filters" role="group" aria-label="Show books by kind">
+			{#each filters as filter (filter.label)}
+				<button type="button" aria-pressed={chosen === filter} onclick={() => (chosen = filter)}>
+					{filter.label}
+				</button>
+			{/each}
+		</div>
+		<p class="sr" role="status">{count} books shown</p>
+	</div>
 </div>
 
-<h2>All {tales.length} picture books</h2>
-
-<ol class="list">
-	{#each tales as tale (tale.slug)}
-		<li>
-			<a
-				class="thumb"
-				href={isPublished(tale) ? bookPath(tale) : storyPath(tale)}
-				aria-hidden="true"
-				tabindex="-1"
-			>
-				<img
-					src={coverPath(tale)}
-					alt=""
-					width="800"
-					height="1280"
-					loading={tale.number > 2 ? 'lazy' : 'eager'}
+<div class="wrap">
+	<ul class="shelf books">
+		{#if showFeature}
+			<li class="wide">
+				<FeatureBook
+					tale={feature}
+					intro="The first of our world folktales. Huff, puff, and one red pinwheel."
 				/>
-			</a>
-			<div>
-				<h3><a href={isPublished(tale) ? bookPath(tale) : storyPath(tale)}>{tale.title}</a></h3>
-				<p class="sub">
-					{tale.koreanTitle} · ages {tale.ageRange} · about {readAloudMinutes(tale)} minutes to read aloud
-				</p>
-				<p>{teachingNotes[tale.slug].pick}</p>
-				<p class="links">
-					{#if isPublished(tale)}
-						<a href={bookPath(tale)}>Get the picture book</a> ·
-					{:else}
-						<span class="soon">picture book coming soon</span> ·
-					{/if}
-					<a href={storyPath(tale)}>{isPreview(tale) ? 'Read the opening' : 'Read it free'}</a>
-				</p>
-			</div>
-		</li>
-	{/each}
-</ol>
+			</li>
+		{/if}
+		{#each shown as tale, index (tale.slug)}
+			<BookCard {tale} eager={index < 4} />
+		{/each}
+	</ul>
 
-<div class="prose">
-	<h2>What makes a Korean folktale different</h2>
-	<p>
-		They were carried by grandparents, not by books. That shows: they move fast, they repeat their
-		best lines so a listener can join in, and they end on a turn a small child can feel coming. Most
-		take under ten minutes to read aloud, which is not an accident — it is roughly how long a child
-		will sit still after dinner.
-	</p>
-	<p>
-		They are also less tidy than the fairy tales most English-speaking children grow up with. Nobody
-		is purely wicked, rewards are odd and specific — a gourd full of treasure, a rope let down from
-		the sky — and several of them end without anyone getting married. The tiger is usually the
-		villain, and he is usually a bit of an idiot.
-	</p>
-	<p>
-		Several will feel familiar anyway. <a href={storyPath(tales[4])}>Kongjwi and the Flower Shoe</a>
-		is Cinderella with a black ox and a helpful toad.
-		<a href={storyPath(tales[5])}>The Golden Axe</a> tests an honest man the way Aesop does. That overlap
-		is the best part to talk about: two countries, the same worry, a different animal.
-	</p>
-
-	<h2>How these retellings are made</h2>
-	<p>
-		Every tale here is public domain, told for centuries before anyone wrote it down. There is no
-		single correct version of any of them — the one your Korean neighbour grew up with may differ
-		from ours in its details. We keep the beats Korean tellers keep, cut what a four-year-old cannot
-		hold, and never flatten a story into a lesson.
-	</p>
-	<p>
-		Nothing is sanitised into mush, and nothing is made scarier than a bedtime allows. Folktales put
-		danger in on purpose and then resolve it; a tiger that is never frightening is not worth
-		escaping. More on how the books are put together is on the <a href="/about/">about page</a>.
-	</p>
+	<div class="section pair">
+		<section>
+			<h2>Folktales from Korea</h2>
+			<p>
+				Brave sisters, clever rabbits and very silly tigers. Grandparents carried these stories, not
+				books, so they move fast and repeat their best lines. A listener can join in.
+			</p>
+			<a href={collections.korean.path}>See all {talesIn('korean').length} Korean folktales</a>
+		</section>
+		<section>
+			<h2>Choosing for a class or a bedtime?</h2>
+			<p>
+				The guide lists every book by theme and reading time, with notes on reading them aloud and
+				what to do about the scary parts.
+			</p>
+			<a href="/for-parents-and-teachers/">Open the parents and teachers guide</a>
+		</section>
+	</div>
 </div>
 
 <style>
-	.list {
-		list-style: none;
-		padding: 0;
-		margin: 1.5rem 0 0;
+	.hero {
+		padding-block: 0.75rem 3.5rem;
 	}
-	.list li {
-		display: grid;
-		grid-template-columns: 9rem minmax(0, 1fr);
-		gap: 1.5rem;
-		padding: 1.75rem 0;
-		border-top: 1px solid var(--line);
-		align-items: start;
+	.hero p {
+		font-size: 1.15rem;
+		margin-top: 0.6rem;
 	}
-	.thumb img {
-		border-radius: 0.4rem;
-		box-shadow: 0 4px 16px rgb(0 0 0 / 0.18);
-		width: 100%;
+	.filters {
+		display: flex;
+		gap: 0.5rem;
+		margin-top: 1.125rem;
+		/* 좁은 화면에서는 한 줄로 밀어서 고른다. 초점 테두리가 잘리지 않게 여백을 둔다. */
+		overflow-x: auto;
+		scrollbar-width: none;
+		margin-inline: calc(-1 * var(--gutter));
+		padding: 0.375rem var(--gutter);
 	}
-	.list h3 {
-		margin: 0 0 0.2rem;
-		font-size: 1.3rem;
+	.filters::-webkit-scrollbar {
+		display: none;
 	}
-	.list h3 a {
-		text-decoration: none;
+	button {
+		flex: none;
+		border: 0;
+		border-radius: 999px;
+		background: var(--paper);
+		color: var(--navy);
+		font: 700 1rem/1.2 var(--body);
+		padding: 0.8rem 1.15rem;
+		cursor: pointer;
 	}
-	.list p {
-		margin: 0 0 0.6rem;
-		max-width: var(--measure);
+	button:hover {
+		background: var(--sky);
 	}
-	.sub {
-		font-size: 0.92rem;
-		color: var(--muted);
-		font-style: italic;
+	button[aria-pressed='true'] {
+		background: var(--navy);
+		color: var(--paper);
 	}
-	.links {
-		font-size: 0.95rem;
-		margin-bottom: 0;
+	.books {
+		margin-top: -1.75rem;
 	}
-	.soon {
-		color: var(--muted);
-		font-style: italic;
+	.wide {
+		grid-column: 1 / -1;
 	}
-	@media (max-width: 34rem) {
-		.list li {
-			grid-template-columns: 5.5rem minmax(0, 1fr);
-			gap: 1rem;
+	@media (min-width: 34rem) {
+		.wide {
+			grid-column: span 2;
 		}
+	}
+	.pair {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+		gap: 2.5rem;
+	}
+	.pair p {
+		max-width: var(--measure);
+		margin: 0.75rem 0;
+	}
+	.pair a {
+		font-weight: 700;
 	}
 </style>
